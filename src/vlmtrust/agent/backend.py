@@ -8,11 +8,20 @@ from __future__ import annotations
 
 import base64
 import io
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 from PIL import Image
+
+# Server messages for "prompt + max_tokens does not fit the context" (vLLM, our HF server, OpenAI-style APIs)
+_CONTEXT_MSG = re.compile(r"context length|maximum model length|max_model_len|too long to fit", re.I)
+
+
+class ContextOverflow(Exception):
+    """The episode's context no longer fits the model (HTTP 400 with a context-length message).
+    Deterministic at temperature 0, so it is an episode outcome (recorded, D-22), never retried."""
 
 
 @dataclass
@@ -23,6 +32,7 @@ class Completion:
     finish_reason: Optional[str] = None
     latency_s: float = 0.0
     model: Optional[str] = None
+    error: Optional[str] = None
 
 
 class ImageStore:
@@ -74,16 +84,24 @@ class OpenAIBackend:
         self.extra_body = extra_body or {}
 
     async def complete(self, messages: list[dict], store: ImageStore, stop: Optional[list[str]] = None) -> Completion:
+        import openai
+
         t0 = time.perf_counter()
-        resp = await self.client.chat.completions.create(
-            model=self.model,
-            messages=to_openai(messages, store),
-            temperature=self.temperature,
-            seed=self.seed,
-            max_tokens=self.max_tokens,
-            stop=stop,
-            extra_body=self.extra_body or None,
-        )
+        try:
+            resp = await self.client.chat.completions.create(
+                model=self.model,
+                messages=to_openai(messages, store),
+                temperature=self.temperature,
+                seed=self.seed,
+                max_tokens=self.max_tokens,
+                stop=stop,
+                extra_body=self.extra_body or None,
+            )
+        except openai.BadRequestError as e:
+            # only a context-length 400 is an episode outcome; any other 400 is a bug and must surface as an error
+            if _CONTEXT_MSG.search(str(e)):
+                raise ContextOverflow(str(e)) from e
+            raise
         ch = resp.choices[0]
         u = resp.usage
         return Completion(
@@ -98,9 +116,10 @@ class OpenAIBackend:
 
 @dataclass
 class ScriptedBackend:
-    """Test double: replies come from a function of (messages, call_index) or a fixed list."""
+    """Test double: replies come from a function of (messages, call_index) or a fixed list.
+    A reply that is an Exception instance is raised instead (simulates server errors)."""
 
-    replies: list[str] | Callable[[list[dict], int], str] = field(default_factory=list)
+    replies: list | Callable[[list[dict], int], str] = field(default_factory=list)
     calls: list[list[dict]] = field(default_factory=list)
     model: str = "scripted"
 
@@ -108,6 +127,8 @@ class ScriptedBackend:
         i = len(self.calls)
         self.calls.append([dict(m) for m in messages])
         text = self.replies(messages, i) if callable(self.replies) else self.replies[i]
+        if isinstance(text, Exception):
+            raise text
         if stop:
             for s in stop:
                 if s in text:

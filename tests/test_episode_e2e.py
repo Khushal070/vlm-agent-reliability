@@ -130,3 +130,43 @@ def test_logger_resume(tmp_path):
     assert log2.done == {"a"}
     log2.write({"episode_id": "b", "x": 2})
     assert [r["episode_id"] for r in read_jsonl(log2.path)] == ["a", "b"]
+
+
+# ---- no-answer cases: recorded with a reason, never dropped or retried (D-22) ----
+
+def test_empty_reply_A_is_a_logged_parse_failure():
+    rec = run(ScriptedBackend([""]), "A")
+    assert rec["answer"] is None and rec["parse_method"] == "none" and rec["no_answer_reason"] == "empty_reply"
+    assert "empty_reply" in rec["flags"] and rec["n_empty_turns"] == 1
+    assert rec["wrong_tool"] and not rec["correct"] and rec["answer_equals_tool"] is False  # other-wrong bucket
+
+
+def test_whitespace_reply_mid_loop_ends_episode_and_is_flagged():
+    b = ScriptedBackend(['Action: {"tool": "second_detector", "args": {}}', "  \n "])
+    rec = run(b, "D")
+    assert rec["n_tool_calls"] == 1 and rec["verified"] and rec["no_answer_reason"] == "empty_reply"
+    assert rec["n_empty_turns"] == 1 and len(rec["turns"]) == 2
+
+
+def test_empty_reply_after_budget_is_flagged():
+    budget = CFG["agent"]["max_agent_tool_calls"]
+    b = ScriptedBackend(['Action: {"tool": "detect_objects", "args": {}}'] * (budget + 1) + [""])
+    rec = run(b, "C")
+    assert rec["budget_hit"] and rec["no_answer_reason"] == "empty_reply" and "empty_reply" in rec["flags"]
+
+
+def test_context_overflow_is_recorded_with_trace():
+    from vlmtrust.agent.backend import ContextOverflow
+
+    msg = "This model's maximum context length is 16384 tokens. However, you requested 17000 tokens"
+    b = ScriptedBackend(['Action: {"tool": "zoom_in", "args": {"box": [0, 0, 100, 100]}}', ContextOverflow(msg)])
+    rec = run(b, "D")
+    assert rec["no_answer_reason"] == "context_overflow" and "context_overflow" in rec["flags"]
+    assert rec["turns"][-1]["finish_reason"] == "context_overflow" and "16384" in rec["turns"][-1]["error"]
+    assert rec["n_tool_calls"] == 1 and rec["events"][0]["tool"] == "zoom_in"   # trace so far is kept
+    assert rec["messages"][-1]["role"] == "user" and rec["n_empty_turns"] == 0   # overflow is not an empty reply
+
+
+def test_other_server_errors_propagate_to_the_runner():
+    with pytest.raises(RuntimeError):
+        run(ScriptedBackend([RuntimeError("HTTP 500")]), "B")

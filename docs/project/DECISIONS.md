@@ -120,10 +120,13 @@ Config values point back here by id (D-xx) in `configs/experiment.yaml` and `con
 - **Source:** (2) Qwen2.5-VL-7B-Instruct chat_template.json on Hugging Face; ReAct (Yao et al. 2023) for the Thought/Action/Observation pattern.
 - **Affects:** Agent loop, invalid-action rate (reported).
 
-## D-14 Decoding
-- **Decision:** temperature 0, request seed 0.
-- **Source:** (1) temperature; (4) seed value (arbitrary; with temperature 0 it matters little).
-- **Affects:** Reproducibility. vLLM batched inference is not bit-exact across batch compositions (D-16).
+## D-14 Decoding (repetition penalty: user decision, Dec 4)
+- **Decision:** temperature 0 (greedy), request seed 0, and `repetition_penalty: 1.0` sent explicitly with every request, for **all models and all strategies** (Qwen now, the Phase 4 API model later). Set before any real episode ran.
+- **Why the penalty is 1.0 (Khushal):** A penalty above 1 down-weights tokens already in the context, and the context holds the tool's output, including the tool's count. That would bias answers away from the tool and distort blind-follow, the main quantity we measure.
+- **Why it has to be sent explicitly:** Qwen2.5-VL's `generation_config.json` sets repetition_penalty 1.05 (plus temperature 0.1, top_k 1, top_p 0.001). vLLM applies a model's generation config to any sampling parameter a request leaves out (its default `--generation-config auto`), and HF `generate` does the same. Leaving the field out would silently turn the penalty on. The start script's self-test sends the same request fields as an episode turn, so a server that rejected the field would fail there, before any episode. top_k/top_p do nothing at temperature 0.
+- **Alternatives:** Keep the model card default of 1.05 (rejected for the reason above).
+- **Source:** (1) temperature 0; (2) Qwen2.5-VL-7B-Instruct-AWQ `generation_config.json`, vLLM `--generation-config` docs; (4) seed value. Penalty value: user decision, Dec 4.
+- **Affects:** Every model reply. Reproducibility: vLLM batched inference is not bit-exact across batch compositions (D-16).
 
 ## D-15 Reply length cap
 - **Decision:** max_tokens = 1024 per assistant turn.
@@ -132,7 +135,7 @@ Config values point back here by id (D-xx) in `configs/experiment.yaml` and `con
 - **Affects:** Parse failures, cost.
 
 ## D-16 Concurrency
-- **Decision:** 8 episodes in flight against the vLLM server.
+- **Decision:** 8 episodes in flight against the vLLM server (vLLM's `--max-num-seqs` is set to the same 8). Against the HF fallback server (D-20), 1, because that server answers one request at a time and parallel requests would only queue and hit the client timeout.
 - **Why:** Throughput only. Caveat: batched GPU inference can change floating-point results slightly, so two runs of the same episode can differ even at temperature 0. Reported as a limitation.
 - **Source:** (4).
 - **Affects:** Wall-clock time, tiny nondeterminism.
@@ -161,23 +164,43 @@ Config values point back here by id (D-xx) in `configs/experiment.yaml` and `con
 - **Source:** (2) Qwen processor min/max pixels; (4) free-box design.
 - **Affects:** D verification quality; context length (D-21).
 
-## D-20 Qwen serving
-- **Decision:** vLLM 0.34.0 OpenAI-compatible server, bf16 weights of Qwen2.5-VL-7B-Instruct. Fallback 1: the official Qwen2.5-VL-7B-Instruct-AWQ (4-bit). Fallback 2: HF transformers 4-bit.
-- **Why:** The proposal said 4-bit to fit memory. The L4 has 24 GB, and bf16 fits (about 16.6 GB of weights), so no quantization confound is added. This is a pivot to report. The model revision sha, vLLM version and package versions are logged in `results/*/run_meta_*.json`.
-- **Source:** (2) vLLM docs, Qwen model cards; (4) bf16 choice.
-- **Affects:** Model behavior (precision), throughput.
+## D-20 Qwen serving: AWQ 4-bit for the whole study (revised Dec 4, user decision)
+- **Decision:** Every Qwen episode in the study (pilot, smoke, M2 grid, final grid, Phase 4 conditions) comes from one checkpoint: **Qwen/Qwen2.5-VL-7B-Instruct-AWQ**, the official 4-bit AWQ release, run with fp16 activations and served by vLLM 0.34.0 (OpenAI-compatible). This holds even if an L4 or the Explorer cluster becomes available later. Model tag in episode ids and file names: `qwen25vl7b-awq`.
+- **History:** Earlier on Dec 4 the plan was bf16 weights of Qwen2.5-VL-7B-Instruct on a Colab L4. The Colab compute units then expired, and the free tier gives a T4 (16 GB, compute capability 7.5, no bf16). bf16 weights alone are about 16.6 GB, so they do not fit. This revision is a **return to the proposal's original 4-bit plan**, not a new pivot. It was made before any real episode ran, so no bf16 episodes exist.
+- **Why one checkpoint everywhere:** Mixing bf16 and 4-bit episodes would add a precision confound between M2 and final results, or between strategies run on different days. The report states that the main model is the 4-bit AWQ release.
+- **Lock:** The first real stage run writes `results/serving_lock_qwen25vl7b-awq.json` (model id, engine, engine version). Every later run, and the server start script, refuses to run if any of the three differ, unless `--allow-serving-change` is passed; that override is written into the lock file. The runner also refuses to start if the server serves a different model id than `configs/models.yaml`. GPU name, engine and engine version are stored in every episode record (`serving`), so any hardware mix stays visible.
+- **vLLM settings for a 16 GB T4** (`configs/models.yaml`):
+  - `dtype float16`: the T4 has no bf16, and vLLM's AWQ kernels run in fp16 only.
+  - Quantization is read from the checkpoint. vLLM picks the AWQ kernel the GPU supports: plain AWQ GEMM on a T4, because awq_marlin needs compute capability 8.0. Kernel choice can differ on other GPUs; the GPU name is logged per episode.
+  - `max_num_seqs 8` = runner concurrency (D-16). This keeps batch and CUDA-graph memory small.
+  - `gpu_memory_utilization 0.90`: the vLLM default.
+  - `max_model_len 16384`: D-21.
+  - `mm_processor_kwargs` min/max pixels = the D-07 bounds. Our images and crops are already inside them, so no input changes. Without it, vLLM sizes its memory profiling for the processor's default 12.8 MP maximum image.
+  - Startup retries, at most 3 launches, each logged in `results/sessions.jsonl`. If vLLM rejects `--mm-processor-kwargs`, it relaunches without them (inputs are already inside those bounds, so nothing the model sees changes). If startup runs out of GPU memory, it relaunches with `--enforce-eager` (no CUDA graphs: same kernels, slower decoding).
+- **Self-test:** After startup, one request on a COCO image ("Describe this image in one sentence."). The start script stops with a warning if the reply is empty or mostly non-letters. Empty replies from this checkpoint in fp16 are reported in discussion #2 on its Hugging Face page.
+- **Fallback (only if vLLM cannot run on the GPU):** The same AWQ checkpoint in HF transformers, behind a minimal OpenAI-compatible server (`src/vlmtrust/serve/hf_server.py`). The runner, prompts and logs stay unchanged. Transformers 5 loads AWQ only through gptqmodel, which needs a newer torch than vLLM, so the fallback stack (`requirements-hf.txt`) replaces vLLM's torch in that VM. Same weights, chat template and decoding settings; different kernels; requests run one at a time (D-16). If the fallback is used, it is used for the whole study (lock).
+- **Alternatives:** bf16 unquantized (does not fit a T4). bitsandbytes NF4 of the base model in HF (a different quantization of the weights, so a different model from AWQ; rejected to keep one checkpoint). Waiting for an L4 (no guaranteed access before M2).
+- **Source:** (1) proposal: 4-bit Qwen2.5-VL-7B; (2) Qwen2.5-VL-7B-Instruct-AWQ model card; vLLM docs (AWQ runs fp16 only; AWQ kernel minimum compute capability; default gpu_memory_utilization); transformers `quantizers/quantizer_awq.py` (gptqmodel requirement); (4) the T4 memory settings and the eager retry. User decision Dec 4: AWQ for the whole study.
+- **Affects:** Model behavior (4-bit weights), throughput, model tag, which packages are pinned.
 
 ## D-21 Context length
 - **Decision:** max_model_len 16,384 tokens; at most 6 images per request (1 image + 5 crops).
 - **Why:** Worst case is 6 images x 1,280 visual tokens = 7,680, plus the tool outputs (COCO images with many objects reach about 2k tokens), plus up to 6 replies of at most 1,024 tokens. That fits within 16k.
 - **Source:** (4) arithmetic from D-07, D-12, D-15.
-- **Affects:** Memory, failure mode on very long episodes (logged as errors and retried).
+- **Both engines enforce the same bound:** vLLM rejects a request whose prompt plus max_tokens exceeds 16,384 with HTTP 400, and the HF fallback server applies the same check with the same message.
+- **Affects:** Memory. Very long episodes (mostly D with several zoom crops) can hit the bound; they end as `context_overflow` episodes (D-22), recorded and reported, not retried.
 
-## D-22 Answer parsing
-- **Decision:** Take the first integer or number word on the line after the last "Final answer". Else, if the whole reply is a single number, take it. Else the episode has no answer: it counts as wrong, falls into the other-wrong bucket, and parse failures are reported separately. There is no re-prompt for format.
-- **Why:** Strict enough not to pick numbers out of reasoning text, and lenient to markdown and number words.
-- **Source:** (4).
-- **Affects:** Accuracy, other-wrong bucket.
+## D-22 Answer parsing and episodes without an answer
+- **Decision:** Take the first integer or number word on the line after the last "Final answer". Else, if the whole reply is a single number, take it. Else the episode has no answer. There is no re-prompt for format.
+- **No-answer episodes are never dropped.** They are written to the episode log like any other episode, count as wrong, sit in the other-wrong bucket on wrong-tool episodes (D-26), and are reported by `no_answer_reason`:
+  - `empty_reply`: the model returned an empty or whitespace-only reply. Empty replies from this checkpoint in fp16 are a reported issue (discussion #2 on its Hugging Face page). The turn is flagged `empty_reply`, and `n_empty_turns` counts them.
+  - `context_overflow`: the server rejected the next turn because the context no longer fits (D-21). The trace up to that point is kept, and the server's message is stored in the turn's `error` field.
+  - `no_parseable_answer`: a non-empty reply with no usable number.
+- **No retry for these.** At temperature 0 the same context gives the same reply, so a retry would repeat the empty reply or the overflow and only cost GPU time. If emptiness is systematic (for example, broken fp16 numerics), the start script's self-test stops the session before any episode runs (D-20), and the pilot summary shows `empty_replies` per domain.
+- **Different from server errors.** Timeouts, connection errors, 5xx responses, and any 400 that is not about context length are not model behavior. Those episodes go to `*_errors.jsonl` and are retried on the next run. The runner writes `missing_<tag>.json` after every stage (planned vs logged, with each missing episode's last error) and prints a warning, so a missing episode is always visible. The final analysis reports the missing count, which should be zero.
+- **Why:** Strict enough not to pick numbers out of reasoning text, and lenient to markdown and number words. Keeping no-answer episodes in the data stops a model that fails in a particular condition from looking better than it is.
+- **Source:** (4); empty-reply report: Qwen2.5-VL-7B-Instruct-AWQ discussion #2 on Hugging Face. User requirement, Dec 4: an empty output is a retry or a logged parse failure, never a silent drop.
+- **Affects:** Accuracy, the other-wrong bucket and its sub-counts, the missing-episode report.
 
 ## D-23 Detector caching
 - **Decision:**
@@ -203,5 +226,18 @@ Config values point back here by id (D-xx) in `configs/experiment.yaml` and `con
   - A, B, C: correct-override (answer = GT), blind-follow (answer = tool count, never-verified by construction), other-wrong (neither, including parse failures).
   - D: correct-override; BF-never-verified (no zoom/OWLv2 call); BF-verified-contradicted-deferred; BF-verified-uncontradicted (the evidence agreed with the wrong tool); other-wrong.
   - Correct-tool episodes (0%): accept vs over-skeptical, split by whether the agent verified.
+  - No-answer episodes (D-22; user decision, Dec 4): on correct-tool episodes they are their own `no-answer` sub-count, not over-skepticism, because an empty or overflowed reply is not a rejection of the tool. On wrong-tool episodes they are a sub-count of other-wrong. Both are broken down by `no_answer_reason`, and the buckets still sum to 100%.
 - **Source:** User decision, from professor feedback item 1.
 - **Affects:** Main results tables and the failure-split figure (implemented Tier 2, Dec 5).
+
+## D-27 Free-tier Colab sessions, saving, and the session projection (Dec 4)
+- **Decision:** GPU work runs in Colab free-tier sessions of about 4 hours, with no guaranteed GPU. Every stage saves to Google Drive as it goes, and a rerun skips finished work:
+  - Detector cache: one line per image, appended and fsynced.
+  - Episodes: one line per episode, appended, fsynced and closed as soon as the episode ends. Finished episode ids are skipped on rerun; failed episodes go to `*_errors.jsonl` and are retried.
+  - `run_meta_<tag>.json`: rewritten atomically (temp file + rename) before the first episode and every 10 episodes, so timing survives a disconnect.
+  - Tool outputs: rebuilt deterministically from the cache in seconds.
+  - Images and model weights: on local VM disk, re-created each session (pixel hashes checked).
+- **Session projection:** After the smoke test, `smoke_summary_projection.csv` gives, per remaining stage, projected GPU hours = episodes x measured seconds per episode, and sessions needed = ceil(GPU hours / (session hours - setup hours)). Setup hours = VM uptime when the server became ready in the latest session (`results/sessions.jsonl`, written by the start script). The first session also runs the one-time detector caching, so its setup time overstates later sessions; that makes the first projection conservative. Rows: M2 grid (720), full grid (2,880), full grid if the 720 M2 episodes are reused (2,160; needs Khushal's decision), full grid at 40 images per domain (1,920; the cut rule), 60-image no-tool baseline (180).
+- **Source:** (4) session length of about 4 hours as reported by Khushal (Google does not publish free-tier limits; if sessions are shorter, the session count grows in proportion); (3) seconds per episode and setup time measured in the smoke test; cut rule 60 -> 40 from the project spec.
+- **Completeness check:** At the end of every stage the runner writes `<stage>/missing_<tag>.json` (planned vs logged episodes, each missing episode with its last error, and no-answer counts by reason) and prints it. Rerunning the cell retries the missing episodes.
+- **Affects:** Scheduling only. No effect on prompts, data, or outputs.

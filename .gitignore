@@ -241,3 +241,7 @@ hf_cache/
 *.onnx
 wandb/
 weave/
+results/logs/
+results/**/*.tmp
+results/*.tmp
+results/send_back*.zip

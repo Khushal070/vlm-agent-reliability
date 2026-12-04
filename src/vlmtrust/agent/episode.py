@@ -15,6 +15,18 @@ from vlmtrust.tools.toolbox import ToolBox
 VERIFY_TOOLS = ("zoom_in", "second_detector")  # verification = zoom/OWLv2 only (D-11)
 
 
+def no_answer_reason(answer: Optional[int], final_text: Optional[str], flags: list[str]) -> Optional[str]:
+    """Why an episode has no parsed answer (D-22). These episodes stay in the data: they count as wrong, sit in the
+    other-wrong bucket on wrong-tool episodes, and are reported by reason."""
+    if answer is not None:
+        return None
+    if "context_overflow" in flags:
+        return "context_overflow"
+    if not (final_text or "").strip():
+        return "empty_reply"
+    return "no_parseable_answer"
+
+
 def episode_id(model_tag: str, strategy: str, image_id: str, rate: Optional[float]) -> str:
     r = "none" if rate is None else f"{rate:.2f}"
     return f"{model_tag}|{strategy}|{image_id}|{r}"
@@ -97,6 +109,8 @@ async def run_episode(
         "wrong_tool": (tool_count != gt) if meta else None,
         "answer": answer,
         "parse_method": method,
+        "no_answer_reason": no_answer_reason(answer, state["final_text"], state["flags"]),
+        "n_empty_turns": sum(1 for t in turns if not (t["text"] or "").strip() and not t.get("error")),
         "correct": answer == gt,
         "abs_error": abs(answer - gt) if answer is not None else None,
         "answer_equals_tool": (answer == tool_count) if (meta and answer is not None) else (False if meta else None),

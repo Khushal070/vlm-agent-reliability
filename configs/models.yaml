@@ -1,20 +1,30 @@
 # Model + serving configuration. Source tags as in experiment.yaml.
 
 qwen:
-  tag: qwen25vl7b                                # short name used in episode ids and file names
-  model_id: Qwen/Qwen2.5-VL-7B-Instruct          # [P]
-  fallback_model_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ   # [L] official 4-bit (AWQ) release; used only if bf16 OOMs (D-20)
-  base_url: http://localhost:8000/v1             # vLLM OpenAI-compatible server on the Colab VM
+  tag: qwen25vl7b-awq                            # short name used in episode ids and file names
+  model_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ      # [P] proposal's 4-bit plan; official Qwen AWQ release; the ONLY Qwen checkpoint in the study (D-20)
+  base_url: http://localhost:8000/v1             # local OpenAI-compatible server on the Colab VM
   api_key_env: null                              # local server needs no key
+  request_timeout_s: 1800        # [A] only bounds a hung request; a timed-out episode is logged as an error and retried on resume
+  startup_timeout_s: 1800        # [A] model download + load + profiling on a T4; the start script gives up after this
+  port: 8000
+  max_model_len: 16384           # [A] context bound for both engines: 1 image + 5 crops at <=1280 visual tokens + text (D-21)
   vllm:
-    dtype: bfloat16                # [A] fits an L4 (24 GB); avoids a quantization confound (D-20)
-    max_model_len: 16384           # [A] 1 image + 5 zoom crops at <=1280 visual tokens each + text (D-21)
+    dtype: float16                 # [L] T4 (compute capability 7.5) has no bf16, and vLLM's AWQ kernels run in fp16 only (D-20)
     gpu_memory_utilization: 0.90   # [L] vLLM default
+    max_num_seqs: 8                # [U] = agent.concurrency (D-16); keeps batch and CUDA-graph memory small on 16 GB
     limit_images_per_prompt: 6     # [U] 1 image + up to 5 zoom crops (budget = 5)
+    mm_processor_kwargs:           # [L] same bounds as image.min_pixels/max_pixels (D-07). Inputs are already inside them,
+      min_pixels: 3136             #     so no image changes; this stops vLLM from sizing its memory profiling for the
+      max_pixels: 1003520          #     processor's default 12.8 MP maximum image (D-20)
     seed: 0                        # [A] same as agent.seed
+  hf:                              # fallback only, if vLLM cannot run on the GPU (D-20). Same AWQ checkpoint.
+    dtype: float16                 # [L] transformers casts AWQ models to fp16 on CUDA
+    attn_implementation: sdpa      # [L] FlashAttention-2 needs compute capability >= 8.0; SDPA works on a T4
 
 openrouter:
   tag: null                        # Phase 4: second model family, chosen against the $5 cap
   model_id: null
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY  # read from .env / environment only, never hardcoded
+  request_timeout_s: 600           # [A] only bounds a hung request

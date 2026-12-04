@@ -5,18 +5,20 @@
     python -m vlmtrust.run.run_episodes --stage grid             # M2 grid: A-D, first 20 images, rates 0/30/50
 
 Output: results/{stage}/episodes_{model_tag}.jsonl (+ _errors.jsonl), results/{stage}/run_meta_{model_tag}.json
+Saving: each episode is appended + fsynced as soon as it finishes; run_meta is rewritten (atomically) every 10
+episodes. A rerun skips finished episodes, so a disconnect loses at most the episodes in flight.
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
 import hashlib
-import json
 import os
 import platform
 import subprocess
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image
@@ -27,6 +29,8 @@ from vlmtrust.config import CONFIG_DIR, ROOT, load_experiment, load_models, resu
 from vlmtrust.data.build_manifest import image_path, load_manifest
 from vlmtrust.metrics.summaries import familiarity, smoke
 from vlmtrust.run.episode_log import EpisodeLog, read_jsonl
+from vlmtrust.serve.common import (ServingMismatch, check_lock, gpu_name, read_json, serving_info, sessions_path,
+                                   write_json_atomic)
 
 
 def stage_plan(stage: str, cfg: dict) -> dict:
@@ -76,8 +80,8 @@ def run_meta(base_url: str, model_cfg: dict, served: str) -> dict:
     try:
         import importlib.metadata as md
 
-        meta["packages"] = {p: md.version(p) for p in ("vllm", "transformers", "torch", "langgraph", "openai", "pillow")
-                            if _has(md, p)}
+        meta["packages"] = {p: md.version(p) for p in ("vllm", "transformers", "torch", "gptqmodel", "accelerate",
+                                                       "langgraph", "openai", "pillow") if _has(md, p)}
     except Exception:
         pass
     return meta
@@ -113,22 +117,38 @@ async def main_async(args) -> None:
     base_url = args.base_url or mcfg["base_url"]
     api_key = os.environ.get(mcfg["api_key_env"], "") if mcfg.get("api_key_env") else "EMPTY"
     tag = mcfg["tag"]
+    local_server = args.model == "qwen"
     if args.dry_run:
         # pipeline check without a server: a scripted model that always answers 3 (no tool calls)
         from vlmtrust.agent.backend import ScriptedBackend
 
         served, tag = "dry-run", "dryrun"
+        serving = {"engine": "dry-run", "engine_version": None, "gpu": None, "model_id": served}
         backend = ScriptedBackend(lambda m, i: "Dry run.\nFinal answer: 3")
     else:
-        served = args.served_model or await _served_model(base_url, api_key)
+        served = args.served_model or (await _served_model(base_url, api_key) if local_server else mcfg["model_id"])
+        if served != mcfg["model_id"]:
+            raise SystemExit(f"The server serves {served!r}, but configs/models.yaml says {mcfg['model_id']!r}. "
+                             f"Start the configured model (notebook cell 6).")
+        info = serving_info(base_url) if local_server else {"engine": "api", "engine_version": None}
+        serving = {"model_id": served, "engine": info["engine"], "engine_version": info["engine_version"],
+                   "gpu": gpu_name() if local_server else None}
+        if local_server:
+            try:
+                check_lock(tag, serving, args.allow_serving_change)
+            except ServingMismatch as e:
+                raise SystemExit(str(e))
         backend = OpenAIBackend(base_url, served, api_key, cfg["agent"]["temperature"], cfg["agent"]["seed"],
-                                cfg["agent"]["max_tokens_per_turn"])
+                                cfg["agent"]["max_tokens_per_turn"], timeout=mcfg["request_timeout_s"],
+                                extra_body={"repetition_penalty": cfg["agent"]["repetition_penalty"]})
+    # the HF fallback server answers one request at a time; parallel requests would only queue and time out (D-16)
+    concurrency = args.concurrency or (1 if serving["engine"] == "transformers" else cfg["agent"]["concurrency"])
 
     out_dir = results_dir() / args.stage
     log = EpisodeLog(out_dir / f"episodes_{tag}.jsonl")
     meta_path = out_dir / f"run_meta_{tag}.json"
 
-    jobs = []
+    jobs, planned_ids = [], []
     tool_outputs, owl = {}, {}
     for d in args.domains:
         recs = load_manifest(d)[: plan["n_images"]]
@@ -147,14 +167,26 @@ async def main_async(args) -> None:
             for s in plan["strategies"]:
                 for rate in (plan["rates"] if s != "no_tool" else [None]):
                     eid = episode_id(tag, s, r["image_id"], rate)
+                    planned_ids.append(eid)
                     if eid not in log.done:
                         jobs.append((d, r, s, rate))
-    total_planned = len(jobs) + len(log.done)
-    print(f"{args.stage}: {len(jobs)} episodes to run ({len(log.done)} already done), model={served}", flush=True)
+    total_planned = len(planned_ids)
+    print(f"{args.stage}: {len(jobs)} episodes to run ({total_planned - len(jobs)} already done), model={served}, "
+          f"engine={serving['engine']} {serving['engine_version'] or ''}, gpu={serving['gpu']}, concurrency={concurrency}",
+          flush=True)
 
-    sem = asyncio.Semaphore(args.concurrency or cfg["agent"]["concurrency"])
-    n_ok = n_err = 0
+    # run_meta is saved before the first episode and every 10 episodes, so a disconnect keeps the timing so far
+    meta = read_json(meta_path) or {}
+    meta.update(run_meta(base_url, mcfg, served) if not args.dry_run else {"dry_run": True})
     t_start = time.time()
+    run_entry = {"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "status": "running",
+                 "wall_s": 0.0, "episodes_run": 0, "errors": 0, "concurrency": concurrency,
+                 "planned_total": total_planned, "serving": serving}
+    meta.setdefault("runs", []).append(run_entry)
+    write_json_atomic(meta_path, meta)
+
+    sem = asyncio.Semaphore(concurrency)
+    n_ok = n_err = 0
 
     async def one(d, r, s, rate):
         nonlocal n_ok, n_err
@@ -165,46 +197,92 @@ async def main_async(args) -> None:
                 primary = tool_outputs[d][(r["image_id"], round(rate, 4))] if rate is not None else None
                 rec = await run_episode(backend, r, s, rate, primary, owl.get(d, {}).get(r["image_id"]),
                                         img, cfg, tag, args.stage)
+                rec["serving"] = serving
                 log.write(rec)
                 n_ok += 1
-            except Exception as e:  # logged, retried on resume
+            except Exception as e:  # server/runtime error: errors file, retried on the next run, reported as missing
                 log.write_error(eid, f"{type(e).__name__}: {e}")
                 n_err += 1
             done = n_ok + n_err
             if done % 10 == 0 or done == len(jobs):
                 el = time.time() - t_start
+                run_entry.update(wall_s=round(el, 1), episodes_run=n_ok, errors=n_err)
+                write_json_atomic(meta_path, meta)
                 print(f"  {done}/{len(jobs)} done ({n_err} errors), {el:.0f}s elapsed, {el / max(done, 1):.1f}s/episode", flush=True)
 
     await asyncio.gather(*(one(*j) for j in jobs))
     wall = time.time() - t_start
-
-    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    meta.update(run_meta(base_url, mcfg, served) if not args.dry_run else {"dry_run": True})
-    meta.setdefault("runs", []).append({"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)),
-                                        "wall_s": round(wall, 1), "episodes_run": n_ok, "errors": n_err,
-                                        "concurrency": args.concurrency or cfg["agent"]["concurrency"],
-                                        "planned_total": total_planned})
-    meta_path.write_text(json.dumps(meta, indent=1))
-
     eps = read_jsonl(log.path)
+    acct = account(planned_ids, eps, read_jsonl(log.err_path))
+    write_json_atomic(out_dir / f"missing_{tag}.json", acct)
+    run_entry.update(status="finished", wall_s=round(wall, 1), episodes_run=n_ok, errors=n_err,
+                     logged=acct["logged"], missing=len(acct["missing"]), no_answer=acct["no_answer"])
+    write_json_atomic(meta_path, meta)
+    report_accounting(args.stage, acct, tag)
     if args.stage in ("pilot", "baseline"):
         rows = familiarity(eps, out_dir / "familiarity.csv", cfg["stats"]["bootstrap_resamples"], cfg["stats"]["ci_level"])
         for r in rows:
             print(r)
     if args.stage == "smoke":
-        n_dom = len(args.domains)
-        planned = {
-            "m2_grid": n_dom * cfg["m2_images_per_domain"] * len(cfg["m2_error_rates"]) * len(cfg["strategies"]),
-            "full_grid": n_dom * cfg["images_per_domain"] * len(cfg["error_rates"]) * len(cfg["strategies"]),
-            "no_tool_baseline_60": n_dom * cfg["images_per_domain"],
-        }
+        planned = planned_episodes(cfg, len(args.domains))
         run_walls = [x for x in meta["runs"] if x["episodes_run"] > 0]
         wall_total = sum(x["wall_s"] for x in run_walls)
         n_total = sum(x["episodes_run"] for x in run_walls)
-        rows = smoke(eps, out_dir / "smoke_summary.csv", wall_total * len(eps) / max(n_total, 1), planned)
+        setup_s = latest_setup_s()
+        rows, proj = smoke(eps, out_dir / "smoke_summary.csv", wall_total * len(eps) / max(n_total, 1), planned,
+                           setup_s=setup_s, session_hours=cfg["compute"]["session_hours"])
         for r in rows:
             print(r)
+        print("\nProjection (smoke_summary_projection.csv):")
+        for p in proj:
+            print(p)
     print(f"{args.stage}: finished, {n_ok} ok, {n_err} errors, {wall:.0f}s")
+
+
+def account(planned_ids: list[str], eps: list[dict], errors: list[dict]) -> dict:
+    """Planned vs logged episodes of this stage. Nothing is dropped silently: an episode is either in the log (with
+    no_answer_reason if it has no answer) or listed here as missing with its last error (retried on the next run)."""
+    planned = set(planned_ids)
+    logged = {e["episode_id"]: e for e in eps if e["episode_id"] in planned}
+    last_err = {r["episode_id"]: r["error"] for r in errors}
+    reasons = Counter(e.get("no_answer_reason") for e in logged.values())
+    return {"planned": len(planned), "logged": len(logged),
+            "missing": [{"episode_id": i, "last_error": last_err.get(i)} for i in sorted(planned - set(logged))],
+            "no_answer": {k: v for k, v in sorted(reasons.items(), key=lambda kv: str(kv[0])) if k},
+            "empty_turns": sum(e.get("n_empty_turns", 0) for e in logged.values())}
+
+
+def report_accounting(stage: str, acct: dict, tag: str) -> None:
+    na = acct["no_answer"]
+    print(f"{stage}: {acct['planned']} planned, {acct['logged']} logged, {len(acct['missing'])} missing.")
+    if na:
+        print(f"  No parsed answer in {sum(na.values())} logged episodes ({', '.join(f'{k} {v}' for k, v in na.items())}). "
+              f"They stay in the data, count as wrong, and are reported by reason.")
+    if acct["missing"]:
+        print(f"  WARNING: {len(acct['missing'])} planned episodes are not in the log (server or runtime errors). "
+              f"Re-run this cell to retry them. Last errors: {stage}/missing_{tag}.json")
+
+
+def planned_episodes(cfg: dict, n_dom: int) -> dict[str, int]:
+    """Episode counts of the stages still to run. The 40-image row is the cut rule (60 -> 40 before any condition)."""
+    s = len(cfg["strategies"])
+    full = n_dom * cfg["images_per_domain"] * len(cfg["error_rates"]) * s
+    m2 = n_dom * cfg["m2_images_per_domain"] * len(cfg["m2_error_rates"]) * s
+    overlap = n_dom * min(cfg["m2_images_per_domain"], cfg["images_per_domain"]) * \
+        len(set(cfg["m2_error_rates"]) & set(cfg["error_rates"])) * s
+    return {
+        "m2_grid": m2,
+        "full_grid": full,
+        "full_grid_if_m2_episodes_reused": full - overlap,
+        "full_grid_40_images": n_dom * cfg["images_per_domain_if_too_slow"] * len(cfg["error_rates"]) * s,
+        "no_tool_baseline_60": n_dom * cfg["images_per_domain"],
+    }
+
+
+def latest_setup_s() -> float | None:
+    """VM uptime when the server became ready in the most recent session (results/sessions.jsonl)."""
+    recs = [r for r in read_jsonl(sessions_path()) if r.get("vm_uptime_at_ready_s")]
+    return recs[-1]["vm_uptime_at_ready_s"] if recs else None
 
 
 def main() -> None:
@@ -219,6 +297,8 @@ def main() -> None:
     ap.add_argument("--base-url")
     ap.add_argument("--served-model")
     ap.add_argument("--dry-run", action="store_true", help="scripted backend, no server (pipeline check)")
+    ap.add_argument("--allow-serving-change", action="store_true",
+                    help="run even if the server differs from results/serving_lock_<tag>.json (logged in the lock)")
     asyncio.run(main_async(ap.parse_args()))
 
 

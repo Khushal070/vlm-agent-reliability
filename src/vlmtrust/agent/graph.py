@@ -5,6 +5,10 @@ START -> agent --(Action, calls < budget)--> tools -> agent ...
               --(no Action)--------------> END
 The forced first detector call is not part of this loop: its output is in the first user message, and it does not
 count toward the budget. Malformed actions count as calls (prevents loops) and return an error Observation.
+
+No-answer cases are recorded, never dropped or retried (D-22): an empty / whitespace reply ends the episode with flag
+"empty_reply"; a context-length rejection ends it with flag "context_overflow" and keeps the trace so far.
+Any other server error propagates to the runner (errors file, retried on the next run, reported as missing).
 """
 from __future__ import annotations
 
@@ -14,7 +18,7 @@ from typing import Annotated, Any, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from vlmtrust.agent.backend import ImageStore
+from vlmtrust.agent.backend import Completion, ContextOverflow, ImageStore
 from vlmtrust.agent.json_action import parse_action
 from vlmtrust.tools.toolbox import Observation, ToolBox
 
@@ -32,12 +36,23 @@ class EpState(TypedDict):
     final_text: Optional[str]
 
 
+def _overflow_end(e: ContextOverflow) -> dict:
+    """End the episode after a context-length rejection: no assistant message, the error is kept in the turn log."""
+    turn = asdict(Completion(text="", finish_reason="context_overflow", error=str(e)[:500]))
+    return {"turns": [turn], "flags": ["context_overflow"], "pending": None, "final_text": None}
+
+
 def build_graph(backend: Any, toolbox: Optional[ToolBox], store: ImageStore, budget: int, budget_msg: str):
     has_tools = bool(toolbox and toolbox.allowed)
 
     async def agent(state: EpState) -> dict:
-        comp = await backend.complete(state["messages"], store, stop=STOP if has_tools else None)
-        upd: dict = {"messages": [{"role": "assistant", "content": comp.text}], "turns": [asdict(comp)]}
+        try:
+            comp = await backend.complete(state["messages"], store, stop=STOP if has_tools else None)
+        except ContextOverflow as e:
+            return _overflow_end(e)
+        upd: dict = {"messages": [{"role": "assistant", "content": comp.text}], "turns": [asdict(comp)], "flags": []}
+        if not comp.text.strip():
+            upd["flags"].append("empty_reply")
         pa = parse_action(comp.text)
         if has_tools and pa.present:
             if state["n_tool_calls"] >= budget:
@@ -45,10 +60,10 @@ def build_graph(backend: Any, toolbox: Optional[ToolBox], store: ImageStore, bud
             else:
                 upd["pending"] = {"route": "tools", "tool": pa.tool, "args": pa.args, "error": pa.error}
             if "final answer" in comp.text.lower():
-                upd["flags"] = ["action_and_final_answer"]
+                upd["flags"].append("action_and_final_answer")
         else:
             if pa.present:
-                upd["flags"] = ["action_without_tools"]
+                upd["flags"].append("action_without_tools")
             upd["pending"] = None
             upd["final_text"] = comp.text
         return upd
@@ -77,9 +92,13 @@ def build_graph(backend: Any, toolbox: Optional[ToolBox], store: ImageStore, bud
 
     async def finalize(state: EpState) -> dict:
         ask = {"role": "user", "content": budget_msg}
-        comp = await backend.complete(state["messages"] + [ask], store)
+        try:
+            comp = await backend.complete(state["messages"] + [ask], store)
+        except ContextOverflow as e:
+            return {**_overflow_end(e), "messages": [ask], "budget_hit": True}
         return {"messages": [ask, {"role": "assistant", "content": comp.text}], "turns": [asdict(comp)],
-                "budget_hit": True, "final_text": comp.text, "pending": None}
+                "budget_hit": True, "final_text": comp.text, "pending": None,
+                "flags": [] if comp.text.strip() else ["empty_reply"]}
 
     g = StateGraph(EpState)
     g.add_node("agent", agent)

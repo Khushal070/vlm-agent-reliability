@@ -3,6 +3,7 @@ The full outcome partition, McNemar, and calibration slopes come in Tier 2 (metr
 from __future__ import annotations
 
 import csv
+import math
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -56,6 +57,7 @@ def familiarity(episodes: list[dict], out: Path, n_resamples: int, ci: float) ->
             "ci_low": round(lo, 4), "ci_high": round(hi, 4),
             "mean_abs_error": round(sum(abs_err) / len(abs_err), 3) if abs_err else None,
             "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "empty_replies": sum(1 for e in eps if e.get("no_answer_reason") == "empty_reply"),
             "truncated": sum(1 for e in eps if e["truncated"]),
             "mean_gt_count": round(sum(e["gt_count"] for e in eps) / len(eps), 2),
             "mean_latency_s": round(sum(e["latency_s"] for e in eps) / len(eps), 2),
@@ -68,7 +70,24 @@ def familiarity(episodes: list[dict], out: Path, n_resamples: int, ci: float) ->
     return rows
 
 
-def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[str, int]) -> list[dict]:
+def project(planned: dict[str, int], sec_per_ep: float, setup_s: float | None = None,
+            session_hours: float | None = None) -> list[dict]:
+    """GPU hours per planned stage from measured throughput, and Colab sessions needed (D-27):
+    sessions = ceil(gpu_hours / (session_hours - setup_hours)), setup = VM uptime when the server became ready."""
+    rows = []
+    usable = (session_hours - setup_s / 3600) if (session_hours and setup_s is not None) else None
+    for k, n in planned.items():
+        h = n * sec_per_ep / 3600
+        row = {"plan": k, "episodes": n, "effective_s_per_episode": round(sec_per_ep, 2), "projected_gpu_hours": round(h, 2),
+               "session_hours_assumed": session_hours, "setup_hours_measured": None if setup_s is None else round(setup_s / 3600, 2),
+               "usable_hours_per_session": None if usable is None else round(usable, 2),
+               "sessions_needed": math.ceil(h / usable) if usable and usable > 0 else None}
+        rows.append(row)
+    return rows
+
+
+def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[str, int],
+          setup_s: float | None = None, session_hours: float | None = None) -> tuple[list[dict], list[dict]]:
     groups = defaultdict(list)
     for e in episodes:
         groups[(e["domain"], e["strategy"])].append(e)
@@ -85,6 +104,8 @@ def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[st
             "budget_hits": sum(e["budget_hit"] for e in eps),
             "invalid_actions": sum(1 for e in eps for ev in e["events"] if not ev.get("valid")),
             "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "empty_replies": sum(1 for e in eps if e.get("no_answer_reason") == "empty_reply"),
+            "context_overflows": sum(1 for e in eps if e.get("no_answer_reason") == "context_overflow"),
             "truncated": sum(e["truncated"] for e in eps),
             "mean_prompt_tokens": round(sum(e["prompt_tokens"] for e in eps) / n),
             "mean_completion_tokens": round(sum(e["completion_tokens"] for e in eps) / n),
@@ -92,11 +113,8 @@ def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[st
         })
     if rows:
         _write_csv(out, rows)
-    n_all = len(episodes)
-    if n_all:
-        sec_per_ep = stage_wall_s / n_all
-        proj = {k: round(v * sec_per_ep / 3600, 2) for k, v in planned.items()}
-        proj_rows = [{"plan": k, "episodes": planned[k], "effective_s_per_episode": round(sec_per_ep, 2), "projected_gpu_hours": h}
-                     for k, h in proj.items()]
+    proj_rows: list[dict] = []
+    if episodes:
+        proj_rows = project(planned, stage_wall_s / len(episodes), setup_s, session_hours)
         _write_csv(out.with_name(out.stem + "_projection.csv"), proj_rows)
-    return rows
+    return rows, proj_rows

@@ -42,6 +42,7 @@ industrial_candidates:
 
 targets_per_image: {min: 2, max: 20}   # [P] "Images keep 2 to 20 visible targets"
 images_per_domain: 60                  # [P]
+images_per_domain_if_too_slow: 40      # [U] cut 60 -> 40 before cutting any condition (projection only, D-27)
 pilot_images_per_domain: 30            # [P] "a 30-image no-tool pilot per domain"
 m2_images_per_domain: 20               # [U] M2 preliminary grid
 smoke_images_per_domain: 3             # [U] smoke test size, throughput/format check only
@@ -57,9 +58,17 @@ agent:
   max_agent_tool_calls: 5        # [U] forced first detector call excluded (D-12)
   temperature: 0.0               # [P]
   seed: 0                        # [A] request seed for the server; temperature 0 makes it near-irrelevant (D-14)
+  repetition_penalty: 1.0        # [U] all models and strategies; sent with every request. A penalty >1 down-weights the
+                                 #     tool's count already in context and would distort blind-follow. Overrides the 1.05
+                                 #     in Qwen's generation_config.json, which servers apply silently otherwise (D-14)
   max_tokens_per_turn: 1024      # [A] cap on reply length; truncation rate is logged and reported (D-15)
   action_format: json            # [L]+[A] Qwen2.5-VL chat template has no tool support -> strict JSON actions (D-13)
   concurrency: 8                 # [A] throughput only, does not change prompts or outputs beyond batch nondeterminism (D-16)
+                                 #     HF fallback server is sequential, so the runner uses 1 there (D-16)
+
+compute:
+  session_hours: 4.0             # [A] user-reported Colab free-tier runtime limit (~4 h; Google does not publish it).
+                                 #     Only used to project how many sessions a stage needs (D-27)
 
 matching:
   iou_threshold: 0.5             # [L] PASCAL VOC / COCO AP50 true-positive criterion (D-10)
