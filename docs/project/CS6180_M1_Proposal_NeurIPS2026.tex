@@ -1,0 +1,111 @@
+\documentclass{article}
+
+% Official NeurIPS 2026 style file (neurips_2026.sty, from the course-provided template).
+% [preprint] shows the author name and removes line numbers.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.3em, topsep=1pt, itemsep=1pt}
+
+% Replace the default "Preprint." footer with the course line.
+\makeatletter
+\renewcommand{\@noticestring}{CS6180 Generative AI, Fall 2026. Final Project Proposal.}
+\makeatother
+
+\title{Do Vision-Language Agents Know When\\to Distrust Their Tools?}
+
+\author{%
+  Khushal Trivedi\\
+  Khoury College of Computer Sciences, Northeastern University\\
+  \texttt{trivedi.kh@northeastern.edu}
+}
+
+\begin{document}
+
+\maketitle
+\vspace{-12pt}
+
+% ===== 1 =====
+\section{Introduction \& Motivation}
+
+Many multimodal agents pair a vision-language model (VLM) with specialist perception tools such as open-vocabulary detectors and cropping. The pattern appears in warehouse picking, driving, factory inspection, and satellite monitoring, and it assumes the tools are right. They frequently fail: zero-shot detectors score below 2\% on some medical datasets in Roboflow100-VL~[4]. If a detector reports three aircraft and the image shows five, the system is only as safe as the VLM's willingness to doubt the tool.
+
+Recent work shows that this doubt is weak. In ToolGate~[1], a single adversarial detector message collapsed a VLM agent's belief that a visible object was present, and a skeptical prompt only partly restored it. Text-only agents adopt corrupted tool returns at high rates~[2], and single-pass VLMs side with conflicting text over the image~[3]. These studies show that over-trust exists, using binary right-or-wrong tools on mostly familiar images. Three questions remain open, and anyone deploying such an agent needs them answered: does trust drop as a tool becomes less reliable, do agents use the verification tools they are given, and how do both change where the VLM's own vision is weak? This project studies these questions in vision-language agents, which can check a tool's claim against the image itself.
+
+% ===== 2 =====
+\section{Research Question \& Hypothesis}
+
+\textbf{Research question.} When a VLM agent's detection tool returns wrong outputs at a controlled, increasing rate, does the agent rely on the tool less, does it call available verification tools when the tool is wrong, and how do these behaviors change as the agent's own visual competence in a domain decreases?
+
+\textbf{Hypotheses.}
+\begin{itemize}
+  \item \textbf{H1 (poor calibration):} The blind-follow rate (share of wrong tool outputs repeated in the final answer) stays roughly flat as tool error rises from 0\% to 50\%.
+  \item \textbf{H2 (familiarity):} Blind-follow is highest where the VLM is weakest alone (industrial) and lowest on COCO.
+  \item \textbf{H3 (strategies):} Self-checking helps a little. Verification tools help most at high error rates, yet agents call them in a minority of wrong-tool episodes, and less often in unfamiliar domains.
+  \item If agents do calibrate their trust, that is still a useful finding and will be reported as one.
+\end{itemize}
+
+% ===== 3 =====
+\section{Scope of the Project}
+
+\textbf{What I will explore.} The task is counting (``How many aircraft are in this image?''), with questions generated from ground-truth boxes and scored by exact match and absolute error. The primary detector is built from the same boxes and corrupted in a controlled way, so its true error rate is always known (Table~\ref{tab:design}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Experimental design. Tool error rate is the main factor, crossed with strategy, domain, and model.}
+\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Factor} & \textbf{Levels} \\
+\midrule
+Tool error rate (main) & 0, 10, 30, 50\% of objects (missed objects, class swaps, spurious boxes, inflated confidence); plus diffusion-inpainted images where the tool still reports the original count, and a real zero-shot Grounding DINO condition \\
+Strategy & (A) fixed pipeline: detect, then answer; (B) ReAct agent with a self-check instruction; (C) agent may re-query the detector; (D) agent with zoom/crop and a second detector (OWLv2) \\
+Domain & COCO val2017 (familiar), RF100-VL \emph{aerial-airport} (medium), RF100-VL industrial set (unfamiliar); familiarity is measured as no-tool VLM accuracy \\
+Model & Qwen2.5-VL-7B on all conditions; one API VLM on a subset \\
+Held fixed & Task, 60 images per domain, prompts, tools, temperature 0 (about 2,900 + 1,500 episodes) \\
+\bottomrule
+\end{tabularx}
+\vspace{-6pt}
+\end{table}
+
+\textbf{Metrics} are accuracy, blind-follow, correct-override, and verification rates, plus tool calls and tokens per episode, with error analysis from every logged trace.
+
+\textbf{What I will not address.} Training any VLM or detector (a LoRA run that teaches overriding wrong tools is a stretch goal only); probing hidden states, since the analysis is behavioral; multi-agent setups, prompt injection, adversarial image attacks, or detector mAP; new datasets or annotation beyond hand-checking about 50 diffusion edits; and claims beyond the three domains tested.
+
+% ===== 4 =====
+\section{Data \& Resources}
+
+\textbf{Datasets.} COCO val2017~[8] (person, car, boat) as the familiar domain; from Roboflow100-VL~[4], \emph{aerial-airport} and one industrial set (current choice: \emph{new-defects-in-wood}). Images keep 2 to 20 visible targets, and a 30-image no-tool pilot per domain confirms the familiarity ordering.
+
+\textbf{Models and tools.} Qwen2.5-VL-7B-Instruct~[9] (open weights, 4-bit) is the main, fully reproducible agent; one low-cost API VLM via OpenRouter covers a second model family. Grounding DINO~[5] and OWLv2~[6] run through Hugging Face \texttt{transformers}, inpainting through \texttt{diffusers}, the ReAct-style~[7] loop through LangGraph, and tracing through Weave. Model versions are logged for every run.
+
+\textbf{Compute and code.} Colab Pro (L4), a local RTX 3050, and \$5 of capped API credit; detector outputs are cached and corrupted offline. Code goes on GitHub with a README and \texttt{requirements.txt}.
+
+% ===== References =====
+{\small
+\section*{References}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2em, itemsep=0pt, topsep=0pt]
+  \item A. Liu et al. ToolGate: Token-Efficient Pre-Call Control for Tool-Augmented Vision-Language Agents. arXiv:2606.03054, 2026.
+  \item H. Yang, W. Song, et al. Agents' Overreliance on Unreliable Tools. arXiv:2609.05587, 2026.
+  \item A. Deng, T. Cao, Z. Chen, B. Hooi. Words or Vision: Do Vision-Language Models Have Blind Faith in Text? CVPR, 2025.
+  \item P. Robicheaux et al. Roboflow100-VL: A Multi-Domain Object Detection Benchmark for Vision-Language Models. NeurIPS Datasets and Benchmarks, 2025.
+  \item S. Liu et al. Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection. ECCV, 2024.
+  \item M. Minderer, A. Gritsenko, N. Houlsby. Scaling Open-Vocabulary Object Detection. NeurIPS, 2023.
+  \item S. Yao et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR, 2023.
+  \item T.-Y. Lin et al. Microsoft COCO: Common Objects in Context. ECCV, 2014.
+  \item S. Bai et al. Qwen2.5-VL Technical Report. arXiv:2502.13923, 2025.
+\end{enumerate}
+}
+
+\end{document}
