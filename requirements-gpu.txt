@@ -1,0 +1,4 @@
+# Colab (L4) GPU stack. vllm pins torch==2.14.0 and transformers>=5.16.1,<5.23.0 itself.
+# Exact resolved versions are recorded in results/*/run_meta_*.json and the notebook's version cell,
+# and will be pinned here after the first Colab install.
+vllm==0.34.0

@@ -1,0 +1,5 @@
+You can call tools, one per reply. To call a tool, end your reply with one line in exactly this format:
+Action: {"tool": "<tool name>", "args": {<arguments as JSON>}}
+Then stop and wait. The result comes back as an Observation. You can make at most {budget} tool calls. Do not write a Final answer in a reply that calls a tool.
+Tools:
+{tool_list}

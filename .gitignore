@@ -226,4 +226,18 @@ docs/course/
 .claude/
 CLAUDE.md
 .env
-data/
+/data/
+# --- project additions ---
+.venv/
+results/detector_cache/
+results/*.log
+results/profiling/*.png
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+wandb/
+weave/

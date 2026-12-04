@@ -1,0 +1,15 @@
+# Core (CPU) dependencies, pinned. Used on the laptop (tests, data prep, analysis) and on Colab.
+# The GPU stack (vLLM, torch, transformers) is in requirements-gpu.txt and is installed on Colab only.
+numpy==2.5.5
+pandas==3.1.2
+PyYAML==6.0.4
+pillow==13.0.0          # pinned: image resizing must be bit-identical across machines (manifest pixel hashes)
+requests==2.34.2
+huggingface_hub==2.6.0
+langgraph==1.2.25
+langchain-core==1.9.0
+openai==3.63.0
+scipy==1.18.1
+tqdm==4.70.1
+python-dotenv==1.2.4
+pytest==9.2.0

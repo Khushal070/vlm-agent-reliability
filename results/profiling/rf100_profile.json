@@ -1,0 +1,2837 @@
+{
+ "aerial-airport": {
+  "splits": {
+   "test": {
+    "n_images": 34,
+    "n_annotations": 372,
+    "categories": [
+     "airplane"
+    ],
+    "per_class": {
+     "airplane": {
+      "images_with_class": 34,
+      "images_qualifying": 27,
+      "median_count_qualifying": 7,
+      "max_count": 59,
+      "annotations": 372
+     }
+    }
+   },
+   "train": {
+    "n_images": 233,
+    "n_annotations": 3595,
+    "categories": [
+     "airplane"
+    ],
+    "per_class": {
+     "airplane": {
+      "images_with_class": 233,
+      "images_qualifying": 162,
+      "median_count_qualifying": 8,
+      "max_count": 95,
+      "annotations": 3595
+     }
+    }
+   },
+   "valid": {
+    "n_images": 66,
+    "n_annotations": 1117,
+    "categories": [
+     "airplane"
+    ],
+    "per_class": {
+     "airplane": {
+      "images_with_class": 66,
+      "images_qualifying": 48,
+      "median_count_qualifying": 10,
+      "max_count": 64,
+      "annotations": 1117
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "airplane": 75
+  }
+ },
+ "-grccs": {
+  "splits": {
+   "test": {
+    "n_images": 119,
+    "n_annotations": 742,
+    "categories": [
+     "hammer",
+     "hanger bar",
+     "hook",
+     "pedestal",
+     "pillar",
+     "pillar with bracket",
+     "safety joint"
+    ],
+    "per_class": {
+     "hammer": {
+      "images_with_class": 82,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 83
+     },
+     "hanger bar": {
+      "images_with_class": 4,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 4
+     },
+     "hook": {
+      "images_with_class": 75,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 82
+     },
+     "pedestal": {
+      "images_with_class": 117,
+      "images_qualifying": 97,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 252
+     },
+     "pillar": {
+      "images_with_class": 92,
+      "images_qualifying": 30,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 125
+     },
+     "pillar with bracket": {
+      "images_with_class": 65,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 69
+     },
+     "safety joint": {
+      "images_with_class": 102,
+      "images_qualifying": 23,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 127
+     }
+    }
+   },
+   "train": {
+    "n_images": 828,
+    "n_annotations": 5099,
+    "categories": [
+     "hammer",
+     "hanger bar",
+     "hook",
+     "pedestal",
+     "pillar",
+     "pillar with bracket",
+     "safety joint"
+    ],
+    "per_class": {
+     "hammer": {
+      "images_with_class": 530,
+      "images_qualifying": 21,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 553
+     },
+     "hanger bar": {
+      "images_with_class": 40,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 42
+     },
+     "hook": {
+      "images_with_class": 527,
+      "images_qualifying": 64,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 613
+     },
+     "pedestal": {
+      "images_with_class": 813,
+      "images_qualifying": 689,
+      "median_count_qualifying": 2,
+      "max_count": 6,
+      "annotations": 1670
+     },
+     "pillar": {
+      "images_with_class": 682,
+      "images_qualifying": 218,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 916
+     },
+     "pillar with bracket": {
+      "images_with_class": 460,
+      "images_qualifying": 21,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 484
+     },
+     "safety joint": {
+      "images_with_class": 682,
+      "images_qualifying": 128,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 821
+     }
+    }
+   },
+   "valid": {
+    "n_images": 236,
+    "n_annotations": 1490,
+    "categories": [
+     "hammer",
+     "hanger bar",
+     "hook",
+     "pedestal",
+     "pillar",
+     "pillar with bracket",
+     "safety joint"
+    ],
+    "per_class": {
+     "hammer": {
+      "images_with_class": 170,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 175
+     },
+     "hanger bar": {
+      "images_with_class": 10,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 12
+     },
+     "hook": {
+      "images_with_class": 145,
+      "images_qualifying": 18,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 168
+     },
+     "pedestal": {
+      "images_with_class": 234,
+      "images_qualifying": 192,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 490
+     },
+     "pillar": {
+      "images_with_class": 193,
+      "images_qualifying": 68,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 271
+     },
+     "pillar with bracket": {
+      "images_with_class": 138,
+      "images_qualifying": 7,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 145
+     },
+     "safety joint": {
+      "images_with_class": 195,
+      "images_qualifying": 34,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 229
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "hammer": 6,
+   "hanger bar": 2,
+   "hook": 24,
+   "pedestal": 289,
+   "pillar": 98,
+   "pillar with bracket": 10,
+   "safety joint": 57
+  }
+ },
+ "2024-frc": {
+  "splits": {
+   "test": {
+    "n_images": 141,
+    "n_annotations": 475,
+    "categories": [
+     "black_robot",
+     "blue_display",
+     "blue_robot",
+     "note",
+     "notes",
+     "red_display",
+     "red_robot",
+     "speaker_blue",
+     "speaker_red",
+     "subwoofer_blue",
+     "subwoofer_red"
+    ],
+    "per_class": {
+     "black_robot": {
+      "images_with_class": 19,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 20
+     },
+     "blue_display": {
+      "images_with_class": 28,
+      "images_qualifying": 10,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 50
+     },
+     "blue_robot": {
+      "images_with_class": 37,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 41
+     },
+     "note": {
+      "images_with_class": 98,
+      "images_qualifying": 50,
+      "median_count_qualifying": 3,
+      "max_count": 12,
+      "annotations": 210
+     },
+     "notes": {
+      "images_with_class": 15,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 21
+     },
+     "red_display": {
+      "images_with_class": 22,
+      "images_qualifying": 2,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 25
+     },
+     "red_robot": {
+      "images_with_class": 42,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 46
+     },
+     "speaker_blue": {
+      "images_with_class": 12,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 12
+     },
+     "speaker_red": {
+      "images_with_class": 17,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 17
+     },
+     "subwoofer_blue": {
+      "images_with_class": 14,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 14
+     },
+     "subwoofer_red": {
+      "images_with_class": 19,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 19
+     }
+    }
+   },
+   "train": {
+    "n_images": 981,
+    "n_annotations": 3042,
+    "categories": [
+     "black_robot",
+     "blue_display",
+     "blue_robot",
+     "note",
+     "notes",
+     "red_display",
+     "red_robot",
+     "speaker_blue",
+     "speaker_red",
+     "subwoofer_blue",
+     "subwoofer_red"
+    ],
+    "per_class": {
+     "black_robot": {
+      "images_with_class": 106,
+      "images_qualifying": 12,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 119
+     },
+     "blue_display": {
+      "images_with_class": 194,
+      "images_qualifying": 58,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 314
+     },
+     "blue_robot": {
+      "images_with_class": 277,
+      "images_qualifying": 8,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 285
+     },
+     "note": {
+      "images_with_class": 647,
+      "images_qualifying": 287,
+      "median_count_qualifying": 2,
+      "max_count": 17,
+      "annotations": 1180
+     },
+     "notes": {
+      "images_with_class": 124,
+      "images_qualifying": 52,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 181
+     },
+     "red_display": {
+      "images_with_class": 155,
+      "images_qualifying": 36,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 195
+     },
+     "red_robot": {
+      "images_with_class": 295,
+      "images_qualifying": 17,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 319
+     },
+     "speaker_blue": {
+      "images_with_class": 67,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 68
+     },
+     "speaker_red": {
+      "images_with_class": 136,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 137
+     },
+     "subwoofer_blue": {
+      "images_with_class": 105,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 106
+     },
+     "subwoofer_red": {
+      "images_with_class": 138,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 138
+     }
+    }
+   },
+   "valid": {
+    "n_images": 280,
+    "n_annotations": 888,
+    "categories": [
+     "black_robot",
+     "blue_display",
+     "blue_robot",
+     "note",
+     "notes",
+     "red_display",
+     "red_robot",
+     "speaker_blue",
+     "speaker_red",
+     "subwoofer_blue",
+     "subwoofer_red"
+    ],
+    "per_class": {
+     "black_robot": {
+      "images_with_class": 25,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 33
+     },
+     "blue_display": {
+      "images_with_class": 58,
+      "images_qualifying": 12,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 83
+     },
+     "blue_robot": {
+      "images_with_class": 72,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 74
+     },
+     "note": {
+      "images_with_class": 192,
+      "images_qualifying": 87,
+      "median_count_qualifying": 2,
+      "max_count": 10,
+      "annotations": 344
+     },
+     "notes": {
+      "images_with_class": 38,
+      "images_qualifying": 21,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 61
+     },
+     "red_display": {
+      "images_with_class": 49,
+      "images_qualifying": 14,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 67
+     },
+     "red_robot": {
+      "images_with_class": 86,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 92
+     },
+     "speaker_blue": {
+      "images_with_class": 18,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 18
+     },
+     "speaker_red": {
+      "images_with_class": 47,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 47
+     },
+     "subwoofer_blue": {
+      "images_with_class": 25,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 25
+     },
+     "subwoofer_red": {
+      "images_with_class": 43,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 44
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "black_robot": 7,
+   "blue_display": 22,
+   "blue_robot": 6,
+   "note": 137,
+   "notes": 27,
+   "red_display": 16,
+   "red_robot": 8,
+   "speaker_blue": 0,
+   "speaker_red": 0,
+   "subwoofer_blue": 0,
+   "subwoofer_red": 1
+  }
+ },
+ "asphaltdistressdetection": {
+  "splits": {
+   "test": {
+    "n_images": 316,
+    "n_annotations": 496,
+    "categories": [
+     "Alligator crack",
+     "Longitudinal crack",
+     "Oblique crack",
+     "Pothole",
+     "Repair",
+     "Transverse crack"
+    ],
+    "per_class": {
+     "Alligator crack": {
+      "images_with_class": 39,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 41
+     },
+     "Longitudinal crack": {
+      "images_with_class": 96,
+      "images_qualifying": 25,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 130
+     },
+     "Oblique crack": {
+      "images_with_class": 7,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 9
+     },
+     "Pothole": {
+      "images_with_class": 9,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 13
+     },
+     "Repair": {
+      "images_with_class": 126,
+      "images_qualifying": 31,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 172
+     },
+     "Transverse crack": {
+      "images_with_class": 110,
+      "images_qualifying": 20,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 131
+     }
+    }
+   },
+   "train": {
+    "n_images": 2200,
+    "n_annotations": 3475,
+    "categories": [
+     "Alligator crack",
+     "Longitudinal crack",
+     "Oblique crack",
+     "Pothole",
+     "Repair",
+     "Transverse crack"
+    ],
+    "per_class": {
+     "Alligator crack": {
+      "images_with_class": 260,
+      "images_qualifying": 32,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 296
+     },
+     "Longitudinal crack": {
+      "images_with_class": 703,
+      "images_qualifying": 179,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 921
+     },
+     "Oblique crack": {
+      "images_with_class": 103,
+      "images_qualifying": 19,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 123
+     },
+     "Pothole": {
+      "images_with_class": 45,
+      "images_qualifying": 14,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 61
+     },
+     "Repair": {
+      "images_with_class": 798,
+      "images_qualifying": 257,
+      "median_count_qualifying": 2,
+      "max_count": 6,
+      "annotations": 1161
+     },
+     "Transverse crack": {
+      "images_with_class": 743,
+      "images_qualifying": 153,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 913
+     }
+    }
+   },
+   "valid": {
+    "n_images": 628,
+    "n_annotations": 998,
+    "categories": [
+     "Alligator crack",
+     "Longitudinal crack",
+     "Oblique crack",
+     "Pothole",
+     "Repair",
+     "Transverse crack"
+    ],
+    "per_class": {
+     "Alligator crack": {
+      "images_with_class": 64,
+      "images_qualifying": 13,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 77
+     },
+     "Longitudinal crack": {
+      "images_with_class": 226,
+      "images_qualifying": 52,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 288
+     },
+     "Oblique crack": {
+      "images_with_class": 29,
+      "images_qualifying": 8,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 41
+     },
+     "Pothole": {
+      "images_with_class": 14,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 20
+     },
+     "Repair": {
+      "images_with_class": 208,
+      "images_qualifying": 64,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 289
+     },
+     "Transverse crack": {
+      "images_with_class": 223,
+      "images_qualifying": 50,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 283
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "Alligator crack": 15,
+   "Longitudinal crack": 77,
+   "Oblique crack": 10,
+   "Pothole": 9,
+   "Repair": 95,
+   "Transverse crack": 70
+  }
+ },
+ "cable-damage": {
+  "splits": {
+   "test": {
+    "n_images": 133,
+    "n_annotations": 152,
+    "categories": [
+     "break",
+     "thunderbolt"
+    ],
+    "per_class": {
+     "break": {
+      "images_with_class": 76,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 80
+     },
+     "thunderbolt": {
+      "images_with_class": 59,
+      "images_qualifying": 10,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 72
+     }
+    }
+   },
+   "train": {
+    "n_images": 921,
+    "n_annotations": 1118,
+    "categories": [
+     "break",
+     "thunderbolt"
+    ],
+    "per_class": {
+     "break": {
+      "images_with_class": 548,
+      "images_qualifying": 29,
+      "median_count_qualifying": 2,
+      "max_count": 9,
+      "annotations": 599
+     },
+     "thunderbolt": {
+      "images_with_class": 413,
+      "images_qualifying": 89,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 519
+     }
+    }
+   },
+   "valid": {
+    "n_images": 263,
+    "n_annotations": 310,
+    "categories": [
+     "break",
+     "thunderbolt"
+    ],
+    "per_class": {
+     "break": {
+      "images_with_class": 154,
+      "images_qualifying": 7,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 163
+     },
+     "thunderbolt": {
+      "images_with_class": 119,
+      "images_qualifying": 24,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 147
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "break": 11,
+   "thunderbolt": 34
+  }
+ },
+ "conveyor-t-shirts": {
+  "splits": {
+   "test": {
+    "n_images": 45,
+    "n_annotations": 302,
+    "categories": [
+     "T-shirt"
+    ],
+    "per_class": {
+     "T-shirt": {
+      "images_with_class": 45,
+      "images_qualifying": 45,
+      "median_count_qualifying": 6,
+      "max_count": 14,
+      "annotations": 302
+     }
+    }
+   },
+   "train": {
+    "n_images": 315,
+    "n_annotations": 2130,
+    "categories": [
+     "T-shirt"
+    ],
+    "per_class": {
+     "T-shirt": {
+      "images_with_class": 315,
+      "images_qualifying": 302,
+      "median_count_qualifying": 7,
+      "max_count": 15,
+      "annotations": 2130
+     }
+    }
+   },
+   "valid": {
+    "n_images": 90,
+    "n_annotations": 653,
+    "categories": [
+     "T-shirt"
+    ],
+    "per_class": {
+     "T-shirt": {
+      "images_with_class": 90,
+      "images_qualifying": 86,
+      "median_count_qualifying": 7,
+      "max_count": 16,
+      "annotations": 653
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "T-shirt": 131
+  }
+ },
+ "dataconvert": {
+  "splits": {
+   "test": {
+    "n_images": 19,
+    "n_annotations": 107,
+    "categories": [
+     "Normal Panel"
+    ],
+    "per_class": {
+     "Normal Panel": {
+      "images_with_class": 19,
+      "images_qualifying": 19,
+      "median_count_qualifying": 6,
+      "max_count": 8,
+      "annotations": 107
+     }
+    }
+   },
+   "train": {
+    "n_images": 125,
+    "n_annotations": 665,
+    "categories": [
+     "Normal Panel"
+    ],
+    "per_class": {
+     "Normal Panel": {
+      "images_with_class": 125,
+      "images_qualifying": 114,
+      "median_count_qualifying": 6,
+      "max_count": 8,
+      "annotations": 665
+     }
+    }
+   },
+   "valid": {
+    "n_images": 35,
+    "n_annotations": 178,
+    "categories": [
+     "Normal Panel"
+    ],
+    "per_class": {
+     "Normal Panel": {
+      "images_with_class": 35,
+      "images_qualifying": 32,
+      "median_count_qualifying": 5,
+      "max_count": 8,
+      "annotations": 178
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "Normal Panel": 51
+  }
+ },
+ "deeppcb": {
+  "splits": {
+   "test": {
+    "n_images": 150,
+    "n_annotations": 998,
+    "categories": [
+     "copper",
+     "mousebite",
+     "open",
+     "pin-hole",
+     "short",
+     "spur"
+    ],
+    "per_class": {
+     "copper": {
+      "images_with_class": 122,
+      "images_qualifying": 22,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 145
+     },
+     "mousebite": {
+      "images_with_class": 128,
+      "images_qualifying": 50,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 190
+     },
+     "open": {
+      "images_with_class": 134,
+      "images_qualifying": 48,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 189
+     },
+     "pin-hole": {
+      "images_with_class": 127,
+      "images_qualifying": 19,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 146
+     },
+     "short": {
+      "images_with_class": 105,
+      "images_qualifying": 39,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 152
+     },
+     "spur": {
+      "images_with_class": 124,
+      "images_qualifying": 46,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 176
+     }
+    }
+   },
+   "train": {
+    "n_images": 1050,
+    "n_annotations": 7037,
+    "categories": [
+     "copper",
+     "mousebite",
+     "open",
+     "pin-hole",
+     "short",
+     "spur"
+    ],
+    "per_class": {
+     "copper": {
+      "images_with_class": 863,
+      "images_qualifying": 163,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 1029
+     },
+     "mousebite": {
+      "images_with_class": 893,
+      "images_qualifying": 406,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 1384
+     },
+     "open": {
+      "images_with_class": 944,
+      "images_qualifying": 368,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 1371
+     },
+     "pin-hole": {
+      "images_with_class": 918,
+      "images_qualifying": 123,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 1046
+     },
+     "short": {
+      "images_with_class": 779,
+      "images_qualifying": 239,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 1057
+     },
+     "spur": {
+      "images_with_class": 836,
+      "images_qualifying": 268,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 1150
+     }
+    }
+   },
+   "valid": {
+    "n_images": 300,
+    "n_annotations": 1978,
+    "categories": [
+     "copper",
+     "mousebite",
+     "open",
+     "pin-hole",
+     "short",
+     "spur"
+    ],
+    "per_class": {
+     "copper": {
+      "images_with_class": 256,
+      "images_qualifying": 44,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 300
+     },
+     "mousebite": {
+      "images_with_class": 248,
+      "images_qualifying": 114,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 391
+     },
+     "open": {
+      "images_with_class": 266,
+      "images_qualifying": 91,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 382
+     },
+     "pin-hole": {
+      "images_with_class": 270,
+      "images_qualifying": 39,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 309
+     },
+     "short": {
+      "images_with_class": 217,
+      "images_qualifying": 70,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 297
+     },
+     "spur": {
+      "images_with_class": 224,
+      "images_qualifying": 68,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 299
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "copper": 66,
+   "mousebite": 164,
+   "open": 139,
+   "pin-hole": 58,
+   "short": 109,
+   "spur": 114
+  }
+ },
+ "infraredimageofpowerequipment": {
+  "splits": {
+   "test": {
+    "n_images": 75,
+    "n_annotations": 164,
+    "categories": [
+     "arrester",
+     "breaker",
+     "bushing",
+     "clamp",
+     "current-transformer",
+     "disconnector",
+     "disconnector2",
+     "insulator",
+     "transformer"
+    ],
+    "per_class": {
+     "arrester": {
+      "images_with_class": 6,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 10
+     },
+     "breaker": {
+      "images_with_class": 11,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 12
+     },
+     "bushing": {
+      "images_with_class": 6,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 12
+     },
+     "clamp": {
+      "images_with_class": 9,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 15
+     },
+     "current-transformer": {
+      "images_with_class": 16,
+      "images_qualifying": 10,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 33
+     },
+     "disconnector": {
+      "images_with_class": 18,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 18
+     },
+     "disconnector2": {
+      "images_with_class": 10,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 15
+     },
+     "insulator": {
+      "images_with_class": 14,
+      "images_qualifying": 12,
+      "median_count_qualifying": 4,
+      "max_count": 7,
+      "annotations": 45
+     },
+     "transformer": {
+      "images_with_class": 4,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 4
+     }
+    }
+   },
+   "train": {
+    "n_images": 515,
+    "n_annotations": 1248,
+    "categories": [
+     "arrester",
+     "breaker",
+     "bushing",
+     "clamp",
+     "current-transformer",
+     "disconnector",
+     "disconnector2",
+     "insulator",
+     "transformer"
+    ],
+    "per_class": {
+     "arrester": {
+      "images_with_class": 57,
+      "images_qualifying": 34,
+      "median_count_qualifying": 2,
+      "max_count": 9,
+      "annotations": 122
+     },
+     "breaker": {
+      "images_with_class": 66,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 72
+     },
+     "bushing": {
+      "images_with_class": 57,
+      "images_qualifying": 30,
+      "median_count_qualifying": 3,
+      "max_count": 5,
+      "annotations": 108
+     },
+     "clamp": {
+      "images_with_class": 86,
+      "images_qualifying": 50,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 158
+     },
+     "current-transformer": {
+      "images_with_class": 103,
+      "images_qualifying": 64,
+      "median_count_qualifying": 3,
+      "max_count": 5,
+      "annotations": 215
+     },
+     "disconnector": {
+      "images_with_class": 86,
+      "images_qualifying": 4,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 92
+     },
+     "disconnector2": {
+      "images_with_class": 40,
+      "images_qualifying": 15,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 58
+     },
+     "insulator": {
+      "images_with_class": 129,
+      "images_qualifying": 107,
+      "median_count_qualifying": 3,
+      "max_count": 8,
+      "annotations": 387
+     },
+     "transformer": {
+      "images_with_class": 35,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 36
+     }
+    }
+   },
+   "valid": {
+    "n_images": 147,
+    "n_annotations": 341,
+    "categories": [
+     "arrester",
+     "breaker",
+     "bushing",
+     "clamp",
+     "current-transformer",
+     "disconnector",
+     "disconnector2",
+     "insulator",
+     "transformer"
+    ],
+    "per_class": {
+     "arrester": {
+      "images_with_class": 17,
+      "images_qualifying": 12,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 36
+     },
+     "breaker": {
+      "images_with_class": 22,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 23
+     },
+     "bushing": {
+      "images_with_class": 17,
+      "images_qualifying": 12,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 37
+     },
+     "clamp": {
+      "images_with_class": 21,
+      "images_qualifying": 14,
+      "median_count_qualifying": 3,
+      "max_count": 5,
+      "annotations": 47
+     },
+     "current-transformer": {
+      "images_with_class": 26,
+      "images_qualifying": 17,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 54
+     },
+     "disconnector": {
+      "images_with_class": 27,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 28
+     },
+     "disconnector2": {
+      "images_with_class": 12,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 19
+     },
+     "insulator": {
+      "images_with_class": 30,
+      "images_qualifying": 25,
+      "median_count_qualifying": 3,
+      "max_count": 6,
+      "annotations": 83
+     },
+     "transformer": {
+      "images_with_class": 14,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 14
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "arrester": 15,
+   "breaker": 2,
+   "bushing": 17,
+   "clamp": 19,
+   "current-transformer": 27,
+   "disconnector": 1,
+   "disconnector2": 10,
+   "insulator": 37,
+   "transformer": 0
+  }
+ },
+ "ism-band-packet-detection": {
+  "splits": {
+   "test": {
+    "n_images": 38,
+    "n_annotations": 93,
+    "categories": [
+     "bluetooth",
+     "drone",
+     "weak_bluetooth"
+    ],
+    "per_class": {
+     "bluetooth": {
+      "images_with_class": 19,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 25
+     },
+     "drone": {
+      "images_with_class": 18,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 23
+     },
+     "weak_bluetooth": {
+      "images_with_class": 24,
+      "images_qualifying": 15,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 45
+     }
+    }
+   },
+   "train": {
+    "n_images": 258,
+    "n_annotations": 566,
+    "categories": [
+     "bluetooth",
+     "drone",
+     "weak_bluetooth"
+    ],
+    "per_class": {
+     "bluetooth": {
+      "images_with_class": 153,
+      "images_qualifying": 62,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 234
+     },
+     "drone": {
+      "images_with_class": 123,
+      "images_qualifying": 31,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 159
+     },
+     "weak_bluetooth": {
+      "images_with_class": 120,
+      "images_qualifying": 42,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 173
+     }
+    }
+   },
+   "valid": {
+    "n_images": 74,
+    "n_annotations": 155,
+    "categories": [
+     "bluetooth",
+     "drone",
+     "weak_bluetooth"
+    ],
+    "per_class": {
+     "bluetooth": {
+      "images_with_class": 43,
+      "images_qualifying": 11,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 57
+     },
+     "drone": {
+      "images_with_class": 34,
+      "images_qualifying": 14,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 50
+     },
+     "weak_bluetooth": {
+      "images_with_class": 35,
+      "images_qualifying": 9,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 48
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "bluetooth": 16,
+   "drone": 18,
+   "weak_bluetooth": 24
+  }
+ },
+ "needle-base-tip-min-max": {
+  "splits": {
+   "test": {
+    "n_images": 151,
+    "n_annotations": 755,
+    "categories": [
+     "center",
+     "max",
+     "meter",
+     "min",
+     "pointer tip"
+    ],
+    "per_class": {
+     "center": {
+      "images_with_class": 151,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 151
+     },
+     "max": {
+      "images_with_class": 151,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 151
+     },
+     "meter": {
+      "images_with_class": 151,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 151
+     },
+     "min": {
+      "images_with_class": 151,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 151
+     },
+     "pointer tip": {
+      "images_with_class": 151,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 151
+     }
+    }
+   },
+   "train": {
+    "n_images": 1048,
+    "n_annotations": 5240,
+    "categories": [
+     "center",
+     "max",
+     "meter",
+     "min",
+     "pointer tip"
+    ],
+    "per_class": {
+     "center": {
+      "images_with_class": 1048,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 1048
+     },
+     "max": {
+      "images_with_class": 1048,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 1048
+     },
+     "meter": {
+      "images_with_class": 1048,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 1048
+     },
+     "min": {
+      "images_with_class": 1048,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 1048
+     },
+     "pointer tip": {
+      "images_with_class": 1048,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 1048
+     }
+    }
+   },
+   "valid": {
+    "n_images": 299,
+    "n_annotations": 1495,
+    "categories": [
+     "center",
+     "max",
+     "meter",
+     "min",
+     "pointer tip"
+    ],
+    "per_class": {
+     "center": {
+      "images_with_class": 299,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 299
+     },
+     "max": {
+      "images_with_class": 299,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 299
+     },
+     "meter": {
+      "images_with_class": 299,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 299
+     },
+     "min": {
+      "images_with_class": 299,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 299
+     },
+     "pointer tip": {
+      "images_with_class": 299,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 299
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "center": 0,
+   "max": 0,
+   "meter": 0,
+   "min": 0,
+   "pointer tip": 0
+  }
+ },
+ "recode-waste": {
+  "splits": {
+   "test": {
+    "n_images": 251,
+    "n_annotations": 11310,
+    "categories": [
+     "aggregate",
+     "cardboard",
+     "hard plastic",
+     "metal",
+     "soft plastic",
+     "timber"
+    ],
+    "per_class": {
+     "aggregate": {
+      "images_with_class": 251,
+      "images_qualifying": 171,
+      "median_count_qualifying": 14,
+      "max_count": 82,
+      "annotations": 4524
+     },
+     "cardboard": {
+      "images_with_class": 208,
+      "images_qualifying": 161,
+      "median_count_qualifying": 3,
+      "max_count": 8,
+      "annotations": 583
+     },
+     "hard plastic": {
+      "images_with_class": 251,
+      "images_qualifying": 247,
+      "median_count_qualifying": 8,
+      "max_count": 18,
+      "annotations": 2085
+     },
+     "metal": {
+      "images_with_class": 251,
+      "images_qualifying": 238,
+      "median_count_qualifying": 9,
+      "max_count": 24,
+      "annotations": 2412
+     },
+     "soft plastic": {
+      "images_with_class": 217,
+      "images_qualifying": 152,
+      "median_count_qualifying": 3,
+      "max_count": 9,
+      "annotations": 537
+     },
+     "timber": {
+      "images_with_class": 243,
+      "images_qualifying": 228,
+      "median_count_qualifying": 5,
+      "max_count": 13,
+      "annotations": 1169
+     }
+    }
+   },
+   "train": {
+    "n_images": 1752,
+    "n_annotations": 77602,
+    "categories": [
+     "aggregate",
+     "cardboard",
+     "hard plastic",
+     "metal",
+     "soft plastic",
+     "timber"
+    ],
+    "per_class": {
+     "aggregate": {
+      "images_with_class": 1752,
+      "images_qualifying": 1173,
+      "median_count_qualifying": 14,
+      "max_count": 88,
+      "annotations": 31385
+     },
+     "cardboard": {
+      "images_with_class": 1491,
+      "images_qualifying": 1113,
+      "median_count_qualifying": 3,
+      "max_count": 18,
+      "annotations": 4127
+     },
+     "hard plastic": {
+      "images_with_class": 1749,
+      "images_qualifying": 1704,
+      "median_count_qualifying": 8,
+      "max_count": 20,
+      "annotations": 14079
+     },
+     "metal": {
+      "images_with_class": 1751,
+      "images_qualifying": 1676,
+      "median_count_qualifying": 9,
+      "max_count": 28,
+      "annotations": 16252
+     },
+     "soft plastic": {
+      "images_with_class": 1564,
+      "images_qualifying": 1132,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 3907
+     },
+     "timber": {
+      "images_with_class": 1703,
+      "images_qualifying": 1601,
+      "median_count_qualifying": 4,
+      "max_count": 15,
+      "annotations": 7852
+     }
+    }
+   },
+   "valid": {
+    "n_images": 500,
+    "n_annotations": 21718,
+    "categories": [
+     "aggregate",
+     "cardboard",
+     "hard plastic",
+     "metal",
+     "soft plastic",
+     "timber"
+    ],
+    "per_class": {
+     "aggregate": {
+      "images_with_class": 500,
+      "images_qualifying": 346,
+      "median_count_qualifying": 14,
+      "max_count": 45,
+      "annotations": 8804
+     },
+     "cardboard": {
+      "images_with_class": 424,
+      "images_qualifying": 328,
+      "median_count_qualifying": 3,
+      "max_count": 11,
+      "annotations": 1155
+     },
+     "hard plastic": {
+      "images_with_class": 500,
+      "images_qualifying": 489,
+      "median_count_qualifying": 8,
+      "max_count": 20,
+      "annotations": 3967
+     },
+     "metal": {
+      "images_with_class": 500,
+      "images_qualifying": 483,
+      "median_count_qualifying": 9,
+      "max_count": 23,
+      "annotations": 4535
+     },
+     "soft plastic": {
+      "images_with_class": 452,
+      "images_qualifying": 301,
+      "median_count_qualifying": 3,
+      "max_count": 9,
+      "annotations": 1055
+     },
+     "timber": {
+      "images_with_class": 487,
+      "images_qualifying": 459,
+      "median_count_qualifying": 4,
+      "max_count": 18,
+      "annotations": 2202
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "aggregate": 517,
+   "cardboard": 489,
+   "hard plastic": 736,
+   "metal": 721,
+   "soft plastic": 453,
+   "timber": 687
+  }
+ },
+ "screwdetectclassification": {
+  "splits": {
+   "test": {
+    "n_images": 37,
+    "n_annotations": 95,
+    "categories": [
+     "Hex Washer Screw",
+     "Hexagonal Bolt",
+     "Philips Screw",
+     "Pozidriv Screw",
+     "Torx Screw"
+    ],
+    "per_class": {
+     "Hex Washer Screw": {
+      "images_with_class": 2,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 2
+     },
+     "Hexagonal Bolt": {
+      "images_with_class": 12,
+      "images_qualifying": 10,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 22
+     },
+     "Philips Screw": {
+      "images_with_class": 20,
+      "images_qualifying": 16,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 38
+     },
+     "Pozidriv Screw": {
+      "images_with_class": 5,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 6
+     },
+     "Torx Screw": {
+      "images_with_class": 12,
+      "images_qualifying": 9,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 27
+     }
+    }
+   },
+   "train": {
+    "n_images": 259,
+    "n_annotations": 852,
+    "categories": [
+     "Hex Washer Screw",
+     "Hexagonal Bolt",
+     "Philips Screw",
+     "Pozidriv Screw",
+     "Torx Screw"
+    ],
+    "per_class": {
+     "Hex Washer Screw": {
+      "images_with_class": 42,
+      "images_qualifying": 26,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 98
+     },
+     "Hexagonal Bolt": {
+      "images_with_class": 98,
+      "images_qualifying": 89,
+      "median_count_qualifying": 2,
+      "max_count": 8,
+      "annotations": 271
+     },
+     "Philips Screw": {
+      "images_with_class": 100,
+      "images_qualifying": 84,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 208
+     },
+     "Pozidriv Screw": {
+      "images_with_class": 40,
+      "images_qualifying": 20,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 60
+     },
+     "Torx Screw": {
+      "images_with_class": 86,
+      "images_qualifying": 64,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 215
+     }
+    }
+   },
+   "valid": {
+    "n_images": 74,
+    "n_annotations": 216,
+    "categories": [
+     "Hex Washer Screw",
+     "Hexagonal Bolt",
+     "Philips Screw",
+     "Pozidriv Screw",
+     "Torx Screw"
+    ],
+    "per_class": {
+     "Hex Washer Screw": {
+      "images_with_class": 8,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 16
+     },
+     "Hexagonal Bolt": {
+      "images_with_class": 17,
+      "images_qualifying": 16,
+      "median_count_qualifying": 2,
+      "max_count": 8,
+      "annotations": 43
+     },
+     "Philips Screw": {
+      "images_with_class": 37,
+      "images_qualifying": 27,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 75
+     },
+     "Pozidriv Screw": {
+      "images_with_class": 9,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 13
+     },
+     "Torx Screw": {
+      "images_with_class": 26,
+      "images_qualifying": 21,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 69
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "Hex Washer Screw": 5,
+   "Hexagonal Bolt": 26,
+   "Philips Screw": 43,
+   "Pozidriv Screw": 5,
+   "Torx Screw": 30
+  }
+ },
+ "smd-components": {
+  "splits": {
+   "test": {
+    "n_images": 205,
+    "n_annotations": 1166,
+    "categories": [
+     "Capacitor",
+     "Capacitor Footprint",
+     "IC Bottom",
+     "IC Footprint",
+     "IC Top",
+     "LED Bottom",
+     "LED Footprint",
+     "LED TOp",
+     "Resistor Bottom",
+     "Resistor Footprint",
+     "Resistor Top"
+    ],
+    "per_class": {
+     "Capacitor": {
+      "images_with_class": 97,
+      "images_qualifying": 25,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 205
+     },
+     "Capacitor Footprint": {
+      "images_with_class": 52,
+      "images_qualifying": 49,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 137
+     },
+     "IC Bottom": {
+      "images_with_class": 17,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 17
+     },
+     "IC Footprint": {
+      "images_with_class": 51,
+      "images_qualifying": 1,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 52
+     },
+     "IC Top": {
+      "images_with_class": 61,
+      "images_qualifying": 10,
+      "median_count_qualifying": 4,
+      "max_count": 7,
+      "annotations": 96
+     },
+     "LED Bottom": {
+      "images_with_class": 21,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 21
+     },
+     "LED Footprint": {
+      "images_with_class": 49,
+      "images_qualifying": 49,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 99
+     },
+     "LED TOp": {
+      "images_with_class": 70,
+      "images_qualifying": 18,
+      "median_count_qualifying": 2,
+      "max_count": 9,
+      "annotations": 124
+     },
+     "Resistor Bottom": {
+      "images_with_class": 12,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 12
+     },
+     "Resistor Footprint": {
+      "images_with_class": 54,
+      "images_qualifying": 47,
+      "median_count_qualifying": 5,
+      "max_count": 5,
+      "annotations": 204
+     },
+     "Resistor Top": {
+      "images_with_class": 84,
+      "images_qualifying": 25,
+      "median_count_qualifying": 5,
+      "max_count": 8,
+      "annotations": 199
+     }
+    }
+   },
+   "train": {
+    "n_images": 1435,
+    "n_annotations": 8087,
+    "categories": [
+     "Capacitor",
+     "Capacitor Footprint",
+     "IC Bottom",
+     "IC Footprint",
+     "IC Top",
+     "LED Bottom",
+     "LED Footprint",
+     "LED TOp",
+     "Resistor Bottom",
+     "Resistor Footprint",
+     "Resistor Top"
+    ],
+    "per_class": {
+     "Capacitor": {
+      "images_with_class": 653,
+      "images_qualifying": 196,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 1322
+     },
+     "Capacitor Footprint": {
+      "images_with_class": 335,
+      "images_qualifying": 329,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 932
+     },
+     "IC Bottom": {
+      "images_with_class": 124,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 124
+     },
+     "IC Footprint": {
+      "images_with_class": 330,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 330
+     },
+     "IC Top": {
+      "images_with_class": 531,
+      "images_qualifying": 54,
+      "median_count_qualifying": 4,
+      "max_count": 8,
+      "annotations": 705
+     },
+     "LED Bottom": {
+      "images_with_class": 138,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 138
+     },
+     "LED Footprint": {
+      "images_with_class": 326,
+      "images_qualifying": 323,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 650
+     },
+     "LED TOp": {
+      "images_with_class": 546,
+      "images_qualifying": 172,
+      "median_count_qualifying": 2,
+      "max_count": 9,
+      "annotations": 905
+     },
+     "Resistor Bottom": {
+      "images_with_class": 124,
+      "images_qualifying": 6,
+      "median_count_qualifying": 4,
+      "max_count": 4,
+      "annotations": 140
+     },
+     "Resistor Footprint": {
+      "images_with_class": 337,
+      "images_qualifying": 319,
+      "median_count_qualifying": 5,
+      "max_count": 7,
+      "annotations": 1428
+     },
+     "Resistor Top": {
+      "images_with_class": 572,
+      "images_qualifying": 199,
+      "median_count_qualifying": 5,
+      "max_count": 9,
+      "annotations": 1413
+     }
+    }
+   },
+   "valid": {
+    "n_images": 410,
+    "n_annotations": 2400,
+    "categories": [
+     "Capacitor",
+     "Capacitor Footprint",
+     "IC Bottom",
+     "IC Footprint",
+     "IC Top",
+     "LED Bottom",
+     "LED Footprint",
+     "LED TOp",
+     "Resistor Bottom",
+     "Resistor Footprint",
+     "Resistor Top"
+    ],
+    "per_class": {
+     "Capacitor": {
+      "images_with_class": 199,
+      "images_qualifying": 61,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 437
+     },
+     "Capacitor Footprint": {
+      "images_with_class": 98,
+      "images_qualifying": 95,
+      "median_count_qualifying": 3,
+      "max_count": 5,
+      "annotations": 276
+     },
+     "IC Bottom": {
+      "images_with_class": 38,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 38
+     },
+     "IC Footprint": {
+      "images_with_class": 94,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 94
+     },
+     "IC Top": {
+      "images_with_class": 143,
+      "images_qualifying": 20,
+      "median_count_qualifying": 4,
+      "max_count": 7,
+      "annotations": 210
+     },
+     "LED Bottom": {
+      "images_with_class": 42,
+      "images_qualifying": 2,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 44
+     },
+     "LED Footprint": {
+      "images_with_class": 92,
+      "images_qualifying": 92,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 184
+     },
+     "LED TOp": {
+      "images_with_class": 161,
+      "images_qualifying": 55,
+      "median_count_qualifying": 2,
+      "max_count": 8,
+      "annotations": 276
+     },
+     "Resistor Bottom": {
+      "images_with_class": 27,
+      "images_qualifying": 6,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 41
+     },
+     "Resistor Footprint": {
+      "images_with_class": 98,
+      "images_qualifying": 87,
+      "median_count_qualifying": 5,
+      "max_count": 6,
+      "annotations": 378
+     },
+     "Resistor Top": {
+      "images_with_class": 163,
+      "images_qualifying": 59,
+      "median_count_qualifying": 5,
+      "max_count": 9,
+      "annotations": 422
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "Capacitor": 86,
+   "Capacitor Footprint": 144,
+   "IC Bottom": 0,
+   "IC Footprint": 1,
+   "IC Top": 30,
+   "LED Bottom": 2,
+   "LED Footprint": 141,
+   "LED TOp": 73,
+   "Resistor Bottom": 6,
+   "Resistor Footprint": 134,
+   "Resistor Top": 84
+  }
+ },
+ "tube": {
+  "splits": {
+   "test": {
+    "n_images": 38,
+    "n_annotations": 363,
+    "categories": [
+     "15ml_cap",
+     "15ml_tube",
+     "50ml_cap",
+     "50ml_tube",
+     "5ml_cap"
+    ],
+    "per_class": {
+     "15ml_cap": {
+      "images_with_class": 26,
+      "images_qualifying": 21,
+      "median_count_qualifying": 9,
+      "max_count": 17,
+      "annotations": 218
+     },
+     "15ml_tube": {
+      "images_with_class": 9,
+      "images_qualifying": 9,
+      "median_count_qualifying": 4,
+      "max_count": 8,
+      "annotations": 41
+     },
+     "50ml_cap": {
+      "images_with_class": 11,
+      "images_qualifying": 9,
+      "median_count_qualifying": 4,
+      "max_count": 7,
+      "annotations": 41
+     },
+     "50ml_tube": {
+      "images_with_class": 4,
+      "images_qualifying": 4,
+      "median_count_qualifying": 8,
+      "max_count": 8,
+      "annotations": 26
+     },
+     "5ml_cap": {
+      "images_with_class": 6,
+      "images_qualifying": 6,
+      "median_count_qualifying": 7,
+      "max_count": 8,
+      "annotations": 37
+     }
+    }
+   },
+   "train": {
+    "n_images": 256,
+    "n_annotations": 2852,
+    "categories": [
+     "15ml_cap",
+     "15ml_tube",
+     "50ml_cap",
+     "50ml_tube",
+     "5ml_cap"
+    ],
+    "per_class": {
+     "15ml_cap": {
+      "images_with_class": 186,
+      "images_qualifying": 137,
+      "median_count_qualifying": 10,
+      "max_count": 18,
+      "annotations": 1289
+     },
+     "15ml_tube": {
+      "images_with_class": 113,
+      "images_qualifying": 94,
+      "median_count_qualifying": 5,
+      "max_count": 18,
+      "annotations": 535
+     },
+     "50ml_cap": {
+      "images_with_class": 121,
+      "images_qualifying": 103,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 398
+     },
+     "50ml_tube": {
+      "images_with_class": 85,
+      "images_qualifying": 77,
+      "median_count_qualifying": 5,
+      "max_count": 8,
+      "annotations": 416
+     },
+     "5ml_cap": {
+      "images_with_class": 32,
+      "images_qualifying": 32,
+      "median_count_qualifying": 6,
+      "max_count": 9,
+      "annotations": 214
+     }
+    }
+   },
+   "valid": {
+    "n_images": 73,
+    "n_annotations": 775,
+    "categories": [
+     "15ml_cap",
+     "15ml_tube",
+     "50ml_cap",
+     "50ml_tube",
+     "5ml_cap"
+    ],
+    "per_class": {
+     "15ml_cap": {
+      "images_with_class": 51,
+      "images_qualifying": 40,
+      "median_count_qualifying": 7,
+      "max_count": 19,
+      "annotations": 301
+     },
+     "15ml_tube": {
+      "images_with_class": 36,
+      "images_qualifying": 34,
+      "median_count_qualifying": 5,
+      "max_count": 18,
+      "annotations": 165
+     },
+     "50ml_cap": {
+      "images_with_class": 38,
+      "images_qualifying": 30,
+      "median_count_qualifying": 3,
+      "max_count": 10,
+      "annotations": 135
+     },
+     "50ml_tube": {
+      "images_with_class": 27,
+      "images_qualifying": 24,
+      "median_count_qualifying": 4,
+      "max_count": 9,
+      "annotations": 116
+     },
+     "5ml_cap": {
+      "images_with_class": 9,
+      "images_qualifying": 9,
+      "median_count_qualifying": 6,
+      "max_count": 9,
+      "annotations": 58
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "15ml_cap": 61,
+   "15ml_tube": 43,
+   "50ml_cap": 39,
+   "50ml_tube": 28,
+   "5ml_cap": 15
+  }
+ },
+ "water-meter": {
+  "splits": {
+   "test": {
+    "n_images": 70,
+    "n_annotations": 444,
+    "categories": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "per_class": {
+     "0": {
+      "images_with_class": 59,
+      "images_qualifying": 35,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 105
+     },
+     "1": {
+      "images_with_class": 38,
+      "images_qualifying": 12,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 53
+     },
+     "2": {
+      "images_with_class": 30,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 35
+     },
+     "3": {
+      "images_with_class": 36,
+      "images_qualifying": 10,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 49
+     },
+     "4": {
+      "images_with_class": 32,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 37
+     },
+     "5": {
+      "images_with_class": 33,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 39
+     },
+     "6": {
+      "images_with_class": 23,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 26
+     },
+     "7": {
+      "images_with_class": 21,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 28
+     },
+     "8": {
+      "images_with_class": 32,
+      "images_qualifying": 4,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 36
+     },
+     "9": {
+      "images_with_class": 28,
+      "images_qualifying": 7,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 36
+     }
+    }
+   },
+   "train": {
+    "n_images": 478,
+    "n_annotations": 3089,
+    "categories": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "per_class": {
+     "0": {
+      "images_with_class": 383,
+      "images_qualifying": 259,
+      "median_count_qualifying": 2,
+      "max_count": 6,
+      "annotations": 780
+     },
+     "1": {
+      "images_with_class": 276,
+      "images_qualifying": 62,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 349
+     },
+     "2": {
+      "images_with_class": 218,
+      "images_qualifying": 47,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 273
+     },
+     "3": {
+      "images_with_class": 209,
+      "images_qualifying": 61,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 283
+     },
+     "4": {
+      "images_with_class": 190,
+      "images_qualifying": 34,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 230
+     },
+     "5": {
+      "images_with_class": 193,
+      "images_qualifying": 38,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 232
+     },
+     "6": {
+      "images_with_class": 190,
+      "images_qualifying": 44,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 239
+     },
+     "7": {
+      "images_with_class": 186,
+      "images_qualifying": 39,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 230
+     },
+     "8": {
+      "images_with_class": 196,
+      "images_qualifying": 50,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 254
+     },
+     "9": {
+      "images_with_class": 188,
+      "images_qualifying": 27,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 219
+     }
+    }
+   },
+   "valid": {
+    "n_images": 136,
+    "n_annotations": 877,
+    "categories": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "per_class": {
+     "0": {
+      "images_with_class": 118,
+      "images_qualifying": 77,
+      "median_count_qualifying": 2,
+      "max_count": 5,
+      "annotations": 237
+     },
+     "1": {
+      "images_with_class": 77,
+      "images_qualifying": 25,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 106
+     },
+     "2": {
+      "images_with_class": 58,
+      "images_qualifying": 13,
+      "median_count_qualifying": 2,
+      "max_count": 4,
+      "annotations": 75
+     },
+     "3": {
+      "images_with_class": 57,
+      "images_qualifying": 14,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 71
+     },
+     "4": {
+      "images_with_class": 55,
+      "images_qualifying": 8,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 63
+     },
+     "5": {
+      "images_with_class": 64,
+      "images_qualifying": 11,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 75
+     },
+     "6": {
+      "images_with_class": 54,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 61
+     },
+     "7": {
+      "images_with_class": 52,
+      "images_qualifying": 10,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 64
+     },
+     "8": {
+      "images_with_class": 47,
+      "images_qualifying": 12,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 62
+     },
+     "9": {
+      "images_with_class": 54,
+      "images_qualifying": 7,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 63
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "0": 112,
+   "1": 37,
+   "2": 18,
+   "3": 24,
+   "4": 12,
+   "5": 16,
+   "6": 9,
+   "7": 16,
+   "8": 16,
+   "9": 14
+  }
+ },
+ "wheel-defect-detection": {
+  "splits": {
+   "test": {
+    "n_images": 32,
+    "n_annotations": 96,
+    "categories": [
+     "Cracks-Scratches",
+     "Discoloration",
+     "Shelling",
+     "Wheel"
+    ],
+    "per_class": {
+     "Cracks-Scratches": {
+      "images_with_class": 20,
+      "images_qualifying": 1,
+      "median_count_qualifying": 3,
+      "max_count": 3,
+      "annotations": 22
+     },
+     "Discoloration": {
+      "images_with_class": 7,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 11
+     },
+     "Shelling": {
+      "images_with_class": 27,
+      "images_qualifying": 3,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 31
+     },
+     "Wheel": {
+      "images_with_class": 32,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 32
+     }
+    }
+   },
+   "train": {
+    "n_images": 216,
+    "n_annotations": 665,
+    "categories": [
+     "Cracks-Scratches",
+     "Discoloration",
+     "Shelling",
+     "Wheel"
+    ],
+    "per_class": {
+     "Cracks-Scratches": {
+      "images_with_class": 137,
+      "images_qualifying": 12,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 161
+     },
+     "Discoloration": {
+      "images_with_class": 46,
+      "images_qualifying": 24,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 76
+     },
+     "Shelling": {
+      "images_with_class": 178,
+      "images_qualifying": 31,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 212
+     },
+     "Wheel": {
+      "images_with_class": 216,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 216
+     }
+    }
+   },
+   "valid": {
+    "n_images": 61,
+    "n_annotations": 198,
+    "categories": [
+     "Cracks-Scratches",
+     "Discoloration",
+     "Shelling",
+     "Wheel"
+    ],
+    "per_class": {
+     "Cracks-Scratches": {
+      "images_with_class": 43,
+      "images_qualifying": 8,
+      "median_count_qualifying": 3,
+      "max_count": 4,
+      "annotations": 56
+     },
+     "Discoloration": {
+      "images_with_class": 14,
+      "images_qualifying": 5,
+      "median_count_qualifying": 2,
+      "max_count": 3,
+      "annotations": 21
+     },
+     "Shelling": {
+      "images_with_class": 54,
+      "images_qualifying": 6,
+      "median_count_qualifying": 2,
+      "max_count": 2,
+      "annotations": 60
+     },
+     "Wheel": {
+      "images_with_class": 61,
+      "images_qualifying": 0,
+      "median_count_qualifying": null,
+      "max_count": 1,
+      "annotations": 61
+     }
+    }
+   }
+  },
+  "eval_pool_qualifying": {
+   "Cracks-Scratches": 9,
+   "Discoloration": 8,
+   "Shelling": 9,
+   "Wheel": 0
+  }
+ }
+}

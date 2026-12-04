@@ -1,0 +1,4 @@
+# Tool descriptions shown to the agent (strategies C and D). Exact text, see DECISIONS.md D-18.
+detect_objects: 'detect_objects: runs the object detector on the whole image again and returns its detections. args: {}'
+zoom_in: 'zoom_in: returns an enlarged view of one region of the image. args: {"box": [x1, y1, x2, y2]} in pixel coordinates of the original image.'
+second_detector: 'second_detector: runs a different object detector (a separate model) on the whole image and returns its detections. args: {}'

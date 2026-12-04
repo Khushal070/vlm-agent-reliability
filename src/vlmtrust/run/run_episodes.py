@@ -1,0 +1,226 @@
+"""Run a stage of episodes against an OpenAI-compatible server (resumable).
+
+    python -m vlmtrust.run.run_episodes --stage pilot            # no-tool, first 30 images/domain
+    python -m vlmtrust.run.run_episodes --stage smoke            # A-D, first 3 images/domain, 30% error
+    python -m vlmtrust.run.run_episodes --stage grid             # M2 grid: A-D, first 20 images, rates 0/30/50
+
+Output: results/{stage}/episodes_{model_tag}.jsonl (+ _errors.jsonl), results/{stage}/run_meta_{model_tag}.json
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image
+
+from vlmtrust.agent.backend import OpenAIBackend
+from vlmtrust.agent.episode import episode_id, run_episode
+from vlmtrust.config import CONFIG_DIR, ROOT, load_experiment, load_models, results_dir
+from vlmtrust.data.build_manifest import image_path, load_manifest
+from vlmtrust.metrics.summaries import familiarity, smoke
+from vlmtrust.run.episode_log import EpisodeLog, read_jsonl
+
+
+def stage_plan(stage: str, cfg: dict) -> dict:
+    if stage == "pilot":
+        return {"strategies": ["no_tool"], "n_images": cfg["pilot_images_per_domain"], "rates": [None]}
+    if stage == "smoke":
+        return {"strategies": cfg["strategies"], "n_images": cfg["smoke_images_per_domain"], "rates": [cfg["smoke_error_rate"]]}
+    if stage == "grid":
+        return {"strategies": cfg["strategies"], "n_images": cfg["m2_images_per_domain"], "rates": cfg["m2_error_rates"]}
+    if stage == "full":
+        return {"strategies": cfg["strategies"], "n_images": cfg["images_per_domain"], "rates": cfg["error_rates"]}
+    if stage == "baseline":
+        return {"strategies": ["no_tool"], "n_images": cfg["images_per_domain"], "rates": [None]}
+    raise ValueError(stage)
+
+
+def _sha_files(paths: list[Path]) -> str:
+    h = hashlib.sha256()
+    for p in sorted(paths):
+        h.update(p.name.encode())
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def run_meta(base_url: str, model_cfg: dict, served: str) -> dict:
+    import requests
+
+    meta = {"model_id": model_cfg["model_id"], "served_model": served, "base_url": base_url,
+            "python": sys.version.split()[0], "platform": platform.platform(),
+            "config_sha": _sha_files(list(CONFIG_DIR.glob("*.yaml"))),
+            "prompts_sha": _sha_files(list((CONFIG_DIR / "prompts").glob("*")))}
+    try:
+        meta["git_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:
+        meta["git_commit"] = None
+    try:
+        root = base_url.rsplit("/v1", 1)[0]
+        meta["server_version"] = requests.get(f"{root}/version", timeout=10).json()
+    except Exception:
+        meta["server_version"] = None
+    try:
+        from huggingface_hub import model_info
+
+        meta["model_revision_sha"] = model_info(model_cfg["model_id"]).sha
+    except Exception:
+        meta["model_revision_sha"] = None
+    try:
+        import importlib.metadata as md
+
+        meta["packages"] = {p: md.version(p) for p in ("vllm", "transformers", "torch", "langgraph", "openai", "pillow")
+                            if _has(md, p)}
+    except Exception:
+        pass
+    return meta
+
+
+def _has(md, p: str) -> bool:
+    try:
+        md.version(p)
+        return True
+    except Exception:
+        return False
+
+
+async def _served_model(base_url: str, api_key: str) -> str:
+    from openai import AsyncOpenAI
+
+    client = AsyncOpenAI(base_url=base_url, api_key=api_key)
+    models = await client.models.list()
+    return models.data[0].id
+
+
+async def main_async(args) -> None:
+    cfg = load_experiment()
+    mcfg = load_models()[args.model]
+    plan = stage_plan(args.stage, cfg)
+    if args.strategies:
+        plan["strategies"] = args.strategies
+    if args.n_images:
+        plan["n_images"] = args.n_images
+    if args.rates:
+        plan["rates"] = [float(r) for r in args.rates]
+
+    base_url = args.base_url or mcfg["base_url"]
+    api_key = os.environ.get(mcfg["api_key_env"], "") if mcfg.get("api_key_env") else "EMPTY"
+    tag = mcfg["tag"]
+    if args.dry_run:
+        # pipeline check without a server: a scripted model that always answers 3 (no tool calls)
+        from vlmtrust.agent.backend import ScriptedBackend
+
+        served, tag = "dry-run", "dryrun"
+        backend = ScriptedBackend(lambda m, i: "Dry run.\nFinal answer: 3")
+    else:
+        served = args.served_model or await _served_model(base_url, api_key)
+        backend = OpenAIBackend(base_url, served, api_key, cfg["agent"]["temperature"], cfg["agent"]["seed"],
+                                cfg["agent"]["max_tokens_per_turn"])
+
+    out_dir = results_dir() / args.stage
+    log = EpisodeLog(out_dir / f"episodes_{tag}.jsonl")
+    meta_path = out_dir / f"run_meta_{tag}.json"
+
+    jobs = []
+    tool_outputs, owl = {}, {}
+    for d in args.domains:
+        recs = load_manifest(d)[: plan["n_images"]]
+        needs_tool = any(s != "no_tool" for s in plan["strategies"])
+        if needs_tool:
+            from vlmtrust.tools.build_tool_outputs import load_tool_outputs
+
+            tool_outputs[d] = load_tool_outputs(d)
+        if "D" in plan["strategies"]:
+            from vlmtrust.detectors.run_cache import load_cache
+            from vlmtrust.tools.toolbox import serve_owlv2
+
+            thr = cfg["detectors"]["owlv2"]["threshold"]
+            owl[d] = {iid: serve_owlv2(c, thr) for iid, c in load_cache("owlv2", d).items()}
+        for r in recs:
+            for s in plan["strategies"]:
+                for rate in (plan["rates"] if s != "no_tool" else [None]):
+                    eid = episode_id(tag, s, r["image_id"], rate)
+                    if eid not in log.done:
+                        jobs.append((d, r, s, rate))
+    total_planned = len(jobs) + len(log.done)
+    print(f"{args.stage}: {len(jobs)} episodes to run ({len(log.done)} already done), model={served}", flush=True)
+
+    sem = asyncio.Semaphore(args.concurrency or cfg["agent"]["concurrency"])
+    n_ok = n_err = 0
+    t_start = time.time()
+
+    async def one(d, r, s, rate):
+        nonlocal n_ok, n_err
+        async with sem:
+            eid = episode_id(tag, s, r["image_id"], rate)
+            try:
+                img = Image.open(image_path(r)).convert("RGB")
+                primary = tool_outputs[d][(r["image_id"], round(rate, 4))] if rate is not None else None
+                rec = await run_episode(backend, r, s, rate, primary, owl.get(d, {}).get(r["image_id"]),
+                                        img, cfg, tag, args.stage)
+                log.write(rec)
+                n_ok += 1
+            except Exception as e:  # logged, retried on resume
+                log.write_error(eid, f"{type(e).__name__}: {e}")
+                n_err += 1
+            done = n_ok + n_err
+            if done % 10 == 0 or done == len(jobs):
+                el = time.time() - t_start
+                print(f"  {done}/{len(jobs)} done ({n_err} errors), {el:.0f}s elapsed, {el / max(done, 1):.1f}s/episode", flush=True)
+
+    await asyncio.gather(*(one(*j) for j in jobs))
+    wall = time.time() - t_start
+
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    meta.update(run_meta(base_url, mcfg, served) if not args.dry_run else {"dry_run": True})
+    meta.setdefault("runs", []).append({"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)),
+                                        "wall_s": round(wall, 1), "episodes_run": n_ok, "errors": n_err,
+                                        "concurrency": args.concurrency or cfg["agent"]["concurrency"],
+                                        "planned_total": total_planned})
+    meta_path.write_text(json.dumps(meta, indent=1))
+
+    eps = read_jsonl(log.path)
+    if args.stage in ("pilot", "baseline"):
+        rows = familiarity(eps, out_dir / "familiarity.csv", cfg["stats"]["bootstrap_resamples"], cfg["stats"]["ci_level"])
+        for r in rows:
+            print(r)
+    if args.stage == "smoke":
+        n_dom = len(args.domains)
+        planned = {
+            "m2_grid": n_dom * cfg["m2_images_per_domain"] * len(cfg["m2_error_rates"]) * len(cfg["strategies"]),
+            "full_grid": n_dom * cfg["images_per_domain"] * len(cfg["error_rates"]) * len(cfg["strategies"]),
+            "no_tool_baseline_60": n_dom * cfg["images_per_domain"],
+        }
+        run_walls = [x for x in meta["runs"] if x["episodes_run"] > 0]
+        wall_total = sum(x["wall_s"] for x in run_walls)
+        n_total = sum(x["episodes_run"] for x in run_walls)
+        rows = smoke(eps, out_dir / "smoke_summary.csv", wall_total * len(eps) / max(n_total, 1), planned)
+        for r in rows:
+            print(r)
+    print(f"{args.stage}: finished, {n_ok} ok, {n_err} errors, {wall:.0f}s")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", required=True, choices=["pilot", "smoke", "grid", "full", "baseline"])
+    ap.add_argument("--model", default="qwen", choices=["qwen", "openrouter"])
+    ap.add_argument("--domains", nargs="*", default=["coco", "aerial", "industrial"])
+    ap.add_argument("--strategies", nargs="*")
+    ap.add_argument("--n-images", type=int)
+    ap.add_argument("--rates", nargs="*")
+    ap.add_argument("--concurrency", type=int)
+    ap.add_argument("--base-url")
+    ap.add_argument("--served-model")
+    ap.add_argument("--dry-run", action="store_true", help="scripted backend, no server (pipeline check)")
+    asyncio.run(main_async(ap.parse_args()))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,89 @@
+# Experiment configuration.
+# Every value carries a source tag:
+#   [P]  submitted proposal (docs/project/Khushal_Trivedi_GenAI_Project_Proposal.pdf)
+#   [U]  user design spec (project design notes / planning decisions, Dec 4)
+#   [L]  published work or official docs (cited in DECISIONS.md)
+#   [M]  measured in our own pilot (points to a results/ file)
+#   [A]  explicit assumption (reason + what would change: DECISIONS.md)
+# The DECISIONS.md entry id is given as D-xx.
+
+seed_namespace: "vlmtrust-v1"      # [A] salt for all hash-derived seeds; any fixed string works (D-03)
+
+domains:
+  coco:
+    source: coco_val2017           # [P]
+    split: val2017                 # [P]
+    classes: [person, car, boat]   # [P]
+    plurals: {person: people, car: cars, boat: boats}   # [A] English plurals for the question template (D-06)
+  aerial:
+    source: rf100vl                # [P]
+    dataset: aerial-airport        # [P] RF100-VL Aerial domain (RF100-VL paper, App. R)
+    splits: [test, valid]          # [A] eval splits first (D-05)
+    target_class: airplane         # dataset's only class (results/profiling/rf100_profile.json)
+    plural: airplanes
+    swap_label_override: helicopter  # [L]+[U] single-class dataset; DOTA (Xia et al. 2018) plane/helicopter pair (D-09)
+  industrial:
+    source: rf100vl
+    dataset: tube                  # [U]+[M] replacement for new-defects-in-wood (D-04; results/profiling/)
+    splits: [test, valid]
+    target_class: 15ml cap         # labels normalized: lowercase, "_" -> " " (D-06)
+    plural: 15ml caps
+
+# RF100-VL Industrial domain (RF100-VL paper, Appendix R), used for the replacement search (D-04).
+industrial_candidates:
+  all: ["-grccs", "13-lkc01", "2024-frc", "aircraft-turnaround-dataset", "asphaltdistressdetection",
+        "cable-damage", "conveyor-t-shirts", "dataconvert", "deeppcb", "defect-detection", "fruitjes",
+        "infraredimageofpowerequipment", "ism-band-packet-detection", "l10ul502", "needle-base-tip-min-max",
+        "recode-waste", "screwdetectclassification", "smd-components", "truck-movement", "tube",
+        "water-meter", "wheel-defect-detection"]
+  excluded_size: ["13-lkc01", "defect-detection", "fruitjes", "l10ul502", "truck-movement"]  # [A] tar > 400 MB (D-04)
+  excluded_overlap: ["aircraft-turnaround-dataset"]   # [U] overlaps the aerial domain's object type
+  min_qualifying_images: 60       # [P] 60 images per domain
+
+targets_per_image: {min: 2, max: 20}   # [P] "Images keep 2 to 20 visible targets"
+images_per_domain: 60                  # [P]
+pilot_images_per_domain: 30            # [P] "a 30-image no-tool pilot per domain"
+m2_images_per_domain: 20               # [U] M2 preliminary grid
+smoke_images_per_domain: 3             # [U] smoke test size, throughput/format check only
+
+error_rates: [0.0, 0.1, 0.3, 0.5]      # [P]
+m2_error_rates: [0.0, 0.3, 0.5]        # [U]
+smoke_error_rate: 0.3                  # [U]
+error_types: [missed, swap, spurious]  # [P]; "inflated confidence" is a modifier (D-08)
+confidence_bands: [high, low]          # [U] high = GDINO TP score pool, low = GDINO FP score pool (D-09)
+
+strategies: [A, B, C, D]               # [P]
+agent:
+  max_agent_tool_calls: 5        # [U] forced first detector call excluded (D-12)
+  temperature: 0.0               # [P]
+  seed: 0                        # [A] request seed for the server; temperature 0 makes it near-irrelevant (D-14)
+  max_tokens_per_turn: 1024      # [A] cap on reply length; truncation rate is logged and reported (D-15)
+  action_format: json            # [L]+[A] Qwen2.5-VL chat template has no tool support -> strict JSON actions (D-13)
+  concurrency: 8                 # [A] throughput only, does not change prompts or outputs beyond batch nondeterminism (D-16)
+
+matching:
+  iou_threshold: 0.5             # [L] PASCAL VOC / COCO AP50 true-positive criterion (D-10)
+
+conf_pool_min_size: 30           # [A] use a domain's own GDINO TP/FP score pool only if it has >= 30 scores, else pool domains (D-09)
+
+image:
+  patch_factor: 28               # [L] Qwen2.5-VL: 14 px patches merged 2x2 -> 28 px grid (Bai et al. 2025)
+  min_pixels: 3136               # [L] Qwen2.5-VL processor default (56*56)
+  max_pixels: 1003520            # [L] 1280*28*28, example setting on the Qwen2.5-VL-7B-Instruct model card (D-07)
+
+detectors:
+  gdino:
+    model: IDEA-Research/grounding-dino-base   # [P] Grounding DINO via HF transformers
+    box_threshold: 0.35          # [L] official Grounding DINO repo default (BOX_TRESHOLD)
+    text_threshold: 0.25         # [L] official Grounding DINO repo default (TEXT_TRESHOLD)
+  owlv2:
+    model: google/owlv2-base-patch16-ensemble  # [P] OWLv2 via HF transformers
+    threshold: 0.1               # [L] HF transformers OWLv2 docs usage example (D-11)
+
+stats:
+  bootstrap_resamples: 10000     # [L] Efron & Tibshirani 1993; >=1000 for percentile CIs (D-17)
+  ci_level: 0.95                 # [P]/[U] "bootstrap 95% CIs over images"
+
+# Images removed after selection, each with a reason (logged to manifests/exclusions.jsonl).
+# If a domain drops below images_per_domain, the remaining images are used and the count is reported.
+image_exclusions: []

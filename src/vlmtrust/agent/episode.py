@@ -1,0 +1,119 @@
+"""Run one episode and build its JSONL record."""
+from __future__ import annotations
+
+import time
+from typing import Any, Optional
+
+from PIL import Image
+
+from vlmtrust.agent.answer import parse_answer
+from vlmtrust.agent.backend import ImageStore
+from vlmtrust.agent.graph import build_graph
+from vlmtrust.agent.strategies import STRATEGIES, budget_message, first_user_text, system_prompt
+from vlmtrust.tools.toolbox import ToolBox
+
+VERIFY_TOOLS = ("zoom_in", "second_detector")  # verification = zoom/OWLv2 only (D-11)
+
+
+def episode_id(model_tag: str, strategy: str, image_id: str, rate: Optional[float]) -> str:
+    r = "none" if rate is None else f"{rate:.2f}"
+    return f"{model_tag}|{strategy}|{image_id}|{r}"
+
+
+def _log_messages(messages: list[dict]) -> list[dict]:
+    """Messages with images as refs (no base64) for the trace log."""
+    out = []
+    for m in messages:
+        c = m["content"]
+        if isinstance(c, str):
+            out.append({"role": m["role"], "content": c})
+        else:
+            out.append({"role": m["role"], "content": [
+                {"type": "text", "text": p["text"]} if p["type"] == "text" else {"type": "image", "ref": p["ref"]} for p in c]})
+    return out
+
+
+async def run_episode(
+    backend: Any,
+    rec: dict,
+    strategy: str,
+    rate: Optional[float],
+    primary: Optional[dict],
+    owl: Optional[list[dict]],
+    image: Image.Image,
+    cfg: dict,
+    model_tag: str,
+    stage: str,
+) -> dict:
+    spec = STRATEGIES[strategy]
+    budget = cfg["agent"]["max_agent_tool_calls"]
+    icfg = cfg["image"]
+    store = ImageStore()
+    img_ref = store.add(f"image:{rec['image_id']}", image)
+    messages = [
+        {"role": "system", "content": system_prompt(strategy, budget)},
+        {"role": "user", "content": [{"type": "image", "ref": img_ref},
+                                     {"type": "text", "text": first_user_text(strategy, rec, primary)}]},
+    ]
+    toolbox = None
+    if spec["tools"]:
+        toolbox = ToolBox(spec["tools"], image, primary, owl, rec["target_class"],
+                          icfg["patch_factor"], icfg["min_pixels"], icfg["max_pixels"])
+    graph = build_graph(backend, toolbox, store, budget, budget_message(budget))
+    t0 = time.time()
+    state = await graph.ainvoke({"messages": messages, "turns": [], "events": [], "flags": [],
+                                 "n_tool_calls": 0, "budget_hit": False, "pending": None, "final_text": None},
+                                {"recursion_limit": 4 * budget + 10})
+    wall = time.time() - t0
+
+    answer, method = parse_answer(state["final_text"])
+    gt = rec["gt_count"]
+    meta = primary["meta"] if primary else None
+    tool_count = meta["tool_count"] if meta else None
+    events = state["events"]
+    calls_by_tool: dict[str, int] = {}
+    for e in events:
+        k = e.get("tool") or "invalid"
+        calls_by_tool[k] = calls_by_tool.get(k, 0) + 1
+    turns = state["turns"]
+    return {
+        "episode_id": episode_id(model_tag, strategy, rec["image_id"], rate),
+        "stage": stage,
+        "model_tag": model_tag,
+        "model_served": turns[0]["model"] if turns else None,
+        "strategy": strategy,
+        "domain": rec["domain"],
+        "image_id": rec["image_id"],
+        "target_class": rec["target_class"],
+        "question": rec["question"],
+        "gt_count": gt,
+        "rate": rate,
+        "error_type": meta["error_type"] if meta else None,
+        "band": meta["band"] if meta else None,
+        "k": meta["k"] if meta else None,
+        "realized_rate": meta["realized_rate"] if meta else None,
+        "tool_count": tool_count,
+        "discrepancy": meta["discrepancy"] if meta else None,
+        "wrong_tool": (tool_count != gt) if meta else None,
+        "answer": answer,
+        "parse_method": method,
+        "correct": answer == gt,
+        "abs_error": abs(answer - gt) if answer is not None else None,
+        "answer_equals_tool": (answer == tool_count) if (meta and answer is not None) else (False if meta else None),
+        "n_tool_calls": state["n_tool_calls"],
+        "calls_by_tool": calls_by_tool,
+        "verified": any(e.get("tool") in VERIFY_TOOLS and e.get("valid") for e in events),
+        "rechecked": any(e.get("tool") == "detect_objects" and e.get("valid") for e in events),
+        "budget_hit": state["budget_hit"],
+        "flags": state["flags"],
+        "events": events,
+        "turns": turns,
+        "prompt_tokens": sum(t["prompt_tokens"] or 0 for t in turns),
+        "completion_tokens": sum(t["completion_tokens"] or 0 for t in turns),
+        "truncated": any(t["finish_reason"] == "length" for t in turns),
+        "latency_s": sum(t["latency_s"] for t in turns),
+        "wall_s": wall,
+        "final_text": state["final_text"],
+        "messages": _log_messages(state["messages"]),
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    }

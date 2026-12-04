@@ -1,0 +1,20 @@
+# Model + serving configuration. Source tags as in experiment.yaml.
+
+qwen:
+  tag: qwen25vl7b                                # short name used in episode ids and file names
+  model_id: Qwen/Qwen2.5-VL-7B-Instruct          # [P]
+  fallback_model_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ   # [L] official 4-bit (AWQ) release; used only if bf16 OOMs (D-20)
+  base_url: http://localhost:8000/v1             # vLLM OpenAI-compatible server on the Colab VM
+  api_key_env: null                              # local server needs no key
+  vllm:
+    dtype: bfloat16                # [A] fits an L4 (24 GB); avoids a quantization confound (D-20)
+    max_model_len: 16384           # [A] 1 image + 5 zoom crops at <=1280 visual tokens each + text (D-21)
+    gpu_memory_utilization: 0.90   # [L] vLLM default
+    limit_images_per_prompt: 6     # [U] 1 image + up to 5 zoom crops (budget = 5)
+    seed: 0                        # [A] same as agent.seed
+
+openrouter:
+  tag: null                        # Phase 4: second model family, chosen against the $5 cap
+  model_id: null
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY  # read from .env / environment only, never hardcoded

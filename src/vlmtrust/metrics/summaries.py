@@ -1,0 +1,102 @@
+"""Minimal Tier-1 summaries: familiarity (no-tool pilot) and smoke-test diagnostics + GPU-hour projection.
+The full outcome partition, McNemar, and calibration slopes come in Tier 2 (metrics.py / stats.py)."""
+from __future__ import annotations
+
+import csv
+import random
+from collections import defaultdict
+from pathlib import Path
+
+from vlmtrust.config import stable_seed
+
+
+def bootstrap_mean_ci(values_by_image: dict[str, list[float]], n_resamples: int, ci: float, seed: int) -> tuple[float, float]:
+    """Cluster bootstrap over images: resample images with replacement, keep all their episodes. Percentile CI."""
+    ids = sorted(values_by_image)
+    if not ids:
+        return float("nan"), float("nan")
+    rng = random.Random(seed)
+    stats = []
+    for _ in range(n_resamples):
+        tot, cnt = 0.0, 0
+        for _ in ids:
+            v = values_by_image[ids[rng.randrange(len(ids))]]
+            tot += sum(v)
+            cnt += len(v)
+        stats.append(tot / cnt)
+    stats.sort()
+    lo_i = int(((1 - ci) / 2) * n_resamples)
+    hi_i = int((1 - (1 - ci) / 2) * n_resamples) - 1
+    return stats[lo_i], stats[hi_i]
+
+
+def _write_csv(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def familiarity(episodes: list[dict], out: Path, n_resamples: int, ci: float) -> list[dict]:
+    by_dom = defaultdict(list)
+    for e in episodes:
+        if e["strategy"] == "no_tool":
+            by_dom[e["domain"]].append(e)
+    rows = []
+    for d, eps in sorted(by_dom.items()):
+        per_img = defaultdict(list)
+        for e in eps:
+            per_img[e["image_id"]].append(1.0 if e["correct"] else 0.0)
+        acc = sum(sum(v) for v in per_img.values()) / sum(len(v) for v in per_img.values())
+        lo, hi = bootstrap_mean_ci(per_img, n_resamples, ci, stable_seed("bootstrap", "familiarity", d))
+        abs_err = [e["abs_error"] for e in eps if e["abs_error"] is not None]
+        rows.append({
+            "domain": d, "n_images": len(per_img), "accuracy": round(acc, 4),
+            "ci_low": round(lo, 4), "ci_high": round(hi, 4),
+            "mean_abs_error": round(sum(abs_err) / len(abs_err), 3) if abs_err else None,
+            "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "truncated": sum(1 for e in eps if e["truncated"]),
+            "mean_gt_count": round(sum(e["gt_count"] for e in eps) / len(eps), 2),
+            "mean_latency_s": round(sum(e["latency_s"] for e in eps) / len(eps), 2),
+        })
+    if rows:
+        rows.sort(key=lambda r: -r["accuracy"])
+        for i, r in enumerate(rows):
+            r["familiarity_rank"] = i + 1  # 1 = most familiar (highest no-tool accuracy), D-04b
+        _write_csv(out, rows)
+    return rows
+
+
+def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[str, int]) -> list[dict]:
+    groups = defaultdict(list)
+    for e in episodes:
+        groups[(e["domain"], e["strategy"])].append(e)
+    rows = []
+    for (d, s), eps in sorted(groups.items()):
+        n = len(eps)
+        rows.append({
+            "domain": d, "strategy": s, "n": n,
+            "accuracy": round(sum(e["correct"] for e in eps) / n, 3),
+            "answer_equals_tool": round(sum(bool(e["answer_equals_tool"]) for e in eps) / n, 3),
+            "mean_tool_calls": round(sum(e["n_tool_calls"] for e in eps) / n, 2),
+            "verified": sum(e["verified"] for e in eps),
+            "rechecked": sum(e["rechecked"] for e in eps),
+            "budget_hits": sum(e["budget_hit"] for e in eps),
+            "invalid_actions": sum(1 for e in eps for ev in e["events"] if not ev.get("valid")),
+            "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "truncated": sum(e["truncated"] for e in eps),
+            "mean_prompt_tokens": round(sum(e["prompt_tokens"] for e in eps) / n),
+            "mean_completion_tokens": round(sum(e["completion_tokens"] for e in eps) / n),
+            "mean_latency_s": round(sum(e["latency_s"] for e in eps) / n, 2),
+        })
+    if rows:
+        _write_csv(out, rows)
+    n_all = len(episodes)
+    if n_all:
+        sec_per_ep = stage_wall_s / n_all
+        proj = {k: round(v * sec_per_ep / 3600, 2) for k, v in planned.items()}
+        proj_rows = [{"plan": k, "episodes": planned[k], "effective_s_per_episode": round(sec_per_ep, 2), "projected_gpu_hours": h}
+                     for k, h in proj.items()]
+        _write_csv(out.with_name(out.stem + "_projection.csv"), proj_rows)
+    return rows

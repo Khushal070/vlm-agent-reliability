@@ -1,0 +1,4 @@
+{question}
+
+An object detector was run on this image. Its output is below. Each detection has a label, a box [x1, y1, x2, y2] in pixel coordinates of this image (width {width}, height {height}), and a confidence score.
+{detections}

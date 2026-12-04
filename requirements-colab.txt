@@ -1,0 +1,11 @@
+# Installed on Colab in the same pip call as requirements-gpu.txt so one resolver run picks consistent versions.
+# Pillow and langgraph are pinned; packages vllm also depends on (numpy, openai, huggingface_hub) are left to the resolver.
+pillow==13.0.0
+langgraph==1.2.25
+PyYAML==6.0.4
+pandas
+scipy
+requests
+tqdm
+python-dotenv
+pytest
