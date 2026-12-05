@@ -6,8 +6,11 @@
 Reads results/<stage>/episodes_<tag>.jsonl, results/tool_outputs/, manifests/, results/checks/verifier_false_alarm.csv
 and results/checks/detector_count_accuracy.csv (if present: OWLv2 false alarm and standalone exact accuracy on the manifest
 images, shown next to every D number, D-29 / D-30). Writes results/analysis/<stage>/:
-    partition_by_rate.csv, partition_pooled.csv   outcome partition (D-26), every cell sums to 100% (asserted)
-    key_numbers.csv / key_numbers.md              per domain x strategy, with n_images and 95% cluster-bootstrap CIs
+    partition_by_rate.csv, partition_pooled.csv   outcome partition (D-26), every cell sums to 100% (asserted); D's
+                                                  verified-but-deferred split by evidence source (zoom vs OWLv2 only,
+                                                  D-32) with the D-26 total and per-source evidence counts
+    key_numbers.csv / key_numbers.md              per domain x strategy, with n_images and 95% cluster-bootstrap CIs;
+                                                  for D also the deferral rate given each evidence source (D-32)
     bf_by_discrepancy.csv                         figure data: blind-follow per |tool count - GT|
     calibration_slopes.csv                        OLS slopes on discrepancy (primary), nominal and realized rate,
                                                   and nominal rate on the graded-k subset (D-05b)
@@ -27,7 +30,8 @@ from pathlib import Path
 from vlmtrust.config import load_experiment, load_models, results_dir, stable_seed
 from vlmtrust.data.build_manifest import image_path, load_manifest
 from vlmtrust.metrics import figures
-from vlmtrust.metrics.metrics import attach, false_alarm_episodes, is_blind_follow, partition
+from vlmtrust.metrics.metrics import (DEFERRED_SPLIT, DEFERRED_TOTAL, attach, false_alarm_episodes, is_blind_follow,
+                                      partition)
 from vlmtrust.metrics.stats import ClusterBootstrap, add_holm, paired_mcnemar
 from vlmtrust.metrics.subsets import graded_k_image_ids
 from vlmtrust.metrics.summaries import _write_csv
@@ -84,8 +88,18 @@ def key_numbers(eps: list[dict], cfg: dict, min_images: int, fa_eps: dict, fa_ma
                      "verify_rate_wrong_tool": (lambda e: e["outcome"]["verified"], wrong),
                      "verify_rate_correct_tool": (lambda e: e["outcome"]["verified"], corr)}
             if s == "D":
-                for b in ("bf_never_verified", "bf_verified_contradicted_deferred", "bf_verified_uncontradicted"):
+                for b in ("bf_never_verified",) + DEFERRED_SPLIT + ("bf_verified_uncontradicted",):
                     stats[b] = (lambda e, b=b: e["outcome"]["bucket"] == b, wrong)
+                stats[DEFERRED_TOTAL] = (lambda e: e["outcome"]["bucket"] in DEFERRED_SPLIT, wrong)  # D-26 total
+                # D-32: how often the agent deferred when that evidence was in front of it (denominator = wrong-tool
+                # episodes with that evidence source); n_images is reported because these subsets can be small
+                for src, bucket in (("zoom", DEFERRED_SPLIT[0]), ("owl_only", DEFERRED_SPLIT[1])):
+                    sub = [e for e in wrong if e["outcome"]["evidence"] == f"{src}_contradicted"]
+                    stats[f"deferred_given_{src}_contradiction"] = (lambda e, b=bucket: e["outcome"]["bucket"] == b,
+                                                                    sub)
+                    row[f"n_episodes_{src}_contradicted"] = len(sub)
+                    row[f"n_images_{src}_contradicted"] = len({e["image_id"] for e in sub})
+                    row[f"interpret_given_{src}"] = row[f"n_images_{src}_contradicted"] >= min_images
             for name, (pred, subset) in stats.items():
                 v = ratio(pred, subset)
                 row[name] = _r(v["value"])
@@ -255,8 +269,10 @@ def run(stage: str, out_dir: Path | None = None) -> dict:
         write_md(kn, out_dir / "key_numbers.md",
                  ["domain", "strategy", "n_images", "n_episodes", "accuracy", "accuracy_ci", "blind_follow",
                   "blind_follow_ci", "correct_override", "over_skepticism", "verify_rate_wrong_tool",
-                  "bf_verified_contradicted_deferred", "owl_exact_manifest", "owl_false_alarm_episodes",
-                  "owl_false_alarm_manifest",
+                  "bf_never_verified", DEFERRED_TOTAL] + list(DEFERRED_SPLIT) +
+                 ["deferred_given_zoom_contradiction", "n_images_zoom_contradicted",
+                  "deferred_given_owl_only_contradiction", "n_images_owl_only_contradicted",
+                  "owl_exact_manifest", "owl_false_alarm_episodes", "owl_false_alarm_manifest",
                   "tool_calls_per_episode", "interpret"])
         meta["files"].append("key_numbers.md")
         bfd = bf_by_discrepancy(tool_eps, cfg)

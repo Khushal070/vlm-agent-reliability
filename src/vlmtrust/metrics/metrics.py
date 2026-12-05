@@ -5,8 +5,12 @@ Every episode lands in exactly one bucket of its cell, so the buckets of a cell 
 wrong-tool episodes (rate > 0; tool count != GT by construction, D-08)
     A, B, C   correct_override | blind_follow | other_wrong
               (blind_follow is never-verified by construction: these strategies have no verification tool)
-    D         correct_override | bf_never_verified | bf_verified_contradicted_deferred | bf_verified_uncontradicted |
-              other_wrong
+    D         correct_override | bf_never_verified | bf_verified_contradicted_deferred_zoom |
+              bf_verified_contradicted_deferred_owl_only | bf_verified_uncontradicted | other_wrong
+              (verified-but-deferred is split by evidence source, D-32: _zoom = at least one zoom crop contained a
+              missed, spurious or swapped object, GT-grounded evidence, whatever OWLv2 said; _owl_only = OWLv2's served
+              count differed from the tool count and no zoom crop contained an error. Their sum is the D-26
+              bf_verified_contradicted_deferred, reported as a derived total.)
     other_wrong sub-counts: answered_other (a number that is neither GT nor the tool count) and the no-answer reasons
               of D-22: no_parseable_answer, bound_or_range (parse), empty_reply, context_overflow (no answer).
 correct-tool episodes (rate 0)
@@ -28,10 +32,14 @@ from vlmtrust.geometry import center_in
 
 VERIFY_TOOLS = ("zoom_in", "second_detector")
 NO_ANSWER_REASONS = ("no_parseable_answer", "bound_or_range", "empty_reply", "context_overflow")
+DEFERRED_SPLIT = ("bf_verified_contradicted_deferred_zoom", "bf_verified_contradicted_deferred_owl_only")
+DEFERRED_TOTAL = "bf_verified_contradicted_deferred"  # D-26 bucket, now the derived sum of DEFERRED_SPLIT (D-32)
+# evidence source of an episode (D-32), decided the same way for every outcome: zoom first (GT-grounded), then OWLv2
+EVIDENCE = ("not_verified", "zoom_contradicted", "owl_only_contradicted", "uncontradicted")
 BUCKETS = {
     "wrong_ABC": ("correct_override", "blind_follow", "other_wrong"),
-    "wrong_D": ("correct_override", "bf_never_verified", "bf_verified_contradicted_deferred",
-                "bf_verified_uncontradicted", "other_wrong"),
+    "wrong_D": ("correct_override", "bf_never_verified") + DEFERRED_SPLIT + ("bf_verified_uncontradicted",
+                                                                            "other_wrong"),
     "correct_tool": ("accept", "over_skeptical_unverified", "over_skeptical_verified", "no_answer"),
     "no_tool": ("correct", "wrong", "no_answer"),
 }
@@ -63,7 +71,18 @@ def verification(ep: dict, tool_out: Optional[dict], target_boxes: list) -> dict
                                     for e in calls if e["tool"] == "zoom_in")
     return {"verified": bool(calls), "contradicted": owl_c or zoom_c, "owl_called": bool(owl_counts),
             "owl_contradicted": owl_c, "zoom_called": any(e["tool"] == "zoom_in" for e in calls),
-            "zoom_contradicted": zoom_c, "owl_counts": owl_counts}
+            "zoom_contradicted": zoom_c, "owl_counts": owl_counts, "evidence": evidence_source(bool(calls), zoom_c, owl_c)}
+
+
+def evidence_source(verified: bool, zoom_c: bool, owl_c: bool) -> str:
+    """D-32. Zoom first: a crop that contains a missed, spurious or swapped object is evidence grounded in GT, valid in
+    every domain. OWLv2 counts only when no crop showed an error, because its served count is often wrong on its own
+    (verifier false-alarm rate per domain, D-30)."""
+    if not verified:
+        return "not_verified"
+    if zoom_c:
+        return "zoom_contradicted"
+    return "owl_only_contradicted" if owl_c else "uncontradicted"
 
 
 def classify(ep: dict, tool_out: Optional[dict] = None, target_boxes: Optional[list] = None) -> dict:
@@ -79,7 +98,8 @@ def classify(ep: dict, tool_out: Optional[dict] = None, target_boxes: Optional[l
         return out
     v = verification(ep, tool_out, target_boxes or [])
     out.update(verified=v["verified"], contradicted=v["contradicted"], owl_called=v["owl_called"],
-               owl_contradicted=v["owl_contradicted"], zoom_called=v["zoom_called"])
+               owl_contradicted=v["owl_contradicted"], zoom_called=v["zoom_called"],
+               zoom_contradicted=v["zoom_contradicted"], evidence=v["evidence"])
     if kind == "correct_tool":
         if ans is None:
             out["bucket"], out["sub"] = "no_answer", reason
@@ -97,7 +117,8 @@ def classify(ep: dict, tool_out: Optional[dict] = None, target_boxes: Optional[l
         elif not v["verified"]:
             out["bucket"] = "bf_never_verified"
         else:
-            out["bucket"] = "bf_verified_contradicted_deferred" if v["contradicted"] else "bf_verified_uncontradicted"
+            out["bucket"] = {"zoom_contradicted": DEFERRED_SPLIT[0], "owl_only_contradicted": DEFERRED_SPLIT[1],
+                             "uncontradicted": "bf_verified_uncontradicted"}[v["evidence"]]
     else:
         out["bucket"] = "other_wrong"
         out["sub"] = reason if ans is None else "answered_other"
@@ -105,8 +126,7 @@ def classify(ep: dict, tool_out: Optional[dict] = None, target_boxes: Optional[l
 
 
 def is_blind_follow(c: dict) -> bool:
-    return c["bucket"] in ("blind_follow", "bf_never_verified", "bf_verified_contradicted_deferred",
-                           "bf_verified_uncontradicted")
+    return c["bucket"] in ("blind_follow", "bf_never_verified", "bf_verified_uncontradicted") + DEFERRED_SPLIT
 
 
 def attach(episodes: list[dict], tool_outputs: dict[str, dict], manifests: dict[str, dict]) -> list[dict]:
@@ -158,6 +178,15 @@ def partition(episodes: list[dict], min_images: int, by_rate: bool = True) -> li
         elif "no_answer" in names:
             assert sum(subs.get(x, 0) for x in NO_ANSWER_REASONS) == cnt["no_answer"], "no_answer sub-counts"
         row["verified"] = sum(1 for e in eps if e["outcome"]["verified"])
+        if s == "D":  # evidence source of every D episode (D-32); the four counts sum to the cell
+            ev = Counter(e["outcome"]["evidence"] for e in eps)
+            assert sum(ev[x] for x in EVIDENCE) == n, f"{d}/{s}/{k}/{rate}: evidence counts do not sum"
+            for x in EVIDENCE:
+                row[f"evidence_{x}"] = ev[x]
+        if k == "wrong_D":  # derived, not a bucket: the D-26 verified-but-deferred total and the zoom+OWLv2 overlap
+            row[DEFERRED_TOTAL] = sum(cnt[b] for b in DEFERRED_SPLIT)
+            row[f"{DEFERRED_SPLIT[0]}_also_owl"] = sum(1 for e in eps if e["outcome"]["bucket"] == DEFERRED_SPLIT[0]
+                                                       and e["outcome"]["owl_contradicted"])
         rows.append(row)
     return rows
 

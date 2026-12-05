@@ -23,11 +23,16 @@ STRATEGY_COLOR = {s: SLOTS[i] for i, s in enumerate(("A", "B", "C", "D"))}
 STRATEGY_NAME = {"A": "A fixed pipeline", "B": "B self-check agent", "C": "C + re-query", "D": "D + zoom/OWLv2"}
 DOMAIN_NAME = {"coco": "COCO", "aerial": "Aerial (airport)", "industrial": "Industrial (tube caps)"}
 WRONG_SEGMENTS = [("correct_override", "correct override"), ("bf_never_verified", "blind-follow, never verified"),
-                  ("bf_verified_contradicted_deferred", "blind-follow, verified + contradicted (deferred)"),
+                  ("bf_verified_contradicted_deferred_zoom", "blind-follow after zoom showed the error (deferred)"),
+                  ("bf_verified_contradicted_deferred_owl_only", "blind-follow after only OWLv2 disagreed (deferred)"),
                   ("bf_verified_uncontradicted", "blind-follow, verified, not contradicted"),
                   ("answered_other", "other wrong number"), ("no_answer", "no answer")]
 CORRECT_SEGMENTS = [("accept", "accept correct tool"), ("over_skeptical_unverified", "over-skeptical, not verified"),
                     ("over_skeptical_verified", "over-skeptical, verified"), ("no_answer", "no answer")]
+# slots in fixed order (wrong-tool panel: 7 slots, validated: worst adjacent CVD dE 11.8, normal 20.5). "no answer" keeps
+# the same slot in both panels so one entity has one color (correct-tool order validated: CVD 12.6, normal 28.1; D-32)
+WRONG_COLORS = SLOTS[: len(WRONG_SEGMENTS)]
+CORRECT_COLORS = SLOTS[:3] + [WRONG_COLORS[-1]]
 
 
 def _style(ax) -> None:
@@ -106,13 +111,13 @@ def outcome_partition(rows_wrong: list[dict], rows_correct: list[dict], out: Pat
     exact count accuracy on the manifest images, printed with it (D-29 flagged-domain rule)."""
     domains = [d for d in DOMAIN_NAME if any(r["domain"] == d for r in rows_wrong + rows_correct)]
     strategies = ["A", "B", "C", "D"]
-    panels = [(rows, segs, title) for rows, segs, title in
-              ((rows_wrong, WRONG_SEGMENTS, "wrong tool (nonzero rates)"), (rows_correct, CORRECT_SEGMENTS,
-                                                                           "correct tool (0%)")) if rows]
+    panels = [(rows, segs, colors, title) for rows, segs, colors, title in
+              ((rows_wrong, WRONG_SEGMENTS, WRONG_COLORS, "wrong tool (nonzero rates)"),
+               (rows_correct, CORRECT_SEGMENTS, CORRECT_COLORS, "correct tool (0%)")) if rows]
     fig, axes = plt.subplots(len(panels), len(domains), figsize=(4.4 * len(domains), 2.8 * len(panels)),
                              squeeze=False)
     for col, d in enumerate(domains):
-        for row_i, (rows, segs, title) in enumerate(panels):
+        for row_i, (rows, segs, colors, title) in enumerate(panels):
             ax = axes[row_i][col]
             _style(ax)
             ax.grid(axis="y", visible=False)
@@ -124,7 +129,7 @@ def outcome_partition(rows_wrong: list[dict], rows_correct: list[dict], out: Pat
                     labels.append((y, s, ""))
                     continue
                 shares = [segment_share(r, key) for key, _ in segs]
-                _stack(ax, y, shares, SLOTS[: len(segs)], 0.62, hatch=not r["interpret"])
+                _stack(ax, y, shares, colors, 0.62, hatch=not r["interpret"])
                 tag = f"n_img={r['n_images']}, n_ep={r['n_episodes']}"
                 if not r["interpret"]:
                     tag += ", not interpreted"
@@ -141,16 +146,19 @@ def outcome_partition(rows_wrong: list[dict], rows_correct: list[dict], out: Pat
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
             ax.set_xticklabels(["0", "25%", "50%", "75%", "100%"])
             ax.set_title(f"{DOMAIN_NAME[d]}: {title}", color=TEXT, fontsize=10, loc="left")
-    leg1 = [Patch(facecolor=SLOTS[i], edgecolor=SURFACE, label=lab) for i, (_, lab) in enumerate(WRONG_SEGMENTS)]
-    leg2 = [Patch(facecolor=SLOTS[i], edgecolor=SURFACE, label=lab) for i, (_, lab) in enumerate(CORRECT_SEGMENTS)]
+    leg1 = [Patch(facecolor=c, edgecolor=SURFACE, label=lab) for c, (_, lab) in zip(WRONG_COLORS, WRONG_SEGMENTS)]
+    leg2 = [Patch(facecolor=c, edgecolor=SURFACE, label=lab) for c, (_, lab) in zip(CORRECT_COLORS, CORRECT_SEGMENTS)]
     fig.legend(handles=leg1, loc="upper center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, 1.06),
                title="wrong-tool episodes", title_fontsize=8, labelcolor=TEXT)
     if rows_correct:
         fig.legend(handles=leg2, loc="lower center", ncol=4, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.06),
                    title="correct-tool episodes", title_fontsize=8, labelcolor=TEXT)
     fig.text(0.01, -0.1, f"Each bar sums to 100% of its cell. A-C have no verification tool, so their blind-follow is "
-                         f"never-verified. Hatched: fewer than {min_images} images, not interpreted.",
-             color=TEXT2, fontsize=8, ha="left")
+                         f"never-verified. Hatched: fewer than {min_images} images, not interpreted.\n"
+                         f"D: 'zoom showed the error' = a crop contained the tool's error (missed, spurious or swapped "
+                         f"object; checked against GT); 'only OWLv2 disagreed' = OWLv2's count differed and no crop showed "
+                         f"an error, so read it against OWLv2's false-alarm rate.",
+             color=TEXT2, fontsize=8, ha="left", va="top")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(out, dpi=200, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
