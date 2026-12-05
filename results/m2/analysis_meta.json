@@ -1,0 +1,47 @@
+{
+ "stage": "grid",
+ "n_episodes": 720,
+ "min_images_to_interpret": 3,
+ "inputs": {
+  "episodes": "C:\\Users\\Khushal Trivedi\\Desktop\\vlm-agent-reliability\\results_incoming\\m2\\grid\\episodes_qwen25vl7b-awq.jsonl",
+  "episodes_sha256": "8f0b57041e01178f1f5b51c5d2423bebb380443d797ce04766b5806f1f82b919",
+  "freeze_fingerprint": "e5ae48ef107b70b1",
+  "git_commit": "6f1670059e4eb6b400249165f060766d3a3ddb89",
+  "model_revision_sha": "536a35794df8831aa814970ee8f89eff577e7718",
+  "tool_outputs_aerial_sha256_lf": "8db032d4c62da27097f4ab762d033b00b3f0544510912579daa860cefe9bcae9",
+  "tool_outputs_coco_sha256_lf": "9686c07e0ce98763511d925cdf3d1dd5713bd532ea06c85c9b02b8feffb2f730",
+  "tool_outputs_industrial_sha256_lf": "2094fe656bc7090ad650681d80888ce70539cea76750c545a9e0766cb6e91e05",
+  "pilot_episodes_sha256": "2cd664e827e292bd0fd63d703eab184a0980589e85b4ec3e47322b20b9b84156"
+ },
+ "files": [
+  "partition_by_rate.csv",
+  "partition_pooled.csv",
+  "verifier_false_alarm_episodes.csv",
+  "key_numbers.csv",
+  "key_numbers.md",
+  "key_numbers_poster.md",
+  "bf_by_discrepancy.csv",
+  "no_tool_reference.csv",
+  "by_nominal_rate.csv",
+  "calibration_slopes.csv",
+  "mcnemar.csv",
+  "breakdown_error_type_band.csv",
+  "exploratory_bf_own_answer_differs.csv",
+  "exploratory_selectivity.csv",
+  "exploratory_verification_response.csv",
+  "exploratory_tool_count_misstatements_claims.csv",
+  "exploratory_tool_count_misstatements.csv",
+  "figures/bf_vs_discrepancy.png",
+  "figures/outcome_partition.png",
+  "figures/trace_blind_follow.png",
+  "figures/trace_correct_override.png"
+ ],
+ "no_tool_answer_sources": {
+  "pilot": 90
+ },
+ "exploratory": "files and columns named exploratory_* are post hoc (defined Dec 5 after seeing the M2 data, D-34) and are not used to accept or reject H1-H3; no_tool_reference.csv is the pre-registered reference line (D-33a)",
+ "trace_rule": "D correct override after a zoom showed the error, paired with a blind-follow on the same image and rate; largest discrepancy",
+ "trace_blind_follow": "qwen25vl7b-awq|A|industrial-test-34|0.50",
+ "trace_correct_override": "qwen25vl7b-awq|D|industrial-test-34|0.50",
+ "trace_correct_override_caption": "D stated \"8 visible\" before its first tool call, so the zoom confirmed its own count, and D misreported OWLv2's result (OWLv2 found 0)."
+}

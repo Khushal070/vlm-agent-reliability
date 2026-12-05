@@ -61,6 +61,20 @@ class ClusterBootstrap:
         lo, hi = percentile_ci(st, self.ci)
         return {"value": point, "ci_low": lo, "ci_high": hi}
 
+    def ratio_diff(self, num1: dict[str, float], den1: dict[str, float], num2: dict[str, float],
+                   den2: dict[str, float]) -> dict:
+        """sum(num1)/sum(den1) - sum(num2)/sum(den2), both ratios on the same resampled images (paired). A resample
+        where either denominator is 0 is undefined, dropped and counted."""
+        n1, d1, n2, d2 = (self._vec(x) for x in (num1, den1, num2, den2))
+        point = (n1.sum() / d1.sum() - n2.sum() / d2.sum()) if d1.sum() > 0 and d2.sum() > 0 else float("nan")
+        if self.counts is None or d1.sum() == 0 or d2.sum() == 0:
+            return {"value": point, "ci_low": float("nan"), "ci_high": float("nan"), "undefined_resamples": None}
+        with np.errstate(invalid="ignore", divide="ignore"):
+            st = (self.counts @ n1) / (self.counts @ d1) - (self.counts @ n2) / (self.counts @ d2)
+        st = np.where(np.isfinite(st), st, np.nan)
+        lo, hi = percentile_ci(st, self.ci)
+        return {"value": point, "ci_low": lo, "ci_high": hi, "undefined_resamples": int(np.isnan(st).sum())}
+
     def slope(self, xs: dict[str, list[float]], ys: dict[str, list[float]]) -> dict:
         """OLS slope of y on x over all episodes of the resampled images (per-image sufficient statistics)."""
         keys = [k for k in xs if xs[k]]

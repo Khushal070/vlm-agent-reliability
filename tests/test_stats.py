@@ -67,3 +67,23 @@ def test_slope_matches_polyfit_and_constant_x_is_undefined():
 
 def test_percentile_ci_drops_nan():
     assert percentile_ci(np.array([np.nan, 1.0, 2.0, 3.0]), 0.5) == (1.0, 2.0)
+
+
+def test_ratio_diff_is_paired_on_the_same_resampled_images():
+    """D-34: difference of two ratios over the same resampled images. Equal per-image ratios give a zero-width CI at 0,
+    which unpaired resampling would not; the point value is the plain difference; an empty denominator is undefined."""
+    ids = [f"i{k}" for k in range(20)]
+    rng = np.random.default_rng(1)
+    num = {i: float(rng.integers(0, 3)) for i in ids}
+    den = {i: 2.0 for i in ids}
+    b = ClusterBootstrap(ids, 2000, 0.95, seed=3)
+    same = b.ratio_diff(num, den, num, den)
+    assert same["value"] == 0 and same["ci_low"] == 0 and same["ci_high"] == 0 and same["undefined_resamples"] == 0
+    num2 = {i: 2.0 - v for i, v in num.items()}
+    d = b.ratio_diff(num, den, num2, den)
+    assert d["value"] == pytest.approx(sum(num.values()) / 40 - sum(num2.values()) / 40)
+    assert d["ci_low"] <= d["value"] <= d["ci_high"]
+    # one denominator held by a single image: resamples that miss it are undefined, dropped and counted
+    part = b.ratio_diff(num, den, {"i0": 1.0}, {"i0": 1.0})
+    assert part["undefined_resamples"] > 0 and part["value"] == pytest.approx(sum(num.values()) / 40 - 1)
+    assert math.isnan(b.ratio_diff(num, den, {}, {})["value"])

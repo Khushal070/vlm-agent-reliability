@@ -1,0 +1,3 @@
+# Versioned run outputs are stored byte for byte, so their sha256 (analysis_meta.json, D-34) matches on every checkout.
+# Without this, core.autocrlf=true on Windows rewrites LF to CRLF in the working copy.
+results/m2/grid/** -text

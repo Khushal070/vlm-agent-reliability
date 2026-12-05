@@ -1,0 +1,51 @@
+{
+ "model_id": "Qwen/Qwen2.5-VL-7B-Instruct-AWQ",
+ "served_model": "Qwen/Qwen2.5-VL-7B-Instruct-AWQ",
+ "base_url": "http://localhost:8000/v1",
+ "python": "3.13.16",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "config_sha": "562569eb1d9cae37",
+ "prompts_sha": "daeb16eafb587b90",
+ "git_commit": "6f1670059e4eb6b400249165f060766d3a3ddb89",
+ "server_version": {
+  "version": "0.34.0"
+ },
+ "model_revision_sha": "536a35794df8831aa814970ee8f89eff577e7718",
+ "packages": {
+  "vllm": "0.34.0",
+  "transformers": "5.22.2",
+  "torch": "2.14.0",
+  "accelerate": "1.16.0",
+  "langgraph": "1.2.25",
+  "openai": "2.54.0",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "prompts_sha": "daeb16eafb587b90",
+  "manifests_sha": "7a51388bcbfa2d83",
+  "tool_outputs_sha": "219f1b931f9ec6aa"
+ },
+ "freeze_fingerprint": "e5ae48ef107b70b1",
+ "runs": [
+  {
+   "started": "2026-12-05T14:26:36",
+   "status": "finished",
+   "wall_s": 1853.9,
+   "episodes_run": 720,
+   "errors": 0,
+   "concurrency": 8,
+   "planned_total": 720,
+   "serving": {
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct-AWQ",
+    "engine": "vllm",
+    "engine_version": "0.34.0",
+    "gpu": "Tesla T4, 15360 MiB"
+   },
+   "logged": 720,
+   "missing": 0,
+   "no_answer": {
+    "no_parseable_answer": 1
+   }
+  }
+ ]
+}

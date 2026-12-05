@@ -140,6 +140,19 @@ analysis:
   sensitivity_graded_k: true     # [U] nominal-rate calibration slopes also on the images whose 3 nonzero rates give 3
                                  #     distinct k (coco 14, aerial 31, industrial 49 of the full manifests), reported next
                                  #     to the full-data slopes (D-05b). Subset rule: vlmtrust.metrics.subsets
+  mcnemar_pairs: [[A, B], [B, C], [C, D], [A, D]]   # [U] exact McNemar pairs: the three adjacent steps (one capability
+                                 #     each, D-12) plus A vs D (all capabilities at once; user, Dec 5). Holm within each
+                                 #     outcome family over all domains x pairs (D-32)
+  not_interpreted:               # [U] pre-registered caveats on top of the min_images rule; the cell keeps its numbers
+                                 #     and carries interpret = False with this reason
+    - {stage: grid, domain: coco, images: graded-k subset, reason: "D-05b: 3 COCO images in the M2 graded-k subset"}
+  exclude_from_error_type_comparisons:   # [U] D-33b (user, Dec 5): shown per domain with interpret = False and this
+                                 #     reason; pooled error-type rows are reported with and without these episodes
+    - domain: aerial
+      error_type: swap
+      reason: "In aerial, swapped boxes leave the total count equal to GT, so swap episodes cannot separate reading labels from ignoring them; aerial swaps are excluded from per-error-type comparisons."
+  trace_captions:                # [U] exact caption under a rule-picked trace figure, by episode id (user, Dec 5; D-34)
+    "qwen25vl7b-awq|D|industrial-test-34|0.50": 'D stated "8 visible" before its first tool call, so the zoom confirmed its own count, and D misreported OWLv2''s result (OWLv2 found 0).'
 
 # Images removed after selection, each with a reason (logged to manifests/exclusions.jsonl).
 # If a domain drops below images_per_domain, the remaining images are used and the count is reported.

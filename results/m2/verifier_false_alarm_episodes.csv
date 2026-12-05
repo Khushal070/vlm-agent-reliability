@@ -1,0 +1,4 @@
+domain,n_episodes_owl_called_at_0,n_images,interpret,false_alarms,false_alarm_rate
+aerial,2,2,False,1,0.5
+coco,11,11,True,7,0.6364
+industrial,17,17,True,16,0.9412

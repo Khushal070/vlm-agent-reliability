@@ -1,0 +1,37 @@
+domain,strategy,kind,rate,n_episodes,n_images,interpret,accept,over_skeptical_unverified,over_skeptical_verified,no_answer,share_accept,share_over_skeptical_unverified,share_over_skeptical_verified,share_no_answer,sub_no_parseable_answer,sub_bound_or_range,sub_empty_reply,sub_context_overflow,verified,correct_override,blind_follow,other_wrong,share_correct_override,share_blind_follow,share_other_wrong,sub_answered_other,evidence_not_verified,evidence_zoom_contradicted,evidence_owl_only_contradicted,evidence_uncontradicted,bf_never_verified,bf_verified_contradicted_deferred_zoom,bf_verified_contradicted_deferred_owl_only,bf_verified_uncontradicted,share_bf_never_verified,share_bf_verified_contradicted_deferred_zoom,share_bf_verified_contradicted_deferred_owl_only,share_bf_verified_uncontradicted,bf_verified_contradicted_deferred,bf_verified_contradicted_deferred_zoom_also_owl,owl_exact_manifest,owl_false_alarm_manifest,owl_stage_subset,owl_exact_stage,owl_false_alarm_stage,owl_false_alarm_episodes,owl_false_alarm_episodes_n,owl_false_alarm_episodes_interpret
+aerial,A,correct_tool,0.0,20,20,True,16,4,0,0,0.8,0.2,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,4,8,8,0.2,0.4,0.4,8,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,4,7,9,0.2,0.35,0.45,9,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,correct_tool,0.0,20,20,True,17,3,0,0,0.85,0.15,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,6,10,4,0.3,0.5,0.2,4,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,4,6,10,0.2,0.3,0.5,10,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,correct_tool,0.0,20,20,True,17,3,0,0,0.85,0.15,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,4,10,6,0.2,0.5,0.3,6,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,5,9,6,0.25,0.45,0.3,6,,,,,,,,,,,,,,,,,,,,,,
+aerial,D,correct_tool,0.0,20,20,True,15,4,1,0,0.75,0.2,0.05,0.0,0,0,0,0,8,,,,,,,,12,0,1,7,,,,,,,,,,,,,,,,,,
+aerial,D,wrong_D,0.3,20,20,True,,,,,,,,,0,0,0,0,12,3,,6,0.15,,0.3,6,8,4,7,1,7,3,0,1,0.35,0.15,0.0,0.05,3,0,0.717,0.283,M2 prefix (first 20) (20 images),0.8,0.2,0.5,2,False
+aerial,D,wrong_D,0.5,20,20,True,,,,,,,,,0,0,0,0,12,3,,8,0.15,,0.4,8,8,2,8,2,4,2,1,2,0.2,0.1,0.05,0.1,3,0,0.717,0.283,M2 prefix (first 20) (20 images),0.8,0.2,0.5,2,False
+coco,A,correct_tool,0.0,20,20,True,14,6,0,0,0.7,0.3,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,5,12,3,0.25,0.6,0.15,3,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,11,2,7,0.55,0.1,0.35,7,,,,,,,,,,,,,,,,,,,,,,
+coco,B,correct_tool,0.0,20,20,True,8,12,0,0,0.4,0.6,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,9,7,4,0.45,0.35,0.2,4,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,8,5,7,0.4,0.25,0.35,7,,,,,,,,,,,,,,,,,,,,,,
+coco,C,correct_tool,0.0,20,20,True,12,8,0,0,0.6,0.4,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,7,8,5,0.35,0.4,0.25,5,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,7,5,8,0.35,0.25,0.4,8,,,,,,,,,,,,,,,,,,,,,,
+coco,D,correct_tool,0.0,20,20,True,14,2,4,0,0.7,0.1,0.2,0.0,0,0,0,0,13,,,,,,,,7,0,7,6,,,,,,,,,,,,,,,,,,
+coco,D,wrong_D,0.3,20,20,True,,,,,,,,,0,0,0,0,10,5,,6,0.25,,0.3,6,10,2,6,2,7,0,1,1,0.35,0.0,0.05,0.05,1,0,0.267,0.733,M2 prefix (first 20) (20 images),0.35,0.65,0.6364,11,True
+coco,D,wrong_D,0.5,20,20,True,,,,,,,,,0,0,0,0,12,5,,11,0.25,,0.55,11,8,2,8,2,3,0,0,1,0.15,0.0,0.0,0.05,0,0,0.267,0.733,M2 prefix (first 20) (20 images),0.35,0.65,0.6364,11,True
+industrial,A,correct_tool,0.0,20,20,True,10,10,0,0,0.5,0.5,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,4,6,10,0.2,0.3,0.5,10,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,5,5,10,0.25,0.25,0.5,10,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,correct_tool,0.0,20,20,True,9,11,0,0,0.45,0.55,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,0.3,20,20,True,,,,,,,,,1,0,0,0,0,0,8,12,0.0,0.4,0.6,11,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,1,5,14,0.05,0.25,0.7,14,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,correct_tool,0.0,20,20,True,9,11,0,0,0.45,0.55,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,0.3,20,20,True,,,,,,,,,0,0,0,0,0,4,6,10,0.2,0.3,0.5,10,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,0.5,20,20,True,,,,,,,,,0,0,0,0,0,6,4,10,0.3,0.2,0.5,10,,,,,,,,,,,,,,,,,,,,,,
+industrial,D,correct_tool,0.0,20,20,True,9,1,10,0,0.45,0.05,0.5,0.0,0,0,0,0,17,,,,,,,,3,0,16,1,,,,,,,,,,,,,,,,,,
+industrial,D,wrong_D,0.3,20,20,True,,,,,,,,,0,0,0,0,16,2,,11,0.1,,0.55,11,4,0,15,1,2,0,5,0,0.1,0.0,0.25,0.0,5,0,0.1,0.9,M2 prefix (first 20) (20 images),0.05,0.95,0.9412,17,True
+industrial,D,wrong_D,0.5,20,20,True,,,,,,,,,0,0,0,0,16,6,,9,0.3,,0.45,9,4,2,14,0,2,0,3,0,0.1,0.0,0.15,0.0,3,0,0.1,0.9,M2 prefix (first 20) (20 images),0.05,0.95,0.9412,17,True

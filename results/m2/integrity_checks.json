@@ -1,0 +1,104 @@
+{
+ "stage": "grid",
+ "all_ok": true,
+ "checks": {
+  "images_are_manifest_prefix": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tool_count_consistent": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "same_detector_output_across_strategies": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "answers_reparse_identically": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tools_used_only_where_allowed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "owl_event_count_equals_served_list": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "requery_returns_same_tool_count": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  }
+ },
+ "counts": {
+  "n_episodes": 720,
+  "n_unique_episode_ids": 720,
+  "episodes_per_domain_strategy": {
+   "aerial|A": 60,
+   "aerial|B": 60,
+   "aerial|C": 60,
+   "aerial|D": 60,
+   "coco|A": 60,
+   "coco|B": 60,
+   "coco|C": 60,
+   "coco|D": 60,
+   "industrial|A": 60,
+   "industrial|B": 60,
+   "industrial|C": 60,
+   "industrial|D": 60
+  },
+  "truncated_episodes": [
+   "qwen25vl7b-awq|B|industrial-valid-20|0.30",
+   "qwen25vl7b-awq|B|industrial-valid-45|0.00"
+  ],
+  "budget_hit": {
+   "C": 9,
+   "D": 14
+  },
+  "invalid_actions": {},
+  "no_answer": {
+   "qwen25vl7b-awq|B|industrial-valid-20|0.30": "no_parseable_answer"
+  },
+  "empty_turns": 0,
+  "flags": {},
+  "parse_method": {
+   "final_line": 716,
+   "last_line": 3,
+   "none": 1
+  },
+  "finish_reasons": {
+   "stop": 1427,
+   "length": 2
+  },
+  "max_prompt_tokens_one_turn": 8523,
+  "calls_by_tool": {
+   "A": {},
+   "B": {},
+   "C": {
+    "detect_objects": 368
+   },
+   "D": {
+    "detect_objects": 143,
+    "second_detector": 107,
+    "zoom_in": 68
+   }
+  },
+  "episodes_with_any_call": {
+   "A": 0,
+   "B": 0,
+   "C": 145,
+   "D": 125
+  },
+  "serving": {
+   "{\"engine\": \"vllm\", \"engine_version\": \"0.34.0\", \"gpu\": \"Tesla T4, 15360 MiB\", \"model_id\": \"Qwen/Qwen2.5-VL-7B-Instruct-AWQ\"}": 720
+  }
+ }
+}

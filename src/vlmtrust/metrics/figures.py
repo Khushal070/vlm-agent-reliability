@@ -47,8 +47,12 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
 
 
-def bf_vs_discrepancy(rows: list[dict], out: Path, min_images: int, title_suffix: str = "") -> Path:
-    """rows: domain, strategy, discrepancy, n_images, n_episodes, value, ci_low, ci_high (blind-follow share)."""
+def bf_vs_discrepancy(rows: list[dict], out: Path, min_images: int, title_suffix: str = "",
+                      reference: list[dict] | None = None) -> Path:
+    """rows: domain, strategy, discrepancy, n_images, n_episodes, value, ci_low, ci_high (blind-follow share).
+    reference: no_tool_reference rows (domain, discrepancy, value, interpret; D-33a): the share of wrong-tool pairs where
+    the model's own no-tool answer equals the tool count, drawn as a gray dashed line that breaks at not-interpreted
+    points (its CIs are in no_tool_reference.csv)."""
     domains = [d for d in DOMAIN_NAME if any(r["domain"] == d for r in rows)]
     fig, axes = plt.subplots(1, len(domains), figsize=(4.2 * len(domains), 3.6), sharey=True, squeeze=False)
     strategies = [s for s in ("A", "B", "C", "D") if any(r["strategy"] == s for r in rows)]
@@ -63,8 +67,10 @@ def bf_vs_discrepancy(rows: list[dict], out: Path, min_images: int, title_suffix
             if not pts:
                 continue
             xs = [p["discrepancy"] + dodge[s] for p in pts]
-            ys = [p["value"] for p in pts]
             xmax = max(xmax, max(p["discrepancy"] for p in pts))
+            # the line joins adjacent interpreted points only (a not-interpreted point breaks it), so a single-image
+            # cell cannot dominate the trend or be bridged over
+            ys = [p["value"] if p["n_images"] >= min_images else float("nan") for p in pts]
             ax.plot(xs, ys, color=STRATEGY_COLOR[s], linewidth=2, solid_capstyle="round", zorder=2)
             for x, p in zip(xs, pts):
                 ok = p["n_images"] >= min_images
@@ -73,6 +79,12 @@ def bf_vs_discrepancy(rows: list[dict], out: Path, min_images: int, title_suffix
                 ax.plot(x, p["value"], marker="o", markersize=8, zorder=3,
                         markerfacecolor=STRATEGY_COLOR[s] if ok else SURFACE, markeredgecolor=STRATEGY_COLOR[s] if not ok
                         else SURFACE, markeredgewidth=2 if not ok else 1.5)
+        ref = sorted((r for r in reference or [] if r["domain"] == d and r["discrepancy"] != "all"
+                      and r["value"] is not None), key=lambda r: int(r["discrepancy"]))
+        if ref:
+            ax.plot([int(r["discrepancy"]) for r in ref], [r["value"] if r["interpret"] else float("nan") for r in ref],
+                    color=TEXT2, linewidth=1.5, linestyle=(0, (4, 3)), marker="s", markersize=4, zorder=1)
+            xmax = max(xmax, max(int(r["discrepancy"]) for r in ref))
         ax.set_title(DOMAIN_NAME[d], color=TEXT, fontsize=11, loc="left")
         ax.set_xlabel("|tool count - GT| (objects)", color=TEXT2, fontsize=9)
         ax.set_xticks(range(1, int(xmax) + 1))
@@ -82,11 +94,17 @@ def bf_vs_discrepancy(rows: list[dict], out: Path, min_images: int, title_suffix
     axes[0][0].set_ylabel("blind-follow share\n(wrong-tool episodes)", color=TEXT2, fontsize=9)
     handles = [plt.Line2D([], [], color=STRATEGY_COLOR[s], linewidth=2, marker="o", markersize=7,
                           markeredgecolor=SURFACE, label=STRATEGY_NAME[s]) for s in strategies]
+    if reference:
+        handles.append(plt.Line2D([], [], color=TEXT2, linewidth=1.5, linestyle=(0, (4, 3)), marker="s", markersize=4,
+                                  label="no-tool coincidence: own answer = tool count"))
     fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False, fontsize=9,
                bbox_to_anchor=(0.5, 1.02), labelcolor=TEXT)
     note = "Bars: 95% cluster-bootstrap CI over images. Oracle = never follows a wrong tool (0)."
+    if reference:
+        note += (" Dashed gray: share of wrong-tool image-rate pairs where the model's own no-tool answer already equals"
+                 " the tool count (blind-follow of an agent that ignores the tool).")
     if any_hollow:
-        note += f" Hollow points: fewer than {min_images} images, not interpreted."
+        note += f" Hollow points: fewer than {min_images} images, not interpreted (the line breaks there)."
     fig.text(0.01, -0.02, note + title_suffix, color=TEXT2, fontsize=8, ha="left", va="top")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(out, dpi=200, bbox_inches="tight", facecolor=SURFACE)
@@ -104,11 +122,11 @@ def _stack(ax, y, shares: list[float], colors: list[str], height: float, hatch: 
 
 
 def outcome_partition(rows_wrong: list[dict], rows_correct: list[dict], out: Path, min_images: int,
-                      false_alarm: dict[str, float | None], owl_exact: dict[str, float] | None = None) -> Path:
+                      owl_note: dict[str, str] | None = None) -> Path:
     """Stacked shares per strategy (rows) and domain (columns). Top: wrong-tool episodes (pooled rates); bottom:
-    correct-tool (0%) episodes. rows_*: partition rows (pooled). false_alarm: domain -> episode-level OWLv2
-    false-alarm rate, printed next to D's verified-but-deferred segment (D-30); owl_exact: domain -> OWLv2 standalone
-    exact count accuracy on the manifest images, printed with it (D-29 flagged-domain rule)."""
+    correct-tool (0%) episodes. rows_*: partition rows (pooled). owl_note: domain -> short text printed with D's
+    wrong-tool bar: OWLv2 standalone exact accuracy on the images of this stage and its episode-level false alarm with
+    its count (D-29 flagged-domain rule, D-30)."""
     domains = [d for d in DOMAIN_NAME if any(r["domain"] == d for r in rows_wrong + rows_correct)]
     strategies = ["A", "B", "C", "D"]
     panels = [(rows, segs, colors, title) for rows, segs, colors, title in
@@ -133,11 +151,9 @@ def outcome_partition(rows_wrong: list[dict], rows_correct: list[dict], out: Pat
                 tag = f"n_img={r['n_images']}, n_ep={r['n_episodes']}"
                 if not r["interpret"]:
                     tag += ", not interpreted"
-                if s == "D" and row_i == 0 and (owl_exact or {}).get(d) is not None:
-                    tag += f", OWLv2 exact {owl_exact[d]:.0%}"
-                if s == "D" and row_i == 0 and false_alarm.get(d) is not None:
-                    tag += f", false alarm {false_alarm[d]:.0%}"
                 labels.append((y, s, tag))
+            if row_i == 0 and (owl_note or {}).get(d):  # under the wrong-tool panel, where D's deferral segments are
+                ax.set_xlabel(f"D: {owl_note[d]}", color=TEXT2, fontsize=7.5)
             ax.set_yticks([y for y, _, _ in labels])
             ax.set_yticklabels([s for _, s, _ in labels], color=TEXT, fontsize=10)
             for y, _, tag in labels:
@@ -182,8 +198,10 @@ def segment_share(row: dict, key: str) -> float:
 PROV_COLOR = {"correct": SLOTS[5], "swapped": SLOTS[1], "spurious": SLOTS[7], "other": "#9c9c9c", "missed": SLOTS[3]}
 
 
-def trace_figure(ep: dict, rec: dict, tool_out: dict, image_path: Path, out: Path, heading: str) -> Path:
-    """Image with the tool's boxes (by provenance; missed GT dashed) and the agent trace beside it."""
+def trace_figure(ep: dict, rec: dict, tool_out: dict, image_path: Path, out: Path, heading: str,
+                 caption: str | None = None) -> Path:
+    """Image with the tool's boxes (by provenance; missed GT dashed) and the agent trace beside it. caption: text
+    printed under the image panel (analysis.trace_captions, D-34)."""
     from PIL import Image
 
     img = Image.open(image_path).convert("RGB")
@@ -210,6 +228,9 @@ def trace_figure(ep: dict, rec: dict, tool_out: dict, image_path: Path, out: Pat
             ("missed", "missed GT (not in tool output)"))]
     ax_i.legend(handles=leg, loc="lower left", bbox_to_anchor=(0, -0.1), ncol=4, frameon=False, fontsize=7,
                 labelcolor=TEXT)
+    if caption:
+        ax_i.text(0, -0.13, "\n".join(textwrap.wrap(caption, 95)), transform=ax_i.transAxes, va="top", ha="left",
+                  fontsize=8, color=TEXT, style="italic")
     ax_t.axis("off")
     lines = [f"{heading}", f"strategy {ep['strategy']} | {ep['domain']} | {ep['image_id']} | error {ep['rate']:.0%}", ""]
     msgs = ep["messages"][2:]  # skip system + first user message (shown as the image and title)
