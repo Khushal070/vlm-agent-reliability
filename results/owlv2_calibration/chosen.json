@@ -1,0 +1,78 @@
+{
+ "grid_step": 0.01,
+ "nms_iou": 0.5,
+ "objective": "exact count accuracy; ties: lower MAE; then the middle of the largest contiguous tied interval (upper middle if even; higher interval if equal)",
+ "domains": {
+  "coco": {
+   "threshold": 0.16,
+   "tie_set": [
+    0.16
+   ],
+   "tie_interval": [
+    0.16,
+    0.16
+   ],
+   "n_calibration_images": 60,
+   "grid": [
+    0.01,
+    0.61
+   ],
+   "calibration_split_counts": {
+    "val2017": 40,
+    "train2017": 20
+   }
+  },
+  "industrial": {
+   "threshold": 0.16,
+   "tie_set": [
+    0.16
+   ],
+   "tie_interval": [
+    0.16,
+    0.16
+   ],
+   "n_calibration_images": 30,
+   "grid": [
+    0.01,
+    0.43
+   ],
+   "calibration_split_counts": {
+    "train": 30
+   }
+  },
+  "aerial": {
+   "option": "ignore_small",
+   "options": {
+    "ignore_small": {
+     "threshold": 0.46,
+     "tie_set": [
+      0.46
+     ],
+     "tie_interval": [
+      0.46,
+      0.46
+     ],
+     "n_calibration_images": 64,
+     "calibration_exact": 0.625,
+     "calibration_mae": 1.09
+    },
+    "transfer": {
+     "threshold": 0.16,
+     "tie_set": [
+      0.16
+     ],
+     "tie_interval": [
+      0.16,
+      0.16
+     ],
+     "n_calibration_images": 90
+    },
+    "doc_default": {
+     "threshold": 0.1,
+     "n_calibration_images": 0
+    }
+   },
+   "threshold": 0.46
+  }
+ }
+}

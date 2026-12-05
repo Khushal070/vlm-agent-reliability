@@ -10,7 +10,9 @@ Outputs: results/owlv2_calibration/
     before_after.csv       before (doc default 0.1, no NMS) vs after (NMS + chosen threshold), on the calibration images
                            and on the manifest images (evaluation only, never used for choosing), each with n_images
                            and the pilot no-tool VLM accuracy; flag_below_vlm marks an "after" row whose OWLv2 exact
-                           accuracy is below the VLM alone, on either set (the user decides what happens then)
+                           accuracy is below the VLM alone, on either set (the user decides what happens then).
+                           "after" rows are also given on the pilot prefix (the same images the VLM's no-tool accuracy
+                           comes from, so the flag compares like with like) and on the M2 prefix (evaluation only)
 Choosing (user rule, Dec 5): grid = 0.01 .. highest target-label score after NMS in the domain's calibration images, step
 0.01; maximize exact count accuracy; ties -> lower MAE; remaining ties -> the middle of the largest contiguous run of
 tied grid thresholds (user, Dec 5; D-29).
@@ -242,9 +244,21 @@ def main() -> None:
                 row["flag_below_vlm"] = (setting.startswith("after") and pilot.get(d) is not None
                                          and ev["exact"] < pilot[d])
                 table.append(row)
+        # like-for-like with the flag's reference: the pilot measured the VLM on the first pilot_images_per_domain
+        # manifest images, so OWLv2 (after) is also reported on exactly those, and on the M2 prefix. Evaluation only.
+        cache = load_cache("owlv2", d)
+        for set_name, n_pref in ((f"pilot prefix (first {cfg['pilot_images_per_domain']}, evaluation only)",
+                                  cfg["pilot_images_per_domain"]),
+                                 (f"M2 prefix (first {cfg['m2_images_per_domain']}, evaluation only)",
+                                  cfg["m2_images_per_domain"])):
+            setting = f"after: NMS {nms} + frozen"
+            ev = evaluate(man[:n_pref], cache, c["threshold"], nms, cfg, (d, set_name, setting), None)
+            table.append({"domain": d, "set": set_name, "setting": setting, "threshold": c["threshold"],
+                          "nms_iou": nms, **ev, "pilot_no_tool_accuracy": pilot.get(d),
+                          "flag_below_vlm": pilot.get(d) is not None and ev["exact"] < pilot[d]})
     _write_csv(out_dir / "before_after.csv", table)
     for r in table:
-        print(f"  {r['domain']:10s} {r['set']:26s} {r['setting']:22s} thr={r['threshold']} n={r['n_images']} "
+        print(f"  {r['domain']:10s} {r['set']:40s} {r['setting']:22s} thr={r['threshold']} n={r['n_images']} "
               f"exact={r['exact']} [{r['ci_low']}, {r['ci_high']}] MAE={r['mae']} signed={r['mean_signed_error']} "
               f"boxes/img={r['target_boxes_per_image']}/{r['boxes_per_image_all_labels']} dup={r['duplicate_rate']}"
               f"{'  FLAG: below the VLM alone' if r['flag_below_vlm'] else ''}")

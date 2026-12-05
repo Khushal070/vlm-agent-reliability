@@ -118,9 +118,9 @@ detectors:
     doc_default_threshold: 0.1   # [L] HF transformers OWLv2 docs example. The Phase-1b served setting (no NMS); now used only
                                  #     for the "before" rows of the calibration table (D-29)
     thresholds:                  # [M] one frozen threshold per domain, chosen on held-out calibration images only
-      coco: null                 #     (results/owlv2_calibration/, D-29). null = not calibrated yet: strategy D,
-      aerial: null               #     build_tool_outputs and checks stop instead of guessing
-      industrial: null
+      coco: 0.16                 #     (results/owlv2_calibration/chosen.json, sweep_*.csv, before_after.csv; D-29).
+      aerial: 0.46               #     Calibration n: coco 60, aerial 64 (ignore_small), industrial 30. Each is the unique
+      industrial: 0.16           #     maximum of exact count accuracy on its grid (no tie). Frozen Dec 5 (D-31)
     calibration:
       images_per_domain: 60      # [P]+[U] = images_per_domain (proposal), capped by what the filters leave (D-29)
       grid_step: 0.01            # [A] scores are shown to the agent with 2 decimals (D-24), the cache floor is 0.01 (D-23)

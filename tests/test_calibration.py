@@ -112,3 +112,25 @@ def test_aerial_ignore_small_set_keeps_every_other_filter():
     for r in recs:
         counted = sum(a >= MIN_AREA for a in r["target_areas_orig"])
         assert LO <= r["gt_count"] <= HI and LO <= counted <= HI and counted < r["gt_count"]
+
+
+def test_frozen_thresholds_are_the_calibration_output():
+    """The served thresholds (experiment.yaml) must be exactly what the committed calibration chose
+    (results/owlv2_calibration/chosen.json) and what the M2 freeze recorded (configs/frozen_m2.json); a hand edit of
+    any of the three fails here (D-29, D-31)."""
+    import json
+
+    from vlmtrust.config import ROOT
+    from vlmtrust.run.freeze import FREEZE_PATH
+
+    chosen_p = ROOT / "results" / "owlv2_calibration" / "chosen.json"
+    if not chosen_p.exists() or not FREEZE_PATH.exists():
+        pytest.skip("calibration output or freeze file not present")
+    chosen = json.loads(chosen_p.read_text(encoding="utf-8"))["domains"]
+    frozen = json.loads(FREEZE_PATH.read_text(encoding="utf-8"))["settings"]["owlv2"]
+    served = CFG["detectors"]["owlv2"]["thresholds"]
+    for d in ("coco", "aerial", "industrial"):
+        assert served[d] == chosen[d]["threshold"], d
+        assert frozen["domains"][d]["threshold"] == served[d], d
+    assert chosen["aerial"]["option"] == CFG["detectors"]["owlv2"]["calibration"]["aerial_option"]
+    assert frozen["nms_iou"] == CFG["detectors"]["owlv2"]["nms_iou"] == 0.5

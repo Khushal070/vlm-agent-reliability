@@ -1,0 +1,19 @@
+domain,set,setting,threshold,nms_iou,n_images,exact,ci_low,ci_high,mae,mean_signed_error,target_boxes_per_image,boxes_per_image_all_labels,duplicate_rate,pilot_no_tool_accuracy,flag_below_vlm
+coco,calibration,"before: 0.1, no NMS",0.1,,60,0.2,0.1,0.3,5.77,5.73,8.8,40.7,0.198,0.4667,False
+coco,calibration,after: NMS 0.5 + frozen,0.16,0.5,60,0.367,0.25,0.483,2.05,1.12,4.2,17.5,0.0,0.4667,True
+coco,manifest (evaluation only),"before: 0.1, no NMS",0.1,,60,0.2,0.1,0.3,4.45,3.85,7.4,29.6,0.173,0.4667,False
+coco,manifest (evaluation only),after: NMS 0.5 + frozen,0.16,0.5,60,0.267,0.167,0.383,2.55,0.02,3.6,13.9,0.0,0.4667,True
+coco,"pilot prefix (first 30, evaluation only)",after: NMS 0.5 + frozen,0.16,0.5,30,0.3,0.133,0.467,2.3,0.1,3.6,14.7,0.0,0.4667,True
+coco,"M2 prefix (first 20, evaluation only)",after: NMS 0.5 + frozen,0.16,0.5,20,0.35,0.15,0.55,2.2,0.1,3.5,15.6,0.0,0.4667,True
+aerial,calibration,"before: 0.1, no NMS",0.1,,64,0.0,0.0,0.0,25.2,25.17,35.2,35.9,0.159,0.3333,False
+aerial,calibration,after: NMS 0.5 + frozen,0.46,0.5,64,0.625,0.5,0.734,1.09,-0.94,6.9,6.9,0.0,0.3333,False
+aerial,manifest (evaluation only),"before: 0.1, no NMS",0.1,,46,0.022,0.0,0.065,25.33,25.33,31.3,31.9,0.205,0.3333,False
+aerial,manifest (evaluation only),after: NMS 0.5 + frozen,0.46,0.5,46,0.717,0.587,0.848,0.61,-0.13,5.8,5.8,0.0,0.3333,False
+aerial,"pilot prefix (first 30, evaluation only)",after: NMS 0.5 + frozen,0.46,0.5,30,0.8,0.667,0.933,0.5,0.1,6.3,6.3,0.0,0.3333,False
+aerial,"M2 prefix (first 20, evaluation only)",after: NMS 0.5 + frozen,0.46,0.5,20,0.8,0.6,0.95,0.35,0.35,6.0,6.0,0.0,0.3333,False
+industrial,calibration,"before: 0.1, no NMS",0.1,,30,0.067,0.0,0.167,8.93,8.2,16.1,26.1,0.058,0.1667,False
+industrial,calibration,after: NMS 0.5 + frozen,0.16,0.5,30,0.267,0.133,0.433,3.23,1.03,9.0,14.9,0.0,0.1667,False
+industrial,manifest (evaluation only),"before: 0.1, no NMS",0.1,,60,0.05,0.0,0.117,9.62,8.32,17.4,26.3,0.061,0.1667,False
+industrial,manifest (evaluation only),after: NMS 0.5 + frozen,0.16,0.5,60,0.1,0.033,0.183,3.57,0.43,9.5,14.8,0.0,0.1667,True
+industrial,"pilot prefix (first 30, evaluation only)",after: NMS 0.5 + frozen,0.16,0.5,30,0.067,0.0,0.167,4.2,-0.67,7.9,13.1,0.0,0.1667,True
+industrial,"M2 prefix (first 20, evaluation only)",after: NMS 0.5 + frozen,0.16,0.5,20,0.05,0.0,0.15,4.7,-0.9,8.6,14.6,0.0,0.1667,True

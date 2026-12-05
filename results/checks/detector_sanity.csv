@@ -1,0 +1,7 @@
+detector,domain,n_images,threshold,nms_iou,n_gt,n_target_boxes,tp,fp,fn,recall,precision,duplicate_rate,boxes_per_image_all_labels
+gdino,coco,60,0.35,,214,156,139,17,75,0.65,0.891,0.019,2.6
+gdino,aerial,46,0.35,,274,306,255,51,19,0.931,0.833,0.02,6.7
+gdino,industrial,60,0.35,,543,43,10,33,533,0.018,0.233,0.0,0.7
+owlv2,coco,60,0.16,0.5,214,215,121,94,93,0.565,0.563,0.0,13.9
+owlv2,aerial,46,0.46,0.5,274,268,252,16,22,0.92,0.94,0.0,5.8
+owlv2,industrial,60,0.16,0.5,543,569,424,145,119,0.781,0.745,0.0,14.8

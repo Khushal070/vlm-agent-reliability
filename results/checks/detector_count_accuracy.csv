@@ -1,0 +1,7 @@
+detector,domain,n_images,threshold,nms_iou,exact_match,ci_low,ci_high,mae,mean_signed_error,share_over,share_under
+gdino,coco,60,0.35,,0.433,0.317,0.567,1.03,-0.97,0.033,0.533
+gdino,aerial,46,0.35,,0.5,0.348,0.652,1.13,0.7,0.348,0.152
+gdino,industrial,60,0.35,,0.05,0.0,0.117,8.33,-8.33,0.0,0.95
+owlv2,coco,60,0.16,0.5,0.267,0.167,0.383,2.55,0.02,0.4,0.333
+owlv2,aerial,46,0.46,0.5,0.717,0.587,0.848,0.61,-0.13,0.13,0.152
+owlv2,industrial,60,0.16,0.5,0.1,0.033,0.183,3.57,0.43,0.567,0.333

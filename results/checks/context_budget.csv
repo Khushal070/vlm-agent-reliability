@@ -1,0 +1,13 @@
+domain,strategy,n_images,first_prompt_max,max_observation,largest_tool,longest_smoke_reply,strict_total,strict_where,observed_total,observed_where,max_model_len,fits_strict,fits_observed
+coco,A,60,1511,0,,18,2535,coco-val2017-182611@0.3,2535,coco-val2017-182611@0.3,32768,True,True
+coco,B,60,1540,0,,340,2564,coco-val2017-182611@0.3,2564,coco-val2017-182611@0.3,32768,True,True
+coco,C,60,1643,1043,detect_objects,78,14012,coco-val2017-209530@0.5,8336,coco-val2017-209530@0.5,32768,True,True
+coco,D,60,1708,2894,second_detector,77,22952,coco-val2017-386210@0.3,17270,coco-val2017-386210@0.3,32768,True,True
+aerial,A,46,1385,0,,18,2409,aerial-train-128@0.5,2409,aerial-train-128@0.5,32768,True,True
+aerial,B,46,1414,0,,340,2438,aerial-train-128@0.5,2438,aerial-train-128@0.5,32768,True,True
+aerial,C,46,1517,832,detect_objects,78,12842,aerial-train-128@0.5,7166,aerial-train-128@0.5,32768,True,True
+aerial,D,46,1582,1290,zoom_in,77,15197,aerial-train-128@0.5,9515,aerial-train-128@0.5,32768,True,True
+industrial,A,60,2376,0,,18,3400,industrial-train-190@0.5,3400,industrial-train-190@0.5,32768,True,True
+industrial,B,60,2405,0,,340,3429,industrial-train-190@0.5,3429,industrial-train-190@0.5,32768,True,True
+industrial,C,60,2508,1589,detect_objects,78,17454,industrial-valid-20@0.3,11778,industrial-valid-20@0.3,32768,True,True
+industrial,D,60,2573,1589,detect_objects,77,17519,industrial-valid-20@0.3,11837,industrial-valid-20@0.3,32768,True,True

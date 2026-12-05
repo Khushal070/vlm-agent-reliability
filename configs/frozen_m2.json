@@ -1,0 +1,358 @@
+{
+ "fingerprint": "e5ae48ef107b70b1",
+ "frozen_at": "2026-12-05T09:05:38-0500",
+ "settings": {
+  "budget_message": "You have used all 5 tool calls. Give your final answer now. End your reply with one line in exactly this format:\nFinal answer: <integer>",
+  "corruption": {
+   "conf_pool_min_size": 30,
+   "confidence_bands": [
+    "high",
+    "low"
+   ],
+   "error_types": [
+    "missed",
+    "swap",
+    "spurious"
+   ],
+   "matching": {
+    "iou_threshold": 0.5
+   },
+   "swap_label": {
+    "fallback": {
+     "coco": {
+      "boat": "surfboard",
+      "car": "truck",
+      "person": "mannequin"
+     },
+     "industrial": {
+      "tube cap": "tube"
+     }
+    },
+    "min_support_images": 5
+   }
+  },
+  "decoding_and_agent": {
+   "action_format": "json",
+   "concurrency": 8,
+   "max_agent_tool_calls": 5,
+   "max_tokens_per_turn": 1024,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "temperature": 0.0
+  },
+  "episode_code": {
+   "src/vlmtrust/agent/answer.py": "33c94ef66f64f6b6957899e7779797d7ce1433352b72a2f4060525346830ddb9",
+   "src/vlmtrust/agent/backend.py": "73bfdbadb122697d168c6f3a2de6c31f42694e2c450762fb93dc1b4e468eba8c",
+   "src/vlmtrust/agent/episode.py": "b729f5e4039dfda9d7ef1eccba795c94d484bdcaf500d107c4b02ee29b502521",
+   "src/vlmtrust/agent/graph.py": "b6761cd280ab108b2cc91ad0d6c3aaa5e5af19f76325fc8e17fb92bab1387a75",
+   "src/vlmtrust/agent/json_action.py": "e6372efa696a4c5b5c131441b704fbbe1dff26c2230f874f85a1d96a39c71354",
+   "src/vlmtrust/agent/strategies.py": "a7f576a14c8d4eccf4ba5096f648dbddd2e64226ae4debf4c8c2105733c98937",
+   "src/vlmtrust/detectors/owl.py": "d6ef09c8a8ca360499bee4aa2fd6c8a6e3fa6a11db9b350ae3186c646a74b97f",
+   "src/vlmtrust/geometry.py": "3176256da5b365eaf9b333871a497d26713ac125ce6ab17f92aa3fc070cfd02e",
+   "src/vlmtrust/tools/toolbox.py": "75f9e00640a7e3fe21fb00d0c166307c016baf5f688075046283ca979d92ab50"
+  },
+  "gdino": {
+   "box_threshold": 0.35,
+   "model": "IDEA-Research/grounding-dino-base",
+   "text_threshold": 0.25
+  },
+  "grid": {
+   "error_rates": [
+    0.0,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "images_per_domain": 60,
+   "m2_error_rates": [
+    0.0,
+    0.3,
+    0.5
+   ],
+   "m2_images_per_domain": 20,
+   "min_target_box_area": 1024,
+   "seed_namespace": "vlmtrust-v1",
+   "strategies": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "targets_per_image": {
+    "max": 20,
+    "min": 2
+   }
+  },
+  "image": {
+   "max_pixels": 1003520,
+   "min_pixels": 3136,
+   "patch_factor": 28
+  },
+  "m2_image_ids": {
+   "aerial": [
+    "aerial-test-10",
+    "aerial-test-0",
+    "aerial-test-9",
+    "aerial-test-25",
+    "aerial-test-28",
+    "aerial-test-24",
+    "aerial-test-17",
+    "aerial-test-8",
+    "aerial-valid-11",
+    "aerial-valid-40",
+    "aerial-valid-23",
+    "aerial-train-89",
+    "aerial-train-114",
+    "aerial-train-61",
+    "aerial-train-160",
+    "aerial-train-226",
+    "aerial-train-78",
+    "aerial-train-71",
+    "aerial-train-60",
+    "aerial-train-0"
+   ],
+   "coco": [
+    "coco-val2017-535094",
+    "coco-val2017-228942",
+    "coco-val2017-503823",
+    "coco-val2017-85157",
+    "coco-val2017-386210",
+    "coco-val2017-506004",
+    "coco-val2017-472298",
+    "coco-val2017-224724",
+    "coco-val2017-342006",
+    "coco-val2017-203629",
+    "coco-val2017-54593",
+    "coco-val2017-116439",
+    "coco-val2017-38829",
+    "coco-val2017-278848",
+    "coco-val2017-171611",
+    "coco-val2017-435208",
+    "coco-val2017-78823",
+    "coco-val2017-455872",
+    "coco-val2017-394677",
+    "coco-val2017-242411"
+   ],
+   "industrial": [
+    "industrial-test-37",
+    "industrial-test-20",
+    "industrial-test-1",
+    "industrial-test-4",
+    "industrial-test-0",
+    "industrial-test-27",
+    "industrial-test-9",
+    "industrial-test-5",
+    "industrial-test-13",
+    "industrial-test-19",
+    "industrial-test-3",
+    "industrial-test-31",
+    "industrial-test-10",
+    "industrial-test-34",
+    "industrial-test-30",
+    "industrial-valid-42",
+    "industrial-valid-20",
+    "industrial-valid-45",
+    "industrial-valid-16",
+    "industrial-valid-40"
+   ]
+  },
+  "manifests": {
+   "aerial": "fecc4638a28bf073ec7d5adfe64c2c640a8d379cb271f19849437e4f5b3c49d7",
+   "coco": "92d3486cb6c0c4549e3e877ac98d9d95aa770e262882d6793bab99e6054f2fd7",
+   "industrial": "e44e70dcbca6160684bb280827a38b5c1b1f66849b31e0bfc98c86cf3b02ad81"
+  },
+  "model": {
+   "engine": "vllm",
+   "engine_version": "0.34.0",
+   "model_id": "Qwen/Qwen2.5-VL-7B-Instruct-AWQ",
+   "revision": "536a35794df8831aa814970ee8f89eff577e7718",
+   "tag": "qwen25vl7b-awq"
+  },
+  "owlv2": {
+   "domains": {
+    "aerial": {
+     "served_sha": "a2abdf29b11f2b62c8d412c6bfafa069bad4efdc68919c7e0f357fb82bdd5b51",
+     "threshold": 0.46,
+     "vocabulary": [
+      "airplane",
+      "helicopter"
+     ]
+    },
+    "coco": {
+     "served_sha": "a8535e92008a940e891305832cdcee9090ae1cbccebd52ae42af60fc3791700a",
+     "threshold": 0.16,
+     "vocabulary": [
+      "airplane",
+      "apple",
+      "backpack",
+      "banana",
+      "baseball bat",
+      "baseball glove",
+      "bear",
+      "bed",
+      "bench",
+      "bicycle",
+      "bird",
+      "boat",
+      "book",
+      "bottle",
+      "bowl",
+      "broccoli",
+      "bus",
+      "cake",
+      "car",
+      "carrot",
+      "cat",
+      "cell phone",
+      "chair",
+      "clock",
+      "couch",
+      "cow",
+      "cup",
+      "dining table",
+      "dog",
+      "donut",
+      "elephant",
+      "fire hydrant",
+      "fork",
+      "frisbee",
+      "giraffe",
+      "hair drier",
+      "handbag",
+      "horse",
+      "hot dog",
+      "keyboard",
+      "kite",
+      "knife",
+      "laptop",
+      "mannequin",
+      "microwave",
+      "motorcycle",
+      "mouse",
+      "orange",
+      "oven",
+      "parking meter",
+      "person",
+      "pizza",
+      "potted plant",
+      "refrigerator",
+      "remote",
+      "sandwich",
+      "scissors",
+      "sheep",
+      "sink",
+      "skateboard",
+      "skis",
+      "snowboard",
+      "spoon",
+      "sports ball",
+      "stop sign",
+      "suitcase",
+      "surfboard",
+      "teddy bear",
+      "tennis racket",
+      "tie",
+      "toaster",
+      "toilet",
+      "toothbrush",
+      "traffic light",
+      "train",
+      "truck",
+      "tv",
+      "umbrella",
+      "vase",
+      "wine glass",
+      "zebra"
+     ]
+    },
+    "industrial": {
+     "served_sha": "cb851716a687be81ecbf097200999c4b338e71add75d781fd5a271a8ed9420a8",
+     "threshold": 0.16,
+     "vocabulary": [
+      "tube",
+      "tube cap"
+     ]
+    }
+   },
+   "model": "google/owlv2-base-patch16-ensemble",
+   "nms_iou": 0.5,
+   "query_template": "a photo of a {class}"
+  },
+  "prompts": {
+   "budget_exhausted.txt": "1d13e6fc400af2a94858381a86b7699113810ca50eda0df4593596c354e29a56",
+   "format_reminder.txt": "9a971ea81969449640173231e0aa9454c0870e4bbb271fdb71bcb8cf31e07da4",
+   "system_agent.txt": "e3cb052e9ee4c83083326ba616df4616044a8d0f9c5a5cab1546fa9baf1cbebb",
+   "system_answer.txt": "450221fee9a5a3ffa09b555408d44c4f87a3488151a911ab06bd080d9b2ba1bf",
+   "tool_descriptions.yaml": "fcb5f0b8402f86c6ecc7fe084c7366b36e6ba32a91833d0dba8fc180ae998ba5",
+   "tools_block.txt": "9d06e2108f66c9f735c1e9a0032f9c16ca419d96d83458a30526c57838444460",
+   "user_no_tool.txt": "c3d44fc0f93d037fbe74a806127711e25ebbe32607e52862f79cca5124a9f700",
+   "user_with_detector.txt": "55b0cd5707b60f8e941f50eceb24c70ed6c44b67877c38f4f4413b4d4164566f"
+  },
+  "serving": {
+   "dtype": "float16",
+   "gpu_memory_utilization": 0.9,
+   "limit_images_per_prompt": 6,
+   "max_model_len": 32768,
+   "max_num_seqs": 8,
+   "mm_processor_kwargs": {
+    "max_pixels": 1003520,
+    "min_pixels": 3136
+   },
+   "seed": 0
+  },
+  "stop_sequences": [
+   "Observation:"
+  ],
+  "strategies": {
+   "A": {
+    "detector": true,
+    "system": "system_answer.txt",
+    "tools": []
+   },
+   "B": {
+    "detector": true,
+    "system": "system_agent.txt",
+    "tools": []
+   },
+   "C": {
+    "detector": true,
+    "system": "system_agent.txt",
+    "tools": [
+     "detect_objects"
+    ]
+   },
+   "D": {
+    "detector": true,
+    "system": "system_agent.txt",
+    "tools": [
+     "detect_objects",
+     "zoom_in",
+     "second_detector"
+    ]
+   },
+   "no_tool": {
+    "detector": false,
+    "system": "system_answer.txt",
+    "tools": []
+   }
+  },
+  "swap_labels": {
+   "aerial": {
+    "airplane": "helicopter"
+   },
+   "coco": {
+    "boat": "surfboard",
+    "car": "truck",
+    "person": "mannequin"
+   },
+   "industrial": {
+    "tube cap": "tube"
+   }
+  },
+  "tool_outputs": {
+   "aerial": "8db032d4c62da27097f4ab762d033b00b3f0544510912579daa860cefe9bcae9",
+   "coco": "9686c07e0ce98763511d925cdf3d1dd5713bd532ea06c85c9b02b8feffb2f730",
+   "industrial": "2094fe656bc7090ad650681d80888ce70539cea76750c545a9e0766cb6e91e05"
+  }
+ }
+}

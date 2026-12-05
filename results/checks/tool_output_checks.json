@@ -1,0 +1,238 @@
+{
+ "coco": {
+  "n_images": 60,
+  "n_tool_outputs": 240,
+  "missing": [],
+  "n_missing": 0,
+  "problems": [],
+  "n_problems": 0,
+  "labels_shown": {
+   "person": 775,
+   "car": 206,
+   "boat": 195,
+   "chair": 104,
+   "handbag": 100,
+   "cake": 72,
+   "cup": 68,
+   "truck": 65,
+   "traffic light": 52,
+   "bowl": 52,
+   "potted plant": 44,
+   "backpack": 44,
+   "bottle": 40,
+   "mannequin": 37,
+   "orange": 36,
+   "umbrella": 36,
+   "dining table": 32,
+   "suitcase": 32,
+   "bench": 32,
+   "pizza": 24,
+   "clock": 24,
+   "motorcycle": 24,
+   "surfboard": 21,
+   "bicycle": 20,
+   "knife": 20,
+   "cell phone": 16,
+   "bus": 16,
+   "dog": 16,
+   "train": 12,
+   "oven": 12,
+   "tie": 12,
+   "apple": 8,
+   "sports ball": 8,
+   "baseball glove": 8,
+   "couch": 8,
+   "tv": 8,
+   "sandwich": 8,
+   "banana": 8,
+   "wine glass": 8,
+   "parking meter": 8,
+   "toilet": 8,
+   "horse": 8,
+   "cow": 4,
+   "fork": 4,
+   "baseball bat": 4,
+   "mouse": 4,
+   "keyboard": 4,
+   "laptop": 4,
+   "skateboard": 4,
+   "spoon": 4,
+   "cat": 4,
+   "bird": 4,
+   "fire hydrant": 4,
+   "skis": 4
+  },
+  "labels_with_digits": [],
+  "spurious_sources": {
+   "gdino": 95
+  },
+  "type_band_by_rate": {
+   "0.0|None|None": 60,
+   "0.1|missed|None": 20,
+   "0.1|spurious|high": 11,
+   "0.1|spurious|low": 9,
+   "0.1|swap|high": 9,
+   "0.1|swap|low": 11,
+   "0.3|missed|None": 20,
+   "0.3|spurious|high": 11,
+   "0.3|spurious|low": 9,
+   "0.3|swap|high": 9,
+   "0.3|swap|low": 11,
+   "0.5|missed|None": 20,
+   "0.5|spurious|high": 11,
+   "0.5|spurious|low": 9,
+   "0.5|swap|high": 11,
+   "0.5|swap|low": 9
+  },
+  "swap_labels": {
+   "boat": {
+    "label": "surfboard",
+    "method": "documented_fallback",
+    "support_images": 2,
+    "min_support_images": 5,
+    "top_images_instances": [
+     [
+      "surfboard",
+      2,
+      2
+     ],
+     [
+      "train",
+      1,
+      2
+     ]
+    ],
+    "owl_serve": {
+     "threshold": 0.16,
+     "nms_iou": 0.5
+    }
+   },
+   "car": {
+    "label": "truck",
+    "method": "documented_fallback",
+    "support_images": 0,
+    "min_support_images": 5,
+    "top_images_instances": [],
+    "owl_serve": {
+     "threshold": 0.16,
+     "nms_iou": 0.5
+    }
+   },
+   "person": {
+    "label": "mannequin",
+    "method": "documented_fallback",
+    "support_images": 1,
+    "min_support_images": 5,
+    "top_images_instances": [
+     [
+      "hot dog",
+      1,
+      1
+     ],
+     [
+      "refrigerator",
+      1,
+      1
+     ]
+    ],
+    "owl_serve": {
+     "threshold": 0.16,
+     "nms_iou": 0.5
+    }
+   }
+  }
+ },
+ "aerial": {
+  "n_images": 46,
+  "n_tool_outputs": 184,
+  "missing": [],
+  "n_missing": 0,
+  "problems": [],
+  "n_problems": 0,
+  "labels_shown": {
+   "airplane": 995,
+   "helicopter": 92
+  },
+  "labels_with_digits": [],
+  "spurious_sources": {
+   "gdino": 91
+  },
+  "type_band_by_rate": {
+   "0.0|None|None": 46,
+   "0.1|missed|None": 16,
+   "0.1|spurious|high": 8,
+   "0.1|spurious|low": 7,
+   "0.1|swap|high": 7,
+   "0.1|swap|low": 8,
+   "0.3|missed|None": 15,
+   "0.3|spurious|high": 8,
+   "0.3|spurious|low": 7,
+   "0.3|swap|high": 8,
+   "0.3|swap|low": 8,
+   "0.5|missed|None": 15,
+   "0.5|spurious|high": 8,
+   "0.5|spurious|low": 8,
+   "0.5|swap|high": 8,
+   "0.5|swap|low": 7
+  },
+  "swap_labels": {
+   "airplane": {
+    "label": "helicopter",
+    "method": "config_override"
+   }
+  }
+ },
+ "industrial": {
+  "n_images": 60,
+  "n_tool_outputs": 240,
+  "missing": [],
+  "n_missing": 0,
+  "problems": [],
+  "n_problems": 0,
+  "labels_shown": {
+   "tube cap": 2009,
+   "tube": 742
+  },
+  "labels_with_digits": [],
+  "spurious_sources": {
+   "gdino": 179
+  },
+  "type_band_by_rate": {
+   "0.0|None|None": 60,
+   "0.1|missed|None": 20,
+   "0.1|spurious|high": 10,
+   "0.1|spurious|low": 10,
+   "0.1|swap|high": 10,
+   "0.1|swap|low": 10,
+   "0.3|missed|None": 20,
+   "0.3|spurious|high": 10,
+   "0.3|spurious|low": 10,
+   "0.3|swap|high": 10,
+   "0.3|swap|low": 10,
+   "0.5|missed|None": 20,
+   "0.5|spurious|high": 10,
+   "0.5|spurious|low": 10,
+   "0.5|swap|high": 10,
+   "0.5|swap|low": 10
+  },
+  "swap_labels": {
+   "tube cap": {
+    "label": "tube",
+    "method": "owlv2_confusion",
+    "support_images": 13,
+    "min_support_images": 5,
+    "top_images_instances": [
+     [
+      "tube",
+      13,
+      19
+     ]
+    ],
+    "owl_serve": {
+     "threshold": 0.16,
+     "nms_iou": 0.5
+    }
+   }
+  }
+ }
+}
