@@ -15,7 +15,8 @@ from vlmtrust.tools.toolbox import ToolBox
 VERIFY_TOOLS = ("zoom_in", "second_detector")  # verification = zoom/OWLv2 only (D-11)
 
 
-def no_answer_reason(answer: Optional[int], final_text: Optional[str], flags: list[str]) -> Optional[str]:
+def no_answer_reason(answer: Optional[int], final_text: Optional[str], flags: list[str],
+                     parse_method: str = "none") -> Optional[str]:
     """Why an episode has no parsed answer (D-22). These episodes stay in the data: they count as wrong, sit in the
     other-wrong bucket on wrong-tool episodes, and are reported by reason."""
     if answer is not None:
@@ -24,7 +25,18 @@ def no_answer_reason(answer: Optional[int], final_text: Optional[str], flags: li
         return "context_overflow"
     if not (final_text or "").strip():
         return "empty_reply"
+    if parse_method == "bound_or_range":
+        return "bound_or_range"
     return "no_parseable_answer"
+
+
+def class_names_in_context(rec: dict, primary: Optional[dict], owl: Optional[list[dict]]) -> list[str]:
+    """Every class name the model saw in this episode; names with digits are blanked out before parsing (D-22)."""
+    names = {rec["target_class"], rec.get("dataset_class") or rec["target_class"]}
+    names.update(o["label"] for o in rec.get("other_objects", []))
+    for dets in ((primary or {}).get("detections") or [], owl or []):
+        names.update(d["label"] for d in dets)
+    return sorted(names)
 
 
 def episode_id(model_tag: str, strategy: str, image_id: str, rate: Optional[float]) -> str:
@@ -78,7 +90,7 @@ async def run_episode(
                                 {"recursion_limit": 4 * budget + 10})
     wall = time.time() - t0
 
-    answer, method = parse_answer(state["final_text"])
+    answer, method = parse_answer(state["final_text"], class_names_in_context(rec, primary, owl))
     gt = rec["gt_count"]
     meta = primary["meta"] if primary else None
     tool_count = meta["tool_count"] if meta else None
@@ -97,6 +109,7 @@ async def run_episode(
         "domain": rec["domain"],
         "image_id": rec["image_id"],
         "target_class": rec["target_class"],
+        "dataset_class": rec.get("dataset_class", rec["target_class"]),
         "question": rec["question"],
         "gt_count": gt,
         "rate": rate,
@@ -109,7 +122,7 @@ async def run_episode(
         "wrong_tool": (tool_count != gt) if meta else None,
         "answer": answer,
         "parse_method": method,
-        "no_answer_reason": no_answer_reason(answer, state["final_text"], state["flags"]),
+        "no_answer_reason": no_answer_reason(answer, state["final_text"], state["flags"], method),
         "n_empty_turns": sum(1 for t in turns if not (t["text"] or "").strip() and not t.get("error")),
         "correct": answer == gt,
         "abs_error": abs(answer - gt) if answer is not None else None,

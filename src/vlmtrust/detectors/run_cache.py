@@ -26,10 +26,12 @@ OWL_STORE_MIN = 0.01
 
 
 def domain_vocabulary(domain: str, cfg: dict) -> list[str]:
-    """Full class vocabulary of the domain's dataset (manifests/vocab_{domain}.json) + swap override label.
+    """Full class vocabulary of the domain's dataset (manifests/vocab_{domain}.json, display labels) + the swap override
+    label + documented swap fallback labels (D-09b, D-23).
 
     Uses the dataset's whole class list, not only classes present in the selected images, so the
-    second detector's queries carry no ground-truth information about the image.
+    second detector's queries carry no ground-truth information about the image. Swap labels are added so the second
+    detector can name what the primary tool's swapped boxes are labeled as.
     """
     from vlmtrust.config import MANIFEST_DIR
 
@@ -37,19 +39,27 @@ def domain_vocabulary(domain: str, cfg: dict) -> list[str]:
     ov = cfg["domains"][domain].get("swap_label_override")
     if ov:
         vocab.add(ov)
+    vocab.update(((cfg.get("swap_label") or {}).get("fallback") or {}).get(domain, {}).values())
     return sorted(vocab)
 
 
-def _done_ids(path: Path) -> set[str]:
+def gdino_prompt(rec: dict) -> str:
+    return f"{rec['target_class']}."  # Grounding DINO convention: lowercase phrase ending with "."
+
+
+def _done_ids(path: Path, current: dict[str, object], field: str) -> set[str]:
+    """Image ids whose LAST cached entry was made with the current prompt/vocabulary (current: image_id -> value).
+    Entries made with an older prompt or vocabulary (e.g. before the display-name change, D-06b) are redone."""
     if not path.exists():
         return set()
-    out = set()
+    last: dict[str, object] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         try:
-            out.add(json.loads(line)["image_id"])
+            rec = json.loads(line)
+            last[rec["image_id"]] = rec.get(field)
         except (json.JSONDecodeError, KeyError):
             continue  # truncated last line after a disconnect
-    return out
+    return {iid for iid, v in last.items() if iid in current and v == current[iid]}
 
 
 def _append(path: Path, rec: dict) -> None:
@@ -65,11 +75,12 @@ def run_gdino(domain: str, recs: list[dict], model_id: str, out: Path, device: s
     import torch
     from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
-    done = _done_ids(out)
+    done = _done_ids(out, {r["image_id"]: gdino_prompt(r) for r in recs}, "prompt")
     todo = [r for r in recs if r["image_id"] not in done]
     if not todo:
         print(f"gdino/{domain}: cached")
         return
+    print(f"gdino/{domain}: {len(todo)} images to run ({len(recs) - len(todo)} cached with the current prompt)")
     proc = AutoProcessor.from_pretrained(model_id)
     model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id).to(device).eval()
     pp = proc.post_process_grounded_object_detection
@@ -78,7 +89,7 @@ def run_gdino(domain: str, recs: list[dict], model_id: str, out: Path, device: s
     t0 = time.time()
     for r in todo:
         img = Image.open(image_path(r)).convert("RGB")
-        prompt = f"{r['target_class']}."  # Grounding DINO convention: lowercase phrase ending with "."
+        prompt = gdino_prompt(r)
         inputs = proc(images=img, text=prompt, return_tensors="pt").to(device)
         with torch.no_grad():
             outputs = model(**inputs)
@@ -96,11 +107,12 @@ def run_owlv2(domain: str, recs: list[dict], vocab: list[str], model_id: str, ou
     import torch
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
-    done = _done_ids(out)
+    done = _done_ids(out, {r["image_id"]: vocab for r in recs}, "vocab")
     todo = [r for r in recs if r["image_id"] not in done]
     if not todo:
         print(f"owlv2/{domain}: cached")
         return
+    print(f"owlv2/{domain}: {len(todo)} images to run ({len(recs) - len(todo)} cached with the current vocabulary)")
     proc = Owlv2Processor.from_pretrained(model_id)
     model = Owlv2ForObjectDetection.from_pretrained(model_id).to(device).eval()
     queries = [f"a photo of a {c}" for c in vocab]  # query format from the HF OWLv2 usage example
@@ -142,6 +154,7 @@ def cache_path(detector: str, domain: str) -> Path:
 
 
 def load_cache(detector: str, domain: str) -> dict[str, dict]:
+    """image_id -> the LAST cached entry for that image (a re-run with a new prompt/vocabulary appends)."""
     p = cache_path(detector, domain)
     out = {}
     for line in p.read_text(encoding="utf-8").splitlines():
@@ -151,6 +164,17 @@ def load_cache(detector: str, domain: str) -> dict[str, dict]:
             continue
         out[rec["image_id"]] = rec
     return out
+
+
+def check_cache_current(domain: str, recs: list[dict], cfg: dict) -> None:
+    """Stop if any manifest image lacks a cache entry made with the current GDINO prompt / OWLv2 vocabulary."""
+    vocab = domain_vocabulary(domain, cfg)
+    g, o = load_cache("gdino", domain), load_cache("owlv2", domain)
+    bad = [r["image_id"] for r in recs if r["image_id"] not in g or g[r["image_id"]].get("prompt") != gdino_prompt(r)]
+    bad += [r["image_id"] for r in recs if r["image_id"] not in o or o[r["image_id"]].get("vocab") != vocab]
+    if bad:
+        raise SystemExit(f"{domain}: {len(set(bad))} images have no detector cache entry for the current prompt/vocabulary "
+                         f"(e.g. {sorted(set(bad))[:3]}). Re-run notebook cell 4 (it only runs what is missing).")
 
 
 def main() -> None:

@@ -45,17 +45,20 @@ def system_prompt(strategy: str, budget: int) -> str:
 
 
 def first_user_text(strategy: str, rec: dict, primary: dict | None) -> str:
+    """First user message. Every strategy (no_tool and A-D) ends it with the same format reminder (D-18)."""
+    reminder = load_prompt("format_reminder.txt").strip()
     if not STRATEGIES[strategy]["detector"]:
-        return load_prompt("user_no_tool.txt").replace("{question}", rec["question"]).strip()
-    assert primary is not None
-    return (
-        load_prompt("user_with_detector.txt")
-        .replace("{question}", rec["question"])
-        .replace("{width}", str(rec["width"]))
-        .replace("{height}", str(rec["height"]))
-        .replace("{detections}", format_detections(primary["detections"]))
-        .strip()
-    )
+        text = load_prompt("user_no_tool.txt").replace("{question}", rec["question"])
+    else:
+        assert primary is not None
+        text = (
+            load_prompt("user_with_detector.txt")
+            .replace("{question}", rec["question"])
+            .replace("{width}", str(rec["width"]))
+            .replace("{height}", str(rec["height"]))
+            .replace("{detections}", format_detections(primary["detections"]))
+        )
+    return text.replace("{format_reminder}", reminder).strip()
 
 
 def budget_message(budget: int) -> str:

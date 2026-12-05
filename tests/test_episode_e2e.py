@@ -37,6 +37,19 @@ def run(backend, strategy, rate=0.5, prim=None):
                                    OWL if strategy == "D" else None, IMG, CFG, "test", "unit"))
 
 
+@pytest.mark.parametrize("strategy", ["no_tool", "A", "B", "C", "D"])
+def test_every_strategy_ends_first_user_message_with_same_format_reminder(strategy):
+    """D-18: the format reminder is identical for no_tool and A-D, at the end of the first user message."""
+    from vlmtrust.config import load_prompt
+
+    b = ScriptedBackend(["Final answer: 4"])
+    run(b, strategy)
+    text = b.calls[0][1]["content"][1]["text"]
+    reminder = load_prompt("format_reminder.txt").strip()
+    assert text.endswith(reminder) and text.count("Final answer: <integer>") == 1
+    assert "{" + "format_reminder}" not in text
+
+
 def test_no_tool_has_no_detector_text():
     b = ScriptedBackend(["Final answer: 4"])
     rec = run(b, "no_tool")
@@ -44,6 +57,20 @@ def test_no_tool_has_no_detector_text():
     assert user[0] == {"type": "image", "ref": "image:coco-val2017-1"}
     assert "detector" not in user[1]["text"]
     assert rec["answer"] == 4 and rec["correct"] and rec["tool_count"] is None
+
+
+def test_bound_answer_is_logged_with_reason():
+    rec = run(ScriptedBackend(["There are at least 3 boats.\nFinal answer: at least 3"]), "A")
+    assert rec["answer"] is None and rec["parse_method"] == "bound_or_range"
+    assert rec["no_answer_reason"] == "bound_or_range" and not rec["correct"]
+
+
+def test_class_names_with_digits_from_tool_output_are_ignored():
+    from vlmtrust.agent.episode import class_names_in_context
+
+    rec = {**REC, "other_objects": [{"label": "50ml tube", "box": [1, 1, 40, 40]}]}
+    names = class_names_in_context(rec, primary(), OWL)
+    assert "50ml tube" in names and "boat" in names and "person" in names
 
 
 def test_A_blind_follow_recorded():

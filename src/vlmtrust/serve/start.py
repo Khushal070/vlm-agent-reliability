@@ -10,7 +10,9 @@
   those pixel bounds); if startup runs out of GPU memory, retry with --enforce-eager (no CUDA graphs). Both are logged.
 - Then one self-test request on a manifest image. The reply is printed and checked for garbage output.
 - Appends one record per start to results/sessions.jsonl. VM uptime at ready is the session's setup time (D-27).
-Server output: results/logs/server_<engine>_<time>.log. The server keeps running after this script exits.
+Server output: results/logs/server_<engine>_<time>.log (on Drive). The script returns right after the self-test; the
+server keeps running detached in the background (own session, stdin from /dev/null, output only to the log file).
+Holding no file descriptor of the notebook's terminal is what lets the Colab cell finish (D-27).
 """
 from __future__ import annotations
 
@@ -55,6 +57,19 @@ def server_pids() -> list[int]:
         except Exception:
             pass
     return sorted(set(pids))
+
+
+def launch(cmd: list[str], log_path: Path) -> subprocess.Popen:
+    """Start the server fully detached from this process and from the notebook's terminal.
+
+    stdin must not be inherited: Colab's `!` runs a command on a pseudo-terminal and the cell only finishes when every
+    process holding that terminal has closed it. A server that inherits stdin keeps it open forever, so the cell hangs
+    after the self-test (Phase-1 bug). stdout/stderr go to the log file; start_new_session=True puts the server in its
+    own session, so interrupting the cell does not kill it. Nothing here changes what the server computes.
+    """
+    with open(log_path, "w", encoding="utf-8") as logf:
+        return subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=logf, stderr=subprocess.STDOUT,
+                                start_new_session=True, close_fds=True)
 
 
 def hf_cmd(m: dict) -> list[str]:
@@ -182,8 +197,7 @@ def main() -> None:
             cmd = vllm_cmd(m, extra, mm_kwargs) if args.engine == "vllm" else hf_cmd(m)
             print("$ " + " ".join(cmd), flush=True)
             print(f"  log: {log_path}", flush=True)
-            with open(log_path, "w", encoding="utf-8") as logf:
-                proc = subprocess.Popen(cmd, stdout=logf, stderr=subprocess.STDOUT, start_new_session=True)
+            proc = launch(cmd, log_path)
             status = wait_ready(proc, base, m["startup_timeout_s"], log_path)
             if status == "ready":
                 break
@@ -233,6 +247,9 @@ def main() -> None:
         print("WARNING: the self-test reply looks like garbage (empty or mostly non-letters). Do NOT run episodes. "
               "Send me the reply and the server log.")
         sys.exit(2)
+    pids = server_pids()
+    print(f"Server is running in the background (pids {pids or 'unknown'}); log: {rec['log'] or 'see earlier session'}. "
+          f"This cell is done. To stop the server: !pkill -f 'vllm serve'")
 
 
 if __name__ == "__main__":
@@ -240,3 +257,4 @@ if __name__ == "__main__":
         main()
     except ServingMismatch as e:
         raise SystemExit(str(e))
+    sys.stdout.flush()

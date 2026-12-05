@@ -7,6 +7,9 @@
 Output: results/{stage}/episodes_{model_tag}.jsonl (+ _errors.jsonl), results/{stage}/run_meta_{model_tag}.json
 Saving: each episode is appended + fsynced as soon as it finishes; run_meta is rewritten (atomically) every 10
 episodes. A rerun skips finished episodes, so a disconnect loses at most the episodes in flight.
+Resume guard: run_meta stores a fingerprint of what the model sees (prompts, manifests, tool outputs). A rerun whose
+fingerprint differs refuses to resume, so a stage never mixes episodes made with different inputs. --fresh moves the
+old stage folder to results/{stage}_superseded_<time>/ (kept, never deleted) and starts over.
 """
 from __future__ import annotations
 
@@ -53,6 +56,46 @@ def _sha_files(paths: list[Path]) -> str:
         h.update(p.name.encode())
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
+
+
+def input_fingerprint(domains: list[str], needs_tool: bool) -> dict:
+    """Hashes of everything that changes what the model sees in an episode."""
+    from vlmtrust.config import MANIFEST_DIR
+
+    fp = {"prompts_sha": _sha_files(list((CONFIG_DIR / "prompts").glob("*"))),
+          "manifests_sha": _sha_files([MANIFEST_DIR / f"{d}.jsonl" for d in domains])}
+    if needs_tool:
+        fp["tool_outputs_sha"] = _sha_files([results_dir() / "tool_outputs" / f"{d}.jsonl" for d in domains])
+    return fp
+
+
+def resume_conflict(meta: dict, fingerprint: dict, n_logged: int) -> list[str]:
+    """Inputs that differ between the logged episodes and now ([] = safe to resume). Logged episodes without a stored
+    fingerprint (Phase-1 runs) always conflict."""
+    if n_logged == 0:
+        return []
+    old = meta.get("inputs")
+    if not old:
+        return ["no fingerprint stored"]
+    return [k for k in fingerprint if old.get(k) != fingerprint[k]]
+
+
+def check_resume(meta: dict, fingerprint: dict, n_logged: int, stage: str) -> None:
+    """A stage with logged episodes may only resume with the same inputs (prompts, manifests, tool outputs)."""
+    diff = resume_conflict(meta, fingerprint, n_logged)
+    if diff:
+        raise SystemExit(f"{stage}: {n_logged} episodes were logged with different inputs ({', '.join(diff)}). "
+                         f"Refusing to mix them. Re-run with --archive-stale (or --fresh) to move the old results to "
+                         f"{stage}_superseded_<time>/ and start this stage over.")
+
+
+def archive_stage(out_dir: Path) -> Path | None:
+    """--fresh: move an existing stage folder aside (never deleted) so the stage starts from scratch."""
+    if not out_dir.exists() or not any(out_dir.iterdir()):
+        return None
+    dst = out_dir.with_name(f"{out_dir.name}_superseded_{time.strftime('%Y%m%d-%H%M%S')}")
+    out_dir.rename(dst)
+    return dst
 
 
 def run_meta(base_url: str, model_cfg: dict, served: str) -> dict:
@@ -144,9 +187,19 @@ async def main_async(args) -> None:
     # the HF fallback server answers one request at a time; parallel requests would only queue and time out (D-16)
     concurrency = args.concurrency or (1 if serving["engine"] == "transformers" else cfg["agent"]["concurrency"])
 
-    out_dir = results_dir() / args.stage
+    # dry runs live in their own folder, so archiving or resuming them can never touch real episodes
+    out_dir = results_dir() / (f"{args.stage}_dryrun" if args.dry_run else args.stage)
     log = EpisodeLog(out_dir / f"episodes_{tag}.jsonl")
     meta_path = out_dir / f"run_meta_{tag}.json"
+    fingerprint = input_fingerprint(args.domains, any(s != "no_tool" for s in plan["strategies"]))
+    conflict = resume_conflict(read_json(meta_path) or {}, fingerprint, len(log.done))
+    if args.fresh or (conflict and args.archive_stale):
+        why = "--fresh" if args.fresh else f"inputs changed ({', '.join(conflict)})"
+        moved = archive_stage(out_dir)
+        print(f"{why}: previous {args.stage} results moved to {moved}" if moved else f"{why}: no previous results")
+        log = EpisodeLog(out_dir / f"episodes_{tag}.jsonl")
+    else:
+        check_resume(read_json(meta_path) or {}, fingerprint, len(log.done), args.stage)
 
     jobs, planned_ids = [], []
     tool_outputs, owl = {}, {}
@@ -178,6 +231,7 @@ async def main_async(args) -> None:
     # run_meta is saved before the first episode and every 10 episodes, so a disconnect keeps the timing so far
     meta = read_json(meta_path) or {}
     meta.update(run_meta(base_url, mcfg, served) if not args.dry_run else {"dry_run": True})
+    meta["inputs"] = fingerprint
     t_start = time.time()
     run_entry = {"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "status": "running",
                  "wall_s": 0.0, "episodes_run": 0, "errors": 0, "concurrency": concurrency,
@@ -223,8 +277,9 @@ async def main_async(args) -> None:
         rows = familiarity(eps, out_dir / "familiarity.csv", cfg["stats"]["bootstrap_resamples"], cfg["stats"]["ci_level"])
         for r in rows:
             print(r)
+        report_parse_check(rows, cfg["checks"]["max_parse_failure_rate"])
     if args.stage == "smoke":
-        planned = planned_episodes(cfg, len(args.domains))
+        planned = planned_episodes(cfg, {d: len(load_manifest(d)) for d in args.domains})
         run_walls = [x for x in meta["runs"] if x["episodes_run"] > 0]
         wall_total = sum(x["wall_s"] for x in run_walls)
         n_total = sum(x["episodes_run"] for x in run_walls)
@@ -263,19 +318,32 @@ def report_accounting(stage: str, acct: dict, tag: str) -> None:
               f"Re-run this cell to retry them. Last errors: {stage}/missing_{tag}.json")
 
 
-def planned_episodes(cfg: dict, n_dom: int) -> dict[str, int]:
-    """Episode counts of the stages still to run. The 40-image row is the cut rule (60 -> 40 before any condition)."""
+def report_parse_check(rows: list[dict], max_rate: float) -> bool:
+    """Pilot acceptance (user, Dec 4): parse failures below max_rate in every domain."""
+    bad = [r for r in rows if r["parse_failure_rate"] >= max_rate]
+    for r in rows:
+        print(f"  parse check {r['domain']}: {r['parse_failures']}/{r['n_images']} failures "
+              f"({r['parse_failure_rate']:.1%}) -> {'FAIL' if r in bad else 'PASS'} (limit < {max_rate:.0%})")
+    if bad:
+        print("PARSE CHECK FAILED. Do not run the grid. Send me results/pilot/ so I can read the replies.")
+    return not bad
+
+
+def planned_episodes(cfg: dict, n_images: dict[str, int]) -> dict[str, int]:
+    """Episode counts of the stages still to run, from each domain's actual manifest size (aerial has fewer than 60,
+    D-05b). The 40-image row is the cut rule (60 -> 40 before any condition)."""
     s = len(cfg["strategies"])
-    full = n_dom * cfg["images_per_domain"] * len(cfg["error_rates"]) * s
-    m2 = n_dom * cfg["m2_images_per_domain"] * len(cfg["m2_error_rates"]) * s
-    overlap = n_dom * min(cfg["m2_images_per_domain"], cfg["images_per_domain"]) * \
+    cap = lambda k: sum(min(cfg[k], n) for n in n_images.values())  # noqa: E731
+    full = cap("images_per_domain") * len(cfg["error_rates"]) * s
+    m2 = cap("m2_images_per_domain") * len(cfg["m2_error_rates"]) * s
+    overlap = sum(min(cfg["m2_images_per_domain"], cfg["images_per_domain"], n) for n in n_images.values()) * \
         len(set(cfg["m2_error_rates"]) & set(cfg["error_rates"])) * s
     return {
         "m2_grid": m2,
         "full_grid": full,
         "full_grid_if_m2_episodes_reused": full - overlap,
-        "full_grid_40_images": n_dom * cfg["images_per_domain_if_too_slow"] * len(cfg["error_rates"]) * s,
-        "no_tool_baseline_60": n_dom * cfg["images_per_domain"],
+        "full_grid_40_images": cap("images_per_domain_if_too_slow") * len(cfg["error_rates"]) * s,
+        "no_tool_baseline_60": cap("images_per_domain"),
     }
 
 
@@ -297,6 +365,11 @@ def main() -> None:
     ap.add_argument("--base-url")
     ap.add_argument("--served-model")
     ap.add_argument("--dry-run", action="store_true", help="scripted backend, no server (pipeline check)")
+    ap.add_argument("--fresh", action="store_true",
+                    help="move results/<stage>/ to results/<stage>_superseded_<time>/ and start the stage over")
+    ap.add_argument("--archive-stale", action="store_true",
+                    help="like --fresh, but only if the logged episodes were made with different inputs; otherwise "
+                         "resume (safe to re-run after a disconnect)")
     ap.add_argument("--allow-serving-change", action="store_true",
                     help="run even if the server differs from results/serving_lock_<tag>.json (logged in the lock)")
     asyncio.run(main_async(ap.parse_args()))

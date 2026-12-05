@@ -131,9 +131,80 @@ def test_serving_lock(tmp_path, monkeypatch):
 
 
 def test_planned_episode_counts():
-    p = planned_episodes(CFG, 3)
+    p = planned_episodes(CFG, {"a": 60, "b": 60, "c": 60})
     assert p == {"m2_grid": 720, "full_grid": 2880, "full_grid_if_m2_episodes_reused": 2160,
                  "full_grid_40_images": 1920, "no_tool_baseline_60": 180}
+    # a domain with fewer images than planned (aerial: 46, D-05b) only contributes what it has
+    q = planned_episodes(CFG, {"coco": 60, "aerial": 46, "industrial": 60})
+    assert q["full_grid"] == 166 * 4 * 4 and q["m2_grid"] == 720 and q["full_grid_40_images"] == 1920
+    assert q["no_tool_baseline_60"] == 166
+
+
+def test_server_launch_is_detached_from_the_notebook_terminal(tmp_path, monkeypatch):
+    """Phase-1 bug: the server inherited the cell's stdin (a pty), so the Colab cell never returned (D-27)."""
+    import subprocess
+
+    from vlmtrust.serve import start
+
+    seen = {}
+
+    class FakePopen:
+        def __init__(self, cmd, **kw):
+            seen.update(kw, cmd=cmd)
+
+    monkeypatch.setattr(start.subprocess, "Popen", FakePopen)
+    start.launch(["vllm", "serve", "m"], tmp_path / "server.log")
+    assert seen["stdin"] is subprocess.DEVNULL and seen["stderr"] is subprocess.STDOUT
+    assert seen["start_new_session"] is True and seen["close_fds"] is True
+    assert seen["stdout"].name == str(tmp_path / "server.log")
+
+
+def test_resume_guard_refuses_mixed_inputs():
+    from vlmtrust.run.run_episodes import check_resume
+
+    fp = {"prompts_sha": "a", "manifests_sha": "b"}
+    check_resume({}, fp, 0, "pilot")                                  # nothing logged yet: fine
+    check_resume({"inputs": dict(fp)}, fp, 10, "pilot")              # same inputs: resume
+    with pytest.raises(SystemExit, match="prompts_sha"):
+        check_resume({"inputs": {**fp, "prompts_sha": "old"}}, fp, 10, "pilot")
+    with pytest.raises(SystemExit, match="no fingerprint stored"):
+        check_resume({}, fp, 90, "pilot")                             # Phase-1 episodes predate the fingerprint
+
+
+def test_archive_stale_resumes_matching_and_archives_changed(tmp_path, monkeypatch):
+    """Re-running a notebook cell after a disconnect must resume the new stage, never archive it."""
+    import sys
+
+    from vlmtrust.run import run_episodes as rr
+
+    monkeypatch.setenv("VLMTRUST_RESULTS", str(tmp_path))
+    argv = ["run", "--stage", "pilot", "--dry-run", "--archive-stale", "--domains", "coco", "--n-images", "2"]
+    monkeypatch.setattr(sys, "argv", argv)
+    rr.main()
+    first = (tmp_path / "pilot_dryrun" / "episodes_dryrun.jsonl").read_text()
+    rr.main()                                                          # same inputs: resumes, nothing archived
+    assert not list(tmp_path.glob("pilot_dryrun_superseded_*"))
+    assert (tmp_path / "pilot_dryrun" / "episodes_dryrun.jsonl").read_text() == first
+    assert not (tmp_path / "pilot").exists()                           # dry runs never write the real stage folder
+    meta = tmp_path / "pilot_dryrun" / "run_meta_dryrun.json"
+    import json
+
+    m = json.loads(meta.read_text())
+    m["inputs"]["prompts_sha"] = "phase1"
+    meta.write_text(json.dumps(m))
+    rr.main()                                                          # changed inputs: archived, run again
+    assert len(list(tmp_path.glob("pilot_dryrun_superseded_*"))) == 1
+
+
+def test_fresh_moves_old_stage_aside(tmp_path):
+    from vlmtrust.run.run_episodes import archive_stage
+
+    d = tmp_path / "pilot"
+    d.mkdir()
+    (d / "episodes_x.jsonl").write_text("{}\n")
+    moved = archive_stage(d)
+    assert not d.exists() and moved.name.startswith("pilot_superseded_") and (moved / "episodes_x.jsonl").exists()
+    assert archive_stage(tmp_path / "missing") is None
 
 
 def test_session_projection():

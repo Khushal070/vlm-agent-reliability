@@ -245,3 +245,4 @@ results/logs/
 results/**/*.tmp
 results/*.tmp
 results/send_back*.zip
+results_incoming/

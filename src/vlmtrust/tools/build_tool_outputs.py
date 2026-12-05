@@ -11,11 +11,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
 
 from vlmtrust.config import load_experiment, results_dir, stable_seed
-from vlmtrust.data.build_manifest import load_manifest, swap_labels
-from vlmtrust.detectors.run_cache import load_cache
+from vlmtrust.data.build_manifest import load_manifest
+from vlmtrust.detectors.run_cache import check_cache_current, load_cache
 from vlmtrust.geometry import iou
 from vlmtrust.tools.corruption import DomainPools, ImageGT, assign_type_band, corrupt
 
@@ -76,38 +75,61 @@ def pick_pool(stats: dict, domain: str, kind: str, min_size: int) -> tuple[list[
     return stats["pooled"][f"{kind}_scores"], "pooled"
 
 
+def choose_swap_label(confusions: dict[str, dict], min_support: int, fallback: str | None, target: str) -> dict:
+    """Swap-label rule (D-09b). confusions: label -> {"images": n distinct images, "instances": n GT boxes}.
+    The top confusion (most images, then most instances, then alphabetical) is used if it occurs in >= min_support
+    distinct images; otherwise the documented fallback from the config. No fallback configured -> stop and ask."""
+    ranked = sorted(confusions.items(), key=lambda kv: (-kv[1]["images"], -kv[1]["instances"], kv[0]))
+    top = [[lab, c["images"], c["instances"]] for lab, c in ranked[:5]]
+    best_support = ranked[0][1]["images"] if ranked else 0
+    if ranked and best_support >= min_support:
+        return {"label": ranked[0][0], "method": "owlv2_confusion", "support_images": best_support,
+                "min_support_images": min_support, "top_images_instances": top}
+    if not fallback:
+        raise SystemExit(f"No OWLv2 confusion for {target!r} reaches {min_support} images (best {best_support}) and no "
+                         f"fallback is configured (configs/experiment.yaml swap_label.fallback). Decide one first.")
+    return {"label": fallback, "method": "documented_fallback", "support_images": best_support,
+            "min_support_images": min_support, "top_images_instances": top}
+
+
 def measured_swap_labels(domain: str, cfg: dict, limit=None) -> dict[str, dict]:
-    """Swap label = non-target class OWLv2 most often assigns to GT target boxes (IoU >= 0.5, score >= serve threshold).
-    Fallback: most frequent co-occurring GT class. Override from config wins (single-class datasets)."""
+    """Confusion = an OWLv2 box (score >= serve threshold, IoU >= 0.5 with a GT target box) whose label is another
+    class. Support is counted in distinct images, the sampling unit of the whole study (D-17). Config override wins
+    (single-class aerial). D-09b."""
     recs = load_manifest(domain)[:limit]
-    override = cfg["domains"][domain].get("swap_label_override")
+    dcfg = cfg["domains"][domain]
+    override = dcfg.get("swap_label_override")
     thr = cfg["detectors"]["owlv2"]["threshold"]
     iou_thr = cfg["matching"]["iou_threshold"]
+    min_support = cfg["swap_label"]["min_support_images"]
+    fallbacks = (cfg["swap_label"].get("fallback") or {}).get(domain) or {}
     cache = load_cache("owlv2", domain)
-    fallback = swap_labels(recs)
     out = {}
     for target in sorted({r["target_class"] for r in recs}):
         if override:
             out[target] = {"label": override, "method": "config_override"}
             continue
-        conf: Counter = Counter()
+        conf: dict[str, dict] = {}
         for r in (x for x in recs if x["target_class"] == target):
             c = cache[r["image_id"]]
+            in_image: set[str] = set()
             for g in r["target_boxes"]:
                 labs = {lab for b, s, lab in zip(c["boxes"], c["scores"], c["labels"])
                         if s >= thr and lab != target and iou(b, g) >= iou_thr}
-                conf.update(labs)
-        if conf:
-            lab = min(conf.items(), key=lambda kv: (-kv[1], kv[0]))[0]
-            out[target] = {"label": lab, "method": "owlv2_confusion", "top": conf.most_common(5)}
-        else:
-            out[target] = {"label": fallback[target], "method": "cooccurrence_fallback"}
+                for lab in labs:
+                    conf.setdefault(lab, {"images": 0, "instances": 0})["instances"] += 1
+                in_image |= labs
+            for lab in in_image:
+                conf[lab]["images"] += 1
+        out[target] = choose_swap_label(conf, min_support, fallbacks.get(target), target)
     return out
 
 
 def build(domains: list[str], limit=None) -> None:
     cfg = load_experiment()
     rdir = results_dir()
+    for d in domains:  # stale GDINO prompt / OWLv2 vocabulary -> stop here (re-run notebook cell 4)
+        check_cache_current(d, load_manifest(d)[:limit], cfg)
     stats = conf_stats(domains, cfg, limit)
     (rdir / "gdino_conf_stats.json").write_text(json.dumps(stats, indent=1))
     min_pool = cfg["conf_pool_min_size"]
@@ -148,7 +170,9 @@ def build(domains: list[str], limit=None) -> None:
                     res["pool_sources"] = {"tp": tp_src, "fp": fp_src}
                     f.write(json.dumps(res) + "\n")
                     n += 1
-        print(f"{d}: {n} tool outputs; pools tp={tp_src}({len(tp)}) fp={fp_src}({len(fp)}); swaps={ {k: v['label'] for k, v in swaps.items()} }")
+        print(f"{d}: {n} tool outputs; pools tp={tp_src}({len(tp)}) fp={fp_src}({len(fp)}); swaps="
+              + "; ".join(f"{k} -> {v['label']} ({v['method']}, support {v.get('support_images', '-')} images)"
+                          for k, v in swaps.items()))
         s = stats["domains"][d]
         print(f"   GDINO@{stats['box_threshold']}: recall={s['recall']:.2f} precision={s['precision'] if s['precision'] is None else round(s['precision'], 2)} TP={s['n_tp']} FP={s['n_fp']}")
     (rdir / "swap_labels.json").write_text(json.dumps(all_swaps, indent=1))

@@ -18,16 +18,23 @@ domains:
   aerial:
     source: rf100vl                # [P]
     dataset: aerial-airport        # [P] RF100-VL Aerial domain (RF100-VL paper, App. R)
-    splits: [test, valid]          # [A] eval splits first (D-05)
+    splits: [test, valid, train]   # [A]+[U] official eval splits first, then train as refill (D-05, D-05b). No training happens.
     target_class: airplane         # dataset's only class (results/profiling/rf100_profile.json)
     plural: airplanes
     swap_label_override: helicopter  # [L]+[U] single-class dataset; DOTA (Xia et al. 2018) plane/helicopter pair (D-09)
   industrial:
     source: rf100vl
     dataset: tube                  # [U]+[M] replacement for new-defects-in-wood (D-04; results/profiling/)
-    splits: [test, valid]
-    target_class: 15ml cap         # labels normalized: lowercase, "_" -> " " (D-06)
-    plural: 15ml caps
+    splits: [test, valid, train]   # [A]+[U] as aerial (D-05b)
+    target_class: 15ml cap         # dataset class used for SELECTION (normalized: lowercase, "_" -> " ", D-06)
+    display_names:                 # [U] digit-free labels shown to the VLM, used as detector prompts, and in tool outputs (D-06b).
+      15ml cap: tube cap           #     "15ml" confused model and parser in the pilot ("There are 6 15ml caps").
+      5ml cap: tube cap            #     Every cap class maps to "tube cap"; images containing 5ml/50ml caps are excluded
+      50ml cap: tube cap           #     (exclude_images_with), so in every kept image "tube cap" means exactly the 15ml caps.
+      15ml tube: tube
+      50ml tube: tube
+    exclude_images_with: [5ml cap, 50ml cap]   # [U] other cap classes would also be "tube caps" -> ambiguous count (D-06b)
+    plural: tube caps
 
 # RF100-VL Industrial domain (RF100-VL paper, Appendix R), used for the replacement search (D-04).
 industrial_candidates:
@@ -41,6 +48,9 @@ industrial_candidates:
   min_qualifying_images: 60       # [P] 60 images per domain
 
 targets_per_image: {min: 2, max: 20}   # [P] "Images keep 2 to 20 visible targets"
+min_target_box_area: 1024              # [L]+[U] COCO small-object definition: area < 32^2 px = "small" (cocodataset.org detection
+                                       #     eval). Box area w*h at ORIGINAL resolution, all domains. An image with ANY target box
+                                       #     below this is excluded, so every target in a kept image is countable (D-05b)
 images_per_domain: 60                  # [P]
 images_per_domain_if_too_slow: 40      # [U] cut 60 -> 40 before cutting any condition (projection only, D-27)
 pilot_images_per_domain: 30            # [P] "a 30-image no-tool pilot per domain"
@@ -75,6 +85,21 @@ matching:
 
 conf_pool_min_size: 30           # [A] use a domain's own GDINO TP/FP score pool only if it has >= 30 scores, else pool domains (D-09)
 
+swap_label:
+  min_support_images: 5          # [A] top OWLv2 confusion is used only if it occurs in >= 5 distinct images (D-09b). On the
+                                 #     Phase-1 cache any value from 4 to 37 gives the same labels (COCO max 3, industrial 37)
+  fallback:                      # [U] documented plausible confusion when no OWLv2 confusion reaches the support (D-09b).
+    coco:                        #     Fallback labels are added to the OWLv2 query vocabulary (as "helicopter" for aerial).
+      person: mannequin          #     person look-alike that is not a person; COCO has no sibling class of person
+      car: truck                 #     same COCO supercategory (vehicle); the one measured OWLv2 confusion for car
+      boat: surfboard            #     the one measured OWLv2 confusion for boat
+    industrial:
+      tube cap: tube             #     the only other class in the display vocabulary; cap sits on the tube
+
+checks:
+  max_parse_failure_rate: 0.02   # [U] pilot acceptance: parse failures < 2% per domain (user, Dec 4)
+  render_images_per_domain: 4    # [A] rendered tool-output check images per domain (visual check only, no effect on data)
+
 image:
   patch_factor: 28               # [L] Qwen2.5-VL: 14 px patches merged 2x2 -> 28 px grid (Bai et al. 2025)
   min_pixels: 3136               # [L] Qwen2.5-VL processor default (56*56)
@@ -92,6 +117,13 @@ detectors:
 stats:
   bootstrap_resamples: 10000     # [L] Efron & Tibshirani 1993; >=1000 for percentile CIs (D-17)
   ci_level: 0.95                 # [P]/[U] "bootstrap 95% CIs over images"
+
+analysis:
+  h1_primary_axis: discrepancy   # [U] |tool count - GT| (= k for the simulated tool) is the primary H1 x-axis everywhere;
+  h1_secondary_axes: [nominal_rate, realized_rate]   # reported next to it (D-05b, D-25)
+  sensitivity_graded_k: true     # [U] nominal-rate calibration slopes also on the images whose 3 nonzero rates give 3
+                                 #     distinct k (coco 14, aerial 31, industrial 49 of the full manifests), reported next
+                                 #     to the full-data slopes (D-05b). Subset rule: vlmtrust.metrics.subsets
 
 # Images removed after selection, each with a reason (logged to manifests/exclusions.jsonl).
 # If a domain drops below images_per_domain, the remaining images are used and the count is reported.

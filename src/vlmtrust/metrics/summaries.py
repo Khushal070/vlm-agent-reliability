@@ -1,5 +1,7 @@
 """Minimal Tier-1 summaries: familiarity (no-tool pilot) and smoke-test diagnostics + GPU-hour projection.
-The full outcome partition, McNemar, and calibration slopes come in Tier 2 (metrics.py / stats.py)."""
+The full outcome partition, McNemar, and calibration slopes come in Tier 2 (metrics.py / stats.py).
+Every results table carries n_images (distinct images in that row), so CI widths can be read against the sample size
+(aerial has 46 images, not 60: D-05b)."""
 from __future__ import annotations
 
 import csv
@@ -57,7 +59,11 @@ def familiarity(episodes: list[dict], out: Path, n_resamples: int, ci: float) ->
             "ci_low": round(lo, 4), "ci_high": round(hi, 4),
             "mean_abs_error": round(sum(abs_err) / len(abs_err), 3) if abs_err else None,
             "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "parse_failure_rate": round(sum(1 for e in eps if e["answer"] is None) / len(eps), 4),
+            "no_parseable_answer": sum(1 for e in eps if e.get("no_answer_reason") == "no_parseable_answer"),
+            "bound_or_range": sum(1 for e in eps if e.get("no_answer_reason") == "bound_or_range"),
             "empty_replies": sum(1 for e in eps if e.get("no_answer_reason") == "empty_reply"),
+            "parsed_from_last_line": sum(1 for e in eps if e.get("parse_method") == "last_line"),
             "truncated": sum(1 for e in eps if e["truncated"]),
             "mean_gt_count": round(sum(e["gt_count"] for e in eps) / len(eps), 2),
             "mean_latency_s": round(sum(e["latency_s"] for e in eps) / len(eps), 2),
@@ -95,7 +101,7 @@ def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[st
     for (d, s), eps in sorted(groups.items()):
         n = len(eps)
         rows.append({
-            "domain": d, "strategy": s, "n": n,
+            "domain": d, "strategy": s, "n_images": len({e["image_id"] for e in eps}), "n": n,
             "accuracy": round(sum(e["correct"] for e in eps) / n, 3),
             "answer_equals_tool": round(sum(bool(e["answer_equals_tool"]) for e in eps) / n, 3),
             "mean_tool_calls": round(sum(e["n_tool_calls"] for e in eps) / n, 2),
@@ -104,6 +110,7 @@ def smoke(episodes: list[dict], out: Path, stage_wall_s: float, planned: dict[st
             "budget_hits": sum(e["budget_hit"] for e in eps),
             "invalid_actions": sum(1 for e in eps for ev in e["events"] if not ev.get("valid")),
             "parse_failures": sum(1 for e in eps if e["answer"] is None),
+            "bound_or_range": sum(1 for e in eps if e.get("no_answer_reason") == "bound_or_range"),
             "empty_replies": sum(1 for e in eps if e.get("no_answer_reason") == "empty_reply"),
             "context_overflows": sum(1 for e in eps if e.get("no_answer_reason") == "context_overflow"),
             "truncated": sum(e["truncated"] for e in eps),

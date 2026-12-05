@@ -11,7 +11,7 @@ from pathlib import Path
 
 from vlmtrust.config import results_dir
 
-DEFAULT_ITEMS = ["pilot", "smoke", "grid", "tool_outputs", "detector_cache", "logs", "gdino_conf_stats.json",
+DEFAULT_ITEMS = ["pilot", "smoke", "grid", "checks", "tool_outputs", "detector_cache", "logs", "gdino_conf_stats.json",
                  "swap_labels.json", "colab_versions.txt", "sessions.jsonl", "serving_lock_*.json"]
 
 
