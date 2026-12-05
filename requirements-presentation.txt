@@ -1,0 +1,4 @@
+# M2 poster and slides (presentation/m2/). Laptop only; export.py also needs Windows with PowerPoint 16 and the Calibri fonts.
+python-pptx==1.0.2
+lxml==6.2.1
+segno==1.6.6

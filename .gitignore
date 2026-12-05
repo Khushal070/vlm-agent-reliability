@@ -246,3 +246,5 @@ results/**/*.tmp
 results/*.tmp
 results/send_back*.zip
 results_incoming/
+# M2 presentation build output (headshot, template art, 250 PPI PNG); rebuilt by presentation/m2/*.py
+presentation/m2/out/

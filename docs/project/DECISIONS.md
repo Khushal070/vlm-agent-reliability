@@ -545,3 +545,29 @@ Defined after seeing the M2 data, so none is pre-registered and none is used to 
 - **Trace caption:** `analysis.trace_captions` maps an episode id to the exact caption text. It is printed under the image panel and recorded in `analysis_meta.json`. The one entry is the user's caption for the D correct-override trace, `industrial-test-34` at 50%. That caption says D stated "8 visible" before its first tool call, so the zoom confirmed its own count, and that D misreported OWLv2's result (OWLv2 found 0). The misstatement rule flags that OWLv2 claim independently (claimed 4, returned 0).
 - **Source:** the user (Dec 5) for the selectivity definition, the verification comparison, the misquote count and the caption; (2) Youden 1950; (4) the tool-ignoring reference, the claim rule and its synonyms, and paired resampling for differences.
 - **Affects:** the exploratory files and columns only. No pre-registered number changes, and no episode code changes (`freeze --check` still gives `e5ae48ef107b70b1`).
+
+## D-35 M2 poster, video slides and script: how they are built and checked (Dec 5)
+- **Decision:** the poster, the slides and the script are built by scripts in `presentation/m2/`, which read every number from `results/` at build time. Nothing is typed by hand.
+  - **Numbers:** `m2_numbers.py` loads each value with its file and column, and writes them all to `out/numbers_used.md`.
+  - **Check:** `check_numbers.py` reads the finished poster, slides and script back. It fails on any number that is not one of three things: a `results/` value, a value from the logged trace episodes, or a design constant listed in the script with its source (proposal, D-12, D-17, D-20, D-31, deadlines, team number).
+  - **Rounding:** report.py's formatting (`f"{100*v:.0f}%"`, round half to even), so every value matches `key_numbers_poster.md` exactly (0.325 shows as 32%).
+- **Figures:** the outcome partition and the blind-follow vs discrepancy plot are re-rendered at the size they are placed (`figures_m2.py`). They use the same CSVs, palette and segment definitions as `vlmtrust.metrics.figures`. On the poster this keeps figure text at 18.5-20 pt (guide: captions 18-24 pt). Each partition bar is asserted to sum to 1.
+- **Trace panel:** shows industrial-test-34 at 50% (the D-34 caption episode).
+  - **Tool output:** the drawn tool output is checked against the sha256 in `analysis_meta.json`.
+  - **Episodes:** the A and D episodes are read from the grid JSONL. The build asserts that A answered the tool's count and that D was correct.
+  - **Quotes:** quoted agent text is verbatim from the logged replies.
+- **Domain tiles (slide 4):** the first image of each manifest (selection order, D-05). No hand-picking.
+- **Poster table:** accuracy, blind-follow and over-skepticism per domain x strategy, plus the no-tool coincidence reference (D-33a). Industrial B carries the D-33c truncation footnote, and the parsed value 64 is read from the episode.
+- **Export:** PowerPoint 16 through COM (`Slide.Export`, 10000 x 6750 px). PowerPoint writes the PNG density as 9842 px/m (249.99 dpi), so PIL re-saves the file at 250 dpi (9843 px/m, 250.01 dpi). Verified result: 10000 x 6750 px, 250.01 PPI, 5.7 MB, which meets the requirement of 40 x 27 in, at least 250 PPI and under 15 MB.
+- **Script timing:** cumulative words at 148 words per minute. 543 words gives 3:40, against a 4:00 limit.
+  - **Assumption:** 148 wpm is a normal reading pace. If the real pace is slower than about 136 wpm, the script passes 4:00 and slide 3 or slide 5 should be cut. At 160 wpm it runs 3:24.
+  - **Re-timing:** `script_timing.py` recomputes the timings after any edit.
+- **Alternatives considered:**
+  - LibreOffice export: excluded by the task.
+  - Scaling the report-size figures up: figure text would leave the guide's font range.
+  - Typing numbers into the slides: breaks the no-invented-numbers rule and cannot be checked.
+  - pptxgenjs: python-pptx lets the poster share the Python number loader.
+- **Output folder:** `presentation/m2/out/` is gitignored. It holds the headshot and the Northeastern template art (both from the gitignored `docs/course/`) and the 5.7 MB PNG. The scripts rebuild all of it.
+- **Correction found:** M2_SUMMARY.md said the discrepancy-slope CI excludes 0 in "6 of 12" cells but listed 7. `calibration_slopes.csv` gives 7 (strict; industrial C has ci_high = 0.0 and counts as including 0). The summary now says 7, and the poster uses 7, computed from the CSV.
+- **Source:** (1) the proposal, for design constants; task_m2_poster.md and m2_instructions.txt, for size, PPI, fonts and content; (2) report.py formatting; (4) the 148 wpm reading pace and the first-manifest-image tile rule.
+- **Affects:** the M2 presentation items and one summary sentence only. No analysis code, episode code or results numbers change (`freeze --check` is unaffected).
