@@ -3,6 +3,8 @@
     python -m vlmtrust.run.run_episodes --stage pilot            # no-tool, first 30 images/domain
     python -m vlmtrust.run.run_episodes --stage smoke            # A-D, first 3 images/domain, 30% error
     python -m vlmtrust.run.run_episodes --stage grid             # M2 grid: A-D, first 20 images, rates 0/30/50
+                                                                 # (grid/full/baseline refuse to run unless the config
+                                                                 #  matches the M2 freeze, configs/frozen_m2.json, D-31)
 
 Output: results/{stage}/episodes_{model_tag}.jsonl (+ _errors.jsonl), results/{stage}/run_meta_{model_tag}.json
 Saving: each episode is appended + fsynced as soon as it finishes; run_meta is rewritten (atomically) every 10
@@ -32,6 +34,7 @@ from vlmtrust.config import CONFIG_DIR, ROOT, load_experiment, load_models, resu
 from vlmtrust.data.build_manifest import image_path, load_manifest
 from vlmtrust.metrics.summaries import familiarity, smoke
 from vlmtrust.run.episode_log import EpisodeLog, read_jsonl
+from vlmtrust.run.freeze import FROZEN_STAGES, check_freeze
 from vlmtrust.serve.common import (ServingMismatch, check_lock, gpu_name, read_json, serving_info, sessions_path,
                                    write_json_atomic)
 
@@ -184,6 +187,12 @@ async def main_async(args) -> None:
         backend = OpenAIBackend(base_url, served, api_key, cfg["agent"]["temperature"], cfg["agent"]["seed"],
                                 cfg["agent"]["max_tokens_per_turn"], timeout=mcfg["request_timeout_s"],
                                 extra_body={"repetition_penalty": cfg["agent"]["repetition_penalty"]})
+    # frozen stages (D-31): M2 episodes are reused in the full grid, so the grid, full and baseline stages only run on
+    # the frozen episode config (configs/frozen_m2.json) and the frozen engine version
+    freeze_fp = None
+    if args.stage in FROZEN_STAGES and args.model == "qwen" and not args.dry_run:
+        freeze_fp = check_freeze(serving["engine"], serving["engine_version"])
+        print(f"{args.stage}: episode config matches the M2 freeze ({freeze_fp})", flush=True)
     # the HF fallback server answers one request at a time; parallel requests would only queue and time out (D-16)
     concurrency = args.concurrency or (1 if serving["engine"] == "transformers" else cfg["agent"]["concurrency"])
 
@@ -202,7 +211,7 @@ async def main_async(args) -> None:
         check_resume(read_json(meta_path) or {}, fingerprint, len(log.done), args.stage)
 
     jobs, planned_ids = [], []
-    tool_outputs, owl = {}, {}
+    tool_outputs, owl, owl_serve = {}, {}, {}
     for d in args.domains:
         recs = load_manifest(d)[: plan["n_images"]]
         needs_tool = any(s != "no_tool" for s in plan["strategies"])
@@ -211,11 +220,13 @@ async def main_async(args) -> None:
 
             tool_outputs[d] = load_tool_outputs(d)
         if "D" in plan["strategies"]:
+            from vlmtrust.detectors.owl import owl_serve_params, serve_owlv2
             from vlmtrust.detectors.run_cache import load_cache
-            from vlmtrust.tools.toolbox import serve_owlv2
 
-            thr = cfg["detectors"]["owlv2"]["threshold"]
-            owl[d] = {iid: serve_owlv2(c, thr) for iid, c in load_cache("owlv2", d).items()}
+            thr, nms = owl_serve_params(cfg, d)  # frozen per-domain threshold + class-wise NMS (D-29)
+            owl_serve[d] = {"threshold": thr, "nms_iou": nms}
+            cache = load_cache("owlv2", d)
+            owl[d] = {r["image_id"]: serve_owlv2(cache[r["image_id"]], thr, nms) for r in recs}
         for r in recs:
             for s in plan["strategies"]:
                 for rate in (plan["rates"] if s != "no_tool" else [None]):
@@ -232,6 +243,8 @@ async def main_async(args) -> None:
     meta = read_json(meta_path) or {}
     meta.update(run_meta(base_url, mcfg, served) if not args.dry_run else {"dry_run": True})
     meta["inputs"] = fingerprint
+    if freeze_fp:
+        meta["freeze_fingerprint"] = freeze_fp
     t_start = time.time()
     run_entry = {"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "status": "running",
                  "wall_s": 0.0, "episodes_run": 0, "errors": 0, "concurrency": concurrency,
@@ -250,7 +263,7 @@ async def main_async(args) -> None:
                 img = Image.open(image_path(r)).convert("RGB")
                 primary = tool_outputs[d][(r["image_id"], round(rate, 4))] if rate is not None else None
                 rec = await run_episode(backend, r, s, rate, primary, owl.get(d, {}).get(r["image_id"]),
-                                        img, cfg, tag, args.stage)
+                                        img, cfg, tag, args.stage, owl_serve=owl_serve.get(d))
                 rec["serving"] = serving
                 log.write(rec)
                 n_ok += 1

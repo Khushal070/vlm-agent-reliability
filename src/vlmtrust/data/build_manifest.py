@@ -266,8 +266,8 @@ def fetch_originals(recs: list[dict]) -> dict[str, Path]:
     out: dict[str, Path] = {}
     by_tar = defaultdict(list)
     for r in recs:
-        if r["source"] == "coco_val2017":
-            out[r["image_id"]] = coco_io.download_image(r["file"], raw)
+        if r["source"].startswith("coco_"):  # coco_val2017 (study) or coco_train2017 (calibration only, D-29)
+            out[r["image_id"]] = coco_io.download_image(r["file"], raw, r["split"])
         else:
             by_tar[r["tar"]].append(r)
     for tar_name, rs in by_tar.items():

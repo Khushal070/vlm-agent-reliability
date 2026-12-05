@@ -1,7 +1,9 @@
 """Tools the agent can call. All outputs are precomputed or cached; nothing here runs a model.
 
 - detect_objects: the corrupted primary-tool output for (image, rate). Re-query returns the identical output (D-11).
-- second_detector: cached OWLv2 output at the serve threshold (0.1), sorted by score.
+- second_detector: OWLv2 exactly as served (vlmtrust.detectors.owl.serve_owlv2: class-wise NMS, then the domain's
+  frozen threshold, D-29). The event's owl_target_count is counted from that same list, so "contradicted" (D-11)
+  uses exactly what the agent saw.
 - zoom_in: crop of the VLM-resolution image, enlarged to the max_pixels budget (D-19).
 """
 from __future__ import annotations
@@ -12,6 +14,7 @@ from typing import Any, Optional
 
 from PIL import Image
 
+from vlmtrust.detectors.owl import target_count
 from vlmtrust.geometry import zoom_size
 
 TOOL_NAMES = ("detect_objects", "zoom_in", "second_detector")
@@ -20,15 +23,6 @@ TOOL_NAMES = ("detect_objects", "zoom_in", "second_detector")
 def format_detections(dets: list[dict]) -> str:
     """One detection per line, compact JSON (shown to the agent)."""
     return "[\n" + ",\n".join(json.dumps(d) for d in dets) + "\n]"
-
-
-def serve_owlv2(cache_rec: dict, threshold: float) -> list[dict]:
-    dets = [
-        {"label": lab, "box": [int(round(v)) for v in b], "score": round(float(s), 2)}
-        for b, s, lab in zip(cache_rec["boxes"], cache_rec["scores"], cache_rec["labels"])
-        if s >= threshold
-    ]
-    return sorted(dets, key=lambda d: (-d["score"], d["box"], d["label"]))
 
 
 @dataclass
@@ -40,11 +34,13 @@ class Observation:
 
 class ToolBox:
     def __init__(self, allowed: list[str], image: Image.Image, primary: dict, owl: Optional[list[dict]],
-                 target_label: str, patch_factor: int, min_pixels: int, max_pixels: int):
+                 target_label: str, patch_factor: int, min_pixels: int, max_pixels: int,
+                 owl_serve: Optional[dict] = None):
         self.allowed = list(allowed)
         self.image = image
         self.primary = primary  # tool_outputs record
-        self.owl = owl
+        self.owl = owl  # served OWLv2 detections (post-NMS, frozen threshold) for this image
+        self.owl_serve = owl_serve  # {"threshold", "nms_iou"} the list was served with (logged in the event)
         self.target_label = target_label
         self.factor = patch_factor
         self.min_side = int(round(min_pixels ** 0.5))  # 56 px for min_pixels = 56*56
@@ -61,8 +57,9 @@ class ToolBox:
             return Observation(format_detections(self.primary["detections"]), event=ev)
         if tool == "second_detector":
             assert self.owl is not None
-            ev["owl_target_count"] = sum(1 for d in self.owl if d["label"] == self.target_label)
+            ev["owl_target_count"] = target_count(self.owl, self.target_label)
             ev["owl_n"] = len(self.owl)
+            ev["owl_serve"] = self.owl_serve
             return Observation(format_detections(self.owl), event=ev)
         if tool == "zoom_in":
             return self._zoom(args, ev)

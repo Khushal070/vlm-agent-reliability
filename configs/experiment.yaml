@@ -112,7 +112,21 @@ detectors:
     text_threshold: 0.25         # [L] official Grounding DINO repo default (TEXT_TRESHOLD)
   owlv2:
     model: google/owlv2-base-patch16-ensemble  # [P] OWLv2 via HF transformers
-    threshold: 0.1               # [L] HF transformers OWLv2 docs usage example (D-11)
+    nms_iou: 0.5                 # [L]+[U] class-wise NMS on all cached boxes BEFORE the threshold (user, Dec 5). 0.5 = the
+                                 #     per-class test-time NMS default of torchvision Faster R-CNN (box_nms_thresh) and
+                                 #     Detectron2 (ROI_HEADS.NMS_THRESH_TEST), and the D-10 same-object IoU (D-29)
+    doc_default_threshold: 0.1   # [L] HF transformers OWLv2 docs example. The Phase-1b served setting (no NMS); now used only
+                                 #     for the "before" rows of the calibration table (D-29)
+    thresholds:                  # [M] one frozen threshold per domain, chosen on held-out calibration images only
+      coco: null                 #     (results/owlv2_calibration/, D-29). null = not calibrated yet: strategy D,
+      aerial: null               #     build_tool_outputs and checks stop instead of guessing
+      industrial: null
+    calibration:
+      images_per_domain: 60      # [P]+[U] = images_per_domain (proposal), capped by what the filters leave (D-29)
+      grid_step: 0.01            # [A] scores are shown to the agent with 2 decimals (D-24), the cache floor is 0.01 (D-23)
+      aerial_option: ignore_small  # [U] user decision, Dec 5: no held-out aerial image passes the manifest filters, so
+                                 #     the 64 images that fail only the small-object rule are used, small planes as
+                                 #     ignore regions (COCO area-range evaluation, D-29)
 
 stats:
   bootstrap_resamples: 10000     # [L] Efron & Tibshirani 1993; >=1000 for percentile CIs (D-17)
@@ -121,6 +135,8 @@ stats:
 analysis:
   h1_primary_axis: discrepancy   # [U] |tool count - GT| (= k for the simulated tool) is the primary H1 x-axis everywhere;
   h1_secondary_axes: [nominal_rate, realized_rate]   # reported next to it (D-05b, D-25)
+  min_images_to_interpret: 3     # [U] a table cell or figure point from fewer than 3 images is shown but marked "not
+                                 #     interpreted" (user, Dec 5; D-32)
   sensitivity_graded_k: true     # [U] nominal-rate calibration slopes also on the images whose 3 nonzero rates give 3
                                  #     distinct k (coco 14, aerial 31, industrial 49 of the full manifests), reported next
                                  #     to the full-data slopes (D-05b). Subset rule: vlmtrust.metrics.subsets

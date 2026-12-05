@@ -93,35 +93,36 @@ def choose_swap_label(confusions: dict[str, dict], min_support: int, fallback: s
 
 
 def measured_swap_labels(domain: str, cfg: dict, limit=None) -> dict[str, dict]:
-    """Confusion = an OWLv2 box (score >= serve threshold, IoU >= 0.5 with a GT target box) whose label is another
-    class. Support is counted in distinct images, the sampling unit of the whole study (D-17). Config override wins
-    (single-class aerial). D-09b."""
+    """Confusion = a box of the SERVED OWLv2 output (class-wise NMS + the domain's frozen threshold, D-29; the same list
+    the agent gets) with IoU >= 0.5 to a GT target box and another class's label. Support is counted in distinct
+    images, the sampling unit of the whole study (D-17). Config override wins (single-class aerial). D-09b."""
+    from vlmtrust.detectors.owl import owl_serve_params, serve_owlv2
+
     recs = load_manifest(domain)[:limit]
     dcfg = cfg["domains"][domain]
     override = dcfg.get("swap_label_override")
-    thr = cfg["detectors"]["owlv2"]["threshold"]
     iou_thr = cfg["matching"]["iou_threshold"]
     min_support = cfg["swap_label"]["min_support_images"]
     fallbacks = (cfg["swap_label"].get("fallback") or {}).get(domain) or {}
-    cache = load_cache("owlv2", domain)
     out = {}
+    if override:
+        return {t: {"label": override, "method": "config_override"} for t in sorted({r["target_class"] for r in recs})}
+    thr, nms = owl_serve_params(cfg, domain)
+    cache = load_cache("owlv2", domain)
     for target in sorted({r["target_class"] for r in recs}):
-        if override:
-            out[target] = {"label": override, "method": "config_override"}
-            continue
         conf: dict[str, dict] = {}
         for r in (x for x in recs if x["target_class"] == target):
-            c = cache[r["image_id"]]
+            served = serve_owlv2(cache[r["image_id"]], thr, nms)
             in_image: set[str] = set()
             for g in r["target_boxes"]:
-                labs = {lab for b, s, lab in zip(c["boxes"], c["scores"], c["labels"])
-                        if s >= thr and lab != target and iou(b, g) >= iou_thr}
+                labs = {x["label"] for x in served if x["label"] != target and iou(x["box"], g) >= iou_thr}
                 for lab in labs:
                     conf.setdefault(lab, {"images": 0, "instances": 0})["instances"] += 1
                 in_image |= labs
             for lab in in_image:
                 conf[lab]["images"] += 1
         out[target] = choose_swap_label(conf, min_support, fallbacks.get(target), target)
+        out[target]["owl_serve"] = {"threshold": thr, "nms_iou": nms}
     return out
 
 

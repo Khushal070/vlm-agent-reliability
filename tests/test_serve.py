@@ -223,6 +223,7 @@ def test_vllm_command_matches_config():
     s = " ".join(cmd)
     assert "--dtype float16" in s and '{"image": 6}' in s and '"max_pixels": 1003520' in s
     assert "--max-num-seqs 8" in s and cmd[-1] == "--enforce-eager"
+    assert f"--revision {m['revision']} --tokenizer-revision {m['revision']}" in s   # pinned Hub commit (D-31)
     assert "--mm-processor-kwargs" not in vllm_cmd(m, [], mm_kwargs=False)
     assert m["vllm"]["max_num_seqs"] == CFG["agent"]["concurrency"]
     assert m["vllm"]["mm_processor_kwargs"]["max_pixels"] == CFG["image"]["max_pixels"]

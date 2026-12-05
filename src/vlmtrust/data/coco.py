@@ -1,4 +1,7 @@
-"""COCO val2017: annotations (one-time zip) and per-image downloads (no full image zip needed)."""
+"""COCO 2017: annotations (one-time zip) and per-image downloads (no full image zip needed).
+
+val2017 is the study's COCO split (D-05). train2017 is used only for OWLv2 threshold calibration images that val2017
+cannot supply (boat, D-29)."""
 from __future__ import annotations
 
 import json
@@ -9,6 +12,7 @@ import requests
 
 ANN_ZIP_URL = "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
 IMG_URL = "http://images.cocodataset.org/val2017/{file_name}"
+SPLIT_IMG_URL = "http://images.cocodataset.org/{split}/{file_name}"
 
 
 def _download(url: str, dest: Path, timeout: int = 60) -> Path:
@@ -41,5 +45,16 @@ def load_val(raw_dir: Path) -> dict:
         return json.load(f)
 
 
-def download_image(file_name: str, raw_dir: Path) -> Path:
-    return _download(IMG_URL.format(file_name=file_name), raw_dir / "coco" / "val2017" / file_name)
+def load_train(raw_dir: Path) -> dict:
+    """instances_train2017.json from the same annotations zip (extracted once; ~450 MB)."""
+    out = raw_dir / "coco" / "instances_train2017.json"
+    if not out.exists():
+        zpath = _download(ANN_ZIP_URL, raw_dir / "coco" / "annotations_trainval2017.zip")
+        with zipfile.ZipFile(zpath) as z:
+            out.write_bytes(z.read("annotations/instances_train2017.json"))
+    with open(out, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def download_image(file_name: str, raw_dir: Path, split: str = "val2017") -> Path:
+    return _download(SPLIT_IMG_URL.format(split=split, file_name=file_name), raw_dir / "coco" / split / file_name)

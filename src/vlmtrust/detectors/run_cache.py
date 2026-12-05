@@ -1,6 +1,7 @@
 """Run Grounding DINO and OWLv2 once on every manifest image and cache all raw outputs (Colab GPU).
 
     python -m vlmtrust.detectors.run_cache --domains coco aerial industrial
+    python -m vlmtrust.detectors.run_cache --calibration      # OWLv2 only, on manifests/calibration/ images (D-29)
 
 Cache files (resumable, one JSON line per image):
     results/detector_cache/gdino_{domain}.jsonl   prompt = target class; all 900 queries kept (no threshold)
@@ -20,8 +21,8 @@ from PIL import Image
 from vlmtrust.config import load_experiment, results_dir
 from vlmtrust.data.build_manifest import image_path, load_manifest
 
-# Storage floor for OWLv2 boxes. Below the serve threshold (0.1), so it never changes what the agent sees;
-# it only keeps cache files small (3600 patch boxes x vocabulary per image otherwise).
+# Storage floor for OWLv2 boxes. It is the bottom of the calibration grid (D-29), so no served threshold can be below
+# it; it only keeps cache files small (3600 patch boxes x vocabulary per image otherwise).
 OWL_STORE_MIN = 0.01
 
 
@@ -184,9 +185,19 @@ def main() -> None:
     ap.add_argument("--domains", nargs="*", default=["coco", "aerial", "industrial"])
     ap.add_argument("--detectors", nargs="*", default=["gdino", "owlv2"])
     ap.add_argument("--limit", type=int, default=None, help="first N manifest images only (local test)")
+    ap.add_argument("--calibration", action="store_true",
+                    help="OWLv2 only, on the held-out calibration images (manifests/calibration/), own cache file")
     args = ap.parse_args()
     cfg = load_experiment()
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if args.calibration:
+        from vlmtrust.detectors.calibration_set import load_calibration
+
+        for domain in args.domains:
+            recs = load_calibration(domain)[: args.limit]
+            run_owlv2(domain, recs, domain_vocabulary(domain, cfg), cfg["detectors"]["owlv2"]["model"],
+                      cache_path("owlv2_calib", domain), device)
+        return
     for domain in args.domains:
         recs = load_manifest(domain)[: args.limit]
         if "gdino" in args.detectors:

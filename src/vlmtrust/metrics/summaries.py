@@ -35,8 +35,11 @@ def bootstrap_mean_ci(values_by_image: dict[str, list[float]], n_resamples: int,
 
 def _write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    fields: list[str] = []
+    for r in rows:  # union of keys in first-seen order (partition rows of different kinds have different buckets)
+        fields += [k for k in r if k not in fields]
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=fields, restval="")
         w.writeheader()
         w.writerows(rows)
 

@@ -87,17 +87,19 @@ def finish_reason(text: str, gen_ids: list[int], stop: list[str], eos_ids: set[i
 
 
 class HFEngine:
-    def __init__(self, model_id: str, dtype: str = "float16", attn: str = "sdpa", max_model_len: int = 16384):
+    def __init__(self, model_id: str, dtype: str = "float16", attn: str = "sdpa", max_model_len: int = 16384,
+                 revision: str | None = None):
         import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 
         self.torch = torch
         self.model_id = model_id
         self.max_model_len = max_model_len
-        self.processor = AutoProcessor.from_pretrained(model_id)
+        self.processor = AutoProcessor.from_pretrained(model_id, revision=revision)
         device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            model_id, dtype=getattr(torch, dtype), device_map=device, attn_implementation=attn).eval()
+            model_id, revision=revision, dtype=getattr(torch, dtype), device_map=device,
+            attn_implementation=attn).eval()
         gc = self.model.generation_config
         eos = gc.eos_token_id
         self.eos_ids = set(eos if isinstance(eos, (list, tuple)) else [eos])
@@ -206,9 +208,10 @@ def main() -> None:
     ap.add_argument("--dtype", default="float16")
     ap.add_argument("--attn", default="sdpa")
     ap.add_argument("--max-model-len", type=int, required=True)
+    ap.add_argument("--revision", default=None, help="pinned Hub commit (configs/models.yaml, D-31)")
     a = ap.parse_args()
     t0 = time.time()
-    engine = HFEngine(a.model, a.dtype, a.attn, a.max_model_len)
+    engine = HFEngine(a.model, a.dtype, a.attn, a.max_model_len, a.revision)
     info = engine.version_info()
     print(f"loaded {a.model} in {time.time() - t0:.0f}s; {info}", flush=True)
     srv = make_server(engine, a.model, info, port=a.port)

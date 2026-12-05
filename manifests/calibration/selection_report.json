@@ -1,0 +1,85 @@
+{
+ "n_manifest_images_excluded": 166,
+ "images_per_domain_target": 60,
+ "domains": {
+  "coco": {
+   "pools_after_filters_and_exclusion": {
+    "person/val2017": 815,
+    "car/val2017": 70,
+    "boat/val2017": 0,
+    "person/train2017": 19676,
+    "car/train2017": 2188,
+    "boat/train2017": 597
+   },
+   "selected_by_class": {
+    "person": 20,
+    "car": 20,
+    "boat": 20
+   },
+   "selected_by_split": {
+    "val2017": 40,
+    "train2017": 20
+   },
+   "n_ok": 60
+  },
+  "aerial": {
+   "status_counts": {
+    "test:count_out_of_range": 1,
+    "test:count_out_of_range+small_target": 6,
+    "test:in_manifest": 8,
+    "test:small_target": 19,
+    "train:count_out_of_range": 5,
+    "train:count_out_of_range+small_target": 66,
+    "train:in_manifest": 35,
+    "train:small_target": 127,
+    "valid:count_out_of_range+small_target": 18,
+    "valid:in_manifest": 3,
+    "valid:small_target": 45
+   },
+   "selected_n": 287,
+   "selected_by_split": {
+    "test": 26,
+    "valid": 63,
+    "train": 198
+   },
+   "selected_by_status": {
+    "small_target": 191,
+    "count_out_of_range": 6,
+    "count_out_of_range+small_target": 90
+   },
+   "n_ok": 0
+  },
+  "industrial": {
+   "status_counts": {
+    "test:count_out_of_range": 5,
+    "test:excluded_class:50ml cap": 3,
+    "test:in_manifest": 15,
+    "test:no_countable_target": 12,
+    "test:small_target": 3,
+    "train:count_out_of_range": 34,
+    "train:count_out_of_range+excluded_class:50ml cap": 13,
+    "train:count_out_of_range+small_target": 2,
+    "train:excluded_class:50ml cap": 65,
+    "train:in_manifest": 28,
+    "train:no_countable_target": 70,
+    "train:ok": 30,
+    "train:small_target": 14,
+    "valid:count_out_of_range": 7,
+    "valid:count_out_of_range+excluded_class:50ml cap": 3,
+    "valid:count_out_of_range+small_target": 1,
+    "valid:excluded_class:50ml cap": 19,
+    "valid:in_manifest": 17,
+    "valid:no_countable_target": 22,
+    "valid:small_target": 4
+   },
+   "selected_n": 30,
+   "selected_by_split": {
+    "train": 30
+   },
+   "selected_by_status": {
+    "ok": 30
+   },
+   "n_ok": 30
+  }
+ }
+}

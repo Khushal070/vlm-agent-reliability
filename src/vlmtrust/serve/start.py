@@ -37,6 +37,7 @@ SERVER_PATTERNS = ("vllm serve", "vlmtrust.serve.hf_server")
 def vllm_cmd(m: dict, extra: list[str], mm_kwargs: bool = True) -> list[str]:
     v = m["vllm"]
     cmd = ["vllm", "serve", m["model_id"],
+           "--revision", m["revision"], "--tokenizer-revision", m["revision"],  # pinned Hub commit (D-31)
            "--dtype", v["dtype"],
            "--max-model-len", str(m["max_model_len"]),
            "--gpu-memory-utilization", str(v["gpu_memory_utilization"]),
@@ -73,7 +74,8 @@ def launch(cmd: list[str], log_path: Path) -> subprocess.Popen:
 
 
 def hf_cmd(m: dict) -> list[str]:
-    return [sys.executable, "-m", "vlmtrust.serve.hf_server", "--model", m["model_id"], "--port", str(m["port"]),
+    return [sys.executable, "-m", "vlmtrust.serve.hf_server", "--model", m["model_id"], "--revision", m["revision"],
+            "--port", str(m["port"]),
             "--dtype", m["hf"]["dtype"], "--attn", m["hf"]["attn_implementation"],
             "--max-model-len", str(m["max_model_len"])]
 

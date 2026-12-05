@@ -68,7 +68,10 @@ async def run_episode(
     cfg: dict,
     model_tag: str,
     stage: str,
+    owl_serve: Optional[dict] = None,
 ) -> dict:
+    """owl: served OWLv2 detections for this image (vlmtrust.detectors.owl.serve_owlv2), owl_serve: the threshold and
+    NMS IoU they were served with (logged in the second_detector event)."""
     spec = STRATEGIES[strategy]
     budget = cfg["agent"]["max_agent_tool_calls"]
     icfg = cfg["image"]
@@ -82,7 +85,7 @@ async def run_episode(
     toolbox = None
     if spec["tools"]:
         toolbox = ToolBox(spec["tools"], image, primary, owl, rec["target_class"],
-                          icfg["patch_factor"], icfg["min_pixels"], icfg["max_pixels"])
+                          icfg["patch_factor"], icfg["min_pixels"], icfg["max_pixels"], owl_serve=owl_serve)
     graph = build_graph(backend, toolbox, store, budget, budget_message(budget))
     t0 = time.time()
     state = await graph.ainvoke({"messages": messages, "turns": [], "events": [], "flags": [],
