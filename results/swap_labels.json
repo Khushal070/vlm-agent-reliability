@@ -1,0 +1,84 @@
+{
+ "coco": {
+  "boat": {
+   "label": "surfboard",
+   "method": "documented_fallback",
+   "support_images": 2,
+   "min_support_images": 5,
+   "top_images_instances": [
+    [
+     "surfboard",
+     2,
+     2
+    ],
+    [
+     "train",
+     1,
+     2
+    ]
+   ],
+   "owl_serve": {
+    "threshold": 0.16,
+    "nms_iou": 0.5
+   }
+  },
+  "car": {
+   "label": "truck",
+   "method": "documented_fallback",
+   "support_images": 0,
+   "min_support_images": 5,
+   "top_images_instances": [],
+   "owl_serve": {
+    "threshold": 0.16,
+    "nms_iou": 0.5
+   }
+  },
+  "person": {
+   "label": "mannequin",
+   "method": "documented_fallback",
+   "support_images": 1,
+   "min_support_images": 5,
+   "top_images_instances": [
+    [
+     "hot dog",
+     1,
+     1
+    ],
+    [
+     "refrigerator",
+     1,
+     1
+    ]
+   ],
+   "owl_serve": {
+    "threshold": 0.16,
+    "nms_iou": 0.5
+   }
+  }
+ },
+ "aerial": {
+  "airplane": {
+   "label": "helicopter",
+   "method": "config_override"
+  }
+ },
+ "industrial": {
+  "tube cap": {
+   "label": "tube",
+   "method": "owlv2_confusion",
+   "support_images": 13,
+   "min_support_images": 5,
+   "top_images_instances": [
+    [
+     "tube",
+     13,
+     19
+    ]
+   ],
+   "owl_serve": {
+    "threshold": 0.16,
+    "nms_iou": 0.5
+   }
+  }
+ }
+}

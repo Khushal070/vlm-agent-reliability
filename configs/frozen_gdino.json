@@ -1,0 +1,34 @@
+{
+ "fingerprint": "135eaba8dbc2f8a0",
+ "frozen_at": "2026-12-12T11:15:39-0500",
+ "settings": {
+  "builder_code": "7340fe246e93b1b76428d62296604e26c5dad51e31298debb9b6a86656ffc98a",
+  "condition": {
+   "episode_suffix": "gdino",
+   "label_rule": "target_display_label",
+   "strategies": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "gdino": {
+   "box_threshold": 0.35,
+   "model": "IDEA-Research/grounding-dino-base",
+   "text_threshold": 0.25
+  },
+  "main_freeze": "e5ae48ef107b70b1",
+  "n_images": {
+   "aerial": 46,
+   "coco": 60,
+   "industrial": 60
+  },
+  "tool_outputs": {
+   "aerial": "93da2dc2c1a3699cdbc791b5ae8f15968ad984daa86ff7353660bbd977b15b0c",
+   "coco": "d06c4a41005c7d96abdc49d7851051d17b05d5e30af78df9c65fa24653a1d3cb",
+   "industrial": "af6359bd3561e55bdf6589d6c3dd9f4af929de387bbfad21a14eed6bf670058d"
+  }
+ },
+ "stage": "gdino"
+}

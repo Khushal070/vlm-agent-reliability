@@ -160,6 +160,10 @@ async def main_async(args) -> None:
     if args.rates:
         plan["rates"] = [float(r) for r in args.rates]
 
+    if args.model == "openrouter" and not args.dry_run:
+        # the second model runs only through the spend-capped runner (D-40)
+        raise SystemExit("OpenRouter episodes run only through `python -m vlmtrust.phase4.openrouter`, which enforces "
+                         "the spend cap (D-40).")
     base_url = args.base_url or mcfg["base_url"]
     api_key = os.environ.get(mcfg["api_key_env"], "") if mcfg.get("api_key_env") else "EMPTY"
     tag = mcfg["tag"]
@@ -235,6 +239,15 @@ async def main_async(args) -> None:
                     if eid not in log.done:
                         jobs.append((d, r, s, rate))
     total_planned = len(planned_ids)
+    reuse = None
+    if args.stage == "full" and args.model == "qwen" and not args.dry_run and cfg["phase4"]["full_grid"]["reuse_m2_grid"]:
+        # the 720 M2 episodes are part of the full grid: copied verbatim after four checks, then skipped (D-37)
+        from vlmtrust.run.m2_reuse import seed_full_from_grid
+
+        reuse = seed_full_from_grid(log, planned_ids, tag, freeze_fp, fingerprint, results_dir() / "grid")
+        jobs = [j for j in jobs if episode_id(tag, j[2], j[1]["image_id"], j[3]) not in log.done]
+        print(f"full: {reuse['n_records']} M2 episodes reused ({reuse['n_appended_this_run']} copied now, sha256 "
+              f"{reuse['sha256'][:16]}... verified)", flush=True)
     print(f"{args.stage}: {len(jobs)} episodes to run ({total_planned - len(jobs)} already done), model={served}, "
           f"engine={serving['engine']} {serving['engine_version'] or ''}, gpu={serving['gpu']}, concurrency={concurrency}",
           flush=True)
@@ -245,6 +258,8 @@ async def main_async(args) -> None:
     meta["inputs"] = fingerprint
     if freeze_fp:
         meta["freeze_fingerprint"] = freeze_fp
+    if reuse:
+        meta["reused_from_grid"] = reuse
     t_start = time.time()
     run_entry = {"started": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t_start)), "status": "running",
                  "wall_s": 0.0, "episodes_run": 0, "errors": 0, "concurrency": concurrency,

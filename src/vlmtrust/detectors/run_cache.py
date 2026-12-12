@@ -104,7 +104,9 @@ def run_gdino(domain: str, recs: list[dict], model_id: str, out: Path, device: s
     torch.cuda.empty_cache()
 
 
-def run_owlv2(domain: str, recs: list[dict], vocab: list[str], model_id: str, out: Path, device: str) -> None:
+def run_owlv2(domain: str, recs: list[dict], vocab: list[str], model_id: str, out: Path, device: str,
+              path_fn=None) -> None:
+    """path_fn(rec) -> image path; default: the manifest image (image_path). Phase 4 passes edited candidates' paths."""
     import torch
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
@@ -119,7 +121,7 @@ def run_owlv2(domain: str, recs: list[dict], vocab: list[str], model_id: str, ou
     queries = [f"a photo of a {c}" for c in vocab]  # query format from the HF OWLv2 usage example
     t0 = time.time()
     for r in todo:
-        img = Image.open(image_path(r)).convert("RGB")
+        img = Image.open((path_fn or image_path)(r)).convert("RGB")
         inputs = proc(text=[queries], images=img, return_tensors="pt").to(device)
         with torch.no_grad():
             outputs = model(**inputs)

@@ -31,9 +31,21 @@ qwen:
     dtype: float16                 # [L] transformers casts AWQ models to fp16 on CUDA
     attn_implementation: sdpa      # [L] FlashAttention-2 needs compute capability >= 8.0; SDPA works on a T4
 
-openrouter:
-  tag: null                        # Phase 4: second model family, chosen against the $5 cap
-  model_id: null
+openrouter:                        # second model family (D-36a, D-40). Run only through python -m vlmtrust.phase4.openrouter,
+                                   # which enforces the spend cap; run_episodes refuses this model
+  tag: mistral-small-3.2           # short name used in episode ids and file names
+  model_id: mistralai/mistral-small-3.2-24b-instruct   # [U] D-36a; weights = Mistral-Small-3.2-24B-Instruct-2506
+  hf_weights: mistralai/Mistral-Small-3.2-24B-Instruct-2506  # [L] open-weight release behind the endpoint (endpoint name)
+  provider:                        # [L]+[U] OpenRouter provider-routing docs: an endpoint slug selects one variant;
+    order: [deepinfra/fp8]         #     allow_fallbacks false keeps every request on it. require_parameters routes only
+    allow_fallbacks: false         #     to an endpoint that accepts every request field (temperature, seed, stop,
+    require_parameters: true       #     max_tokens, repetition_penalty). D-36a
+  quantization: fp8                # [L] endpoint list, Dec 12 (checked again by `openrouter check-model`)
+  price_usd_per_m:                 # [L] deepinfra/fp8 standard tier, Dec 12. Used only to reserve worst-case cost before a
+    prompt: 0.075                  #     request; the spend counted against the cap is OpenRouter's own usage.cost per
+    completion: 0.20               #     response. check-model refuses to run if the live price differs (D-40)
+  spend_cap_usd: 4.50              # [U] hard cap in code over every OpenRouter request of the study (D-40)
+  concurrency: 4                   # [A] throughput only; API outputs do not depend on our batching (D-40)
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY  # read from .env / environment only, never hardcoded
   request_timeout_s: 600           # [A] only bounds a hung request

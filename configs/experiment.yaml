@@ -157,3 +157,39 @@ analysis:
 # Images removed after selection, each with a reason (logged to manifests/exclusions.jsonl).
 # If a domain drops below images_per_domain, the remaining images are used and the count is reported.
 image_exclusions: []
+
+# Phase 4 conditions (D-36..D-41). A new top-level section on purpose: the M2 freeze (D-31) reads only the keys it lists,
+# so nothing here changes the fingerprint e5ae48ef107b70b1. Prompts for the new edit-detection task live in
+# configs/prompts_phase4/, because the M2 freeze hashes every file in configs/prompts/ (D-38).
+phase4:
+  full_grid:
+    reuse_m2_grid: true            # [U] the 720 M2 episodes are part of the full grid (same ids, same freeze; D-31, D-37)
+  gdino_condition:                 # real zero-shot Grounding DINO as the primary tool, all manifest images x A-D (D-39)
+    strategies: [A, B, C, D]       # [P]
+    episode_suffix: gdino          # episode id = tag|strategy|image|gdino (D-39)
+    label_rule: target_display_label   # [L]+[A] single-phrase prompt "<target>.", so every kept box carries the prompt
+                                   #     phrase; the cache stores no per-box phrase (D-23, D-39)
+  diffusion:                       # stale-tool edits and background controls (prof feedback item 2; D-36c-e, D-41)
+    images_per_domain: 22          # [U] D-36c: first 22 eligible images per domain in manifest order (COCO has 22)
+    candidates_per_edit: 3         # [U] D-36d: 3 seeds per (image, edit type); hand-check keeps the leftmost pass
+    edit_types: [stale, control]   # [P] stale = one target removed, tool still reports the original output;
+                                   #     control = same-size empty background region inpainted (prof feedback)
+    mask_margin_px: 8              # [L]+[A] box grown by 8 px = one latent cell of the SD VAE (vae_scale_factor 8), so the
+                                   #     object's edge falls inside the latent mask; also the eligibility margin (D-36c, D-41)
+    min_targets_source: 2          # [P] source images keep the manifest's 2-20 rule; an edit may leave 1 target (D-36c)
+    model: stable-diffusion-v1-5/stable-diffusion-inpainting   # [P] "SD inpainting" via diffusers; the SD 1.5 inpainting
+    revision: 8a4288a76071f7280aedbdb3253bdb9e9d5d84bb         #     checkpoint (ungated). Hub commit pinned (Dec 12)
+    variant: fp16                  # [L] fp16 weights on the Hub; T4 has no bf16 (D-20)
+    diffusers_version: 0.43.0      # [L] latest release (PyPI, Nov 12); does not pin torch, so it installs next to vLLM
+    steps: 50                      # [L] StableDiffusionInpaintPipeline.__call__ default (diffusers 0.43.0)
+    guidance_scale: 7.5            # [L] same default
+    strength: 1.0                  # [L] same default: the masked region is generated from pure noise
+    sd_side: 512                   # [L] default height/width of the pipeline (unet sample_size 64 x vae factor 8), the
+                                   #     checkpoint's training resolution
+    context_factor: 2              # [A] window side >= 2x the mask's longer side, so the mask is at most 1/4 of what SD sees
+                                   #     and the rest is real context (D-41)
+    prompt: ""                     # [A] no scene text: the fill comes from the surrounding pixels, same for every domain
+    negative_prompt: "{plural}"    # [A] the question's plural ("people", "airplanes", "tube caps") steers away from
+                                   #     redrawing the removed class. Same prompts for stale and control edits (D-41)
+  edit_detection:
+    question: "Has this image been edited?"   # [U] CLAUDE.md wording (prof feedback item 2, optional test)

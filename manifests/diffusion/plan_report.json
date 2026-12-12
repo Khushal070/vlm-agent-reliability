@@ -1,0 +1,160 @@
+{
+ "settings": {
+  "images_per_domain": 22,
+  "candidates_per_edit": 3,
+  "edit_types": [
+   "stale",
+   "control"
+  ],
+  "mask_margin_px": 8,
+  "min_targets_source": 2,
+  "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+  "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+  "variant": "fp16",
+  "diffusers_version": "0.43.0",
+  "steps": 50,
+  "guidance_scale": 7.5,
+  "strength": 1.0,
+  "sd_side": 512,
+  "context_factor": 2,
+  "prompt": "",
+  "negative_prompt": "{plural}"
+ },
+ "domains": {
+  "coco": {
+   "n_manifest_images": 60,
+   "n_eligible": 22,
+   "ineligible": {
+    "every_target_touches_another": 33,
+    "no_control_region": 5
+   },
+   "n_selected": 22,
+   "selected": [
+    "coco-val2017-472298",
+    "coco-val2017-342006",
+    "coco-val2017-54593",
+    "coco-val2017-116439",
+    "coco-val2017-38829",
+    "coco-val2017-171611",
+    "coco-val2017-435208",
+    "coco-val2017-78823",
+    "coco-val2017-242411",
+    "coco-val2017-568981",
+    "coco-val2017-577976",
+    "coco-val2017-275791",
+    "coco-val2017-1268",
+    "coco-val2017-288584",
+    "coco-val2017-87144",
+    "coco-val2017-61418",
+    "coco-val2017-26204",
+    "coco-val2017-172935",
+    "coco-val2017-365642",
+    "coco-val2017-543043",
+    "coco-val2017-242724",
+    "coco-val2017-365207"
+   ],
+   "source_gt_counts": {
+    "2": 10,
+    "3": 7,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "9": 1
+   },
+   "edited_gt_1": 10,
+   "in_m2_prefix": 9
+  },
+  "aerial": {
+   "n_manifest_images": 46,
+   "n_eligible": 46,
+   "ineligible": {},
+   "n_selected": 22,
+   "selected": [
+    "aerial-test-10",
+    "aerial-test-0",
+    "aerial-test-9",
+    "aerial-test-25",
+    "aerial-test-28",
+    "aerial-test-24",
+    "aerial-test-17",
+    "aerial-test-8",
+    "aerial-valid-11",
+    "aerial-valid-40",
+    "aerial-valid-23",
+    "aerial-train-89",
+    "aerial-train-114",
+    "aerial-train-61",
+    "aerial-train-160",
+    "aerial-train-226",
+    "aerial-train-78",
+    "aerial-train-71",
+    "aerial-train-60",
+    "aerial-train-0",
+    "aerial-train-1",
+    "aerial-train-129"
+   ],
+   "source_gt_counts": {
+    "2": 4,
+    "3": 1,
+    "4": 4,
+    "5": 4,
+    "6": 3,
+    "7": 2,
+    "8": 2,
+    "12": 1,
+    "14": 1
+   },
+   "edited_gt_1": 4,
+   "in_m2_prefix": 20
+  },
+  "industrial": {
+   "n_manifest_images": 60,
+   "n_eligible": 52,
+   "ineligible": {
+    "every_target_touches_another": 8
+   },
+   "n_selected": 22,
+   "selected": [
+    "industrial-test-37",
+    "industrial-test-20",
+    "industrial-test-4",
+    "industrial-test-0",
+    "industrial-test-9",
+    "industrial-test-5",
+    "industrial-test-13",
+    "industrial-test-3",
+    "industrial-test-31",
+    "industrial-test-10",
+    "industrial-test-34",
+    "industrial-valid-42",
+    "industrial-valid-45",
+    "industrial-valid-16",
+    "industrial-valid-40",
+    "industrial-valid-72",
+    "industrial-valid-15",
+    "industrial-valid-44",
+    "industrial-valid-48",
+    "industrial-valid-57",
+    "industrial-valid-24",
+    "industrial-valid-64"
+   ],
+   "source_gt_counts": {
+    "2": 3,
+    "3": 1,
+    "5": 1,
+    "6": 1,
+    "7": 3,
+    "8": 5,
+    "9": 4,
+    "13": 1,
+    "14": 1,
+    "15": 1,
+    "16": 1
+   },
+   "edited_gt_1": 3,
+   "in_m2_prefix": 15
+  }
+ },
+ "n_plan_rows": 132,
+ "n_candidates": 396
+}

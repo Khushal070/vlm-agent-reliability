@@ -76,7 +76,14 @@ def write_json_atomic(path: Path, obj: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(obj, indent=1), encoding="utf-8")
-    os.replace(tmp, path)
+    for attempt in range(20):  # Windows: a scanner can hold the target for a moment (laptop runs, D-40); Linux: 1 try
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.1)
 
 
 def read_json(path: Path) -> Optional[dict]:
