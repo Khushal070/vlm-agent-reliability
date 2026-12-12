@@ -599,11 +599,12 @@ Made before any Phase 4 episode, edit or API call. The numbers each choice rests
 
 ## D-37 Full grid: the 720 M2 episodes are reused, 1,936 new episodes run (Dec 12)
 - **Decision:** the full grid is every manifest image (COCO 60, aerial 46, industrial 60) x error 0/10/30/50% x A-D = **2,656 episodes**. The 720 M2 episodes are part of it under the same ids (D-31). Before the full stage runs anything, `vlmtrust.run.m2_reuse` copies the M2 grid lines byte for byte from `results/grid/` into `results/full/episodes_<tag>.jsonl`, and only if all four checks pass:
-  1. the grid file's sha256 equals `results/m2/analysis_meta.json` (8f0b5704...f82b919, the episodes analyzed for M2),
+  1. the grid file's sha256 equals `inputs.episodes_sha256` in the committed `results/m2/analysis_meta.json` (8f0b5704...f82b919, the episodes analyzed for M2; the first Colab run stopped on a KeyError because the lookup read a top-level key, fixed Dec 12 before any episode ran),
   2. the grid run's freeze fingerprint is the current one (`e5ae48ef107b70b1`),
   3. the grid run's input fingerprint equals the full stage's (prompts daeb16eafb587b90, manifests 7a51388bcbfa2d83, tool outputs 219f1b931f9ec6aa),
   4. every grid id is a planned full-grid id and no id repeats.
   If any check fails, nothing runs. Copied records keep `"stage": "grid"`, so their origin stays visible. The copy is idempotent (a rerun appends nothing).
+  - Check 3 hashes raw file bytes (`run_episodes.input_fingerprint`). The committed manifests are LF, which is what the Colab clone holds, and give the grid's 7a51388bcbfa2d83. A Windows checkout with core.autocrlf holds CRLF and gives f6297339892a7855, so the full stage must run on Colab, which is the plan. `tests/test_phase4.py` runs all four checks on the real M2 files with LF bytes.
 - **New episodes: exactly 1,936** (COCO 720, aerial 496, industrial 720) = 1,696 on images 21 and later + 240 at 10% on the 60 M2 images (M2 had no 10% rate). Computed by `m2_reuse.full_grid_counts` from the config and manifests, and tested.
 - **Baseline stage:** the no-tool question on all 166 images (166 episodes), run under the freeze. It gives familiarity on the full image set, the no-tool answers for the D-33a coincidence line, and the originals for the diffusion control comparison (D-41).
 - **Projection:** M2 ran at 2.575 s per episode (1,853.9 s / 720, T4, vLLM, concurrency 8). 1,936 new episodes: about 1.4 GPU h. The baseline is shorter per episode (one turn), so 166 x 2.575 s = 0.12 h is an upper bound.

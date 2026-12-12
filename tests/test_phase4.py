@@ -71,6 +71,60 @@ def test_reuse_refuses_on_any_failed_check(tmp_path, change, msg):
     assert not log.path.exists() or log.path.read_bytes() == b""
 
 
+def _lf_sha(paths):
+    """run_episodes._sha_files on LF bytes: what the Colab (Linux) clone hashes; a Windows checkout may hold CRLF."""
+    h = hashlib.sha256()
+    for q in sorted(paths):
+        h.update(q.name.encode())
+        h.update(q.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
+def test_expected_grid_sha_reads_the_real_analysis_meta():
+    """Regression (Colab cell 12, Dec 12): the hash is stored at inputs.episodes_sha256, not at the top level."""
+    from vlmtrust.config import ROOT
+
+    meta = json.loads(m2_reuse.ANALYSIS_META.read_text(encoding="utf-8"))
+    sha = m2_reuse.expected_grid_sha()
+    assert sha == meta["inputs"]["episodes_sha256"] and len(sha) == 64
+    grid_file = ROOT / "results" / "m2" / "grid" / "episodes_qwen25vl7b-awq.jsonl"
+    assert m2_reuse.file_sha256(grid_file) == sha  # the versioned M2 copy is the analyzed file
+
+
+def test_expected_grid_sha_refuses_without_the_key(tmp_path):
+    p = tmp_path / "analysis_meta.json"
+    p.write_text(json.dumps({"episodes_sha256": "0" * 64}))
+    with pytest.raises(SystemExit, match="inputs.episodes_sha256"):
+        m2_reuse.expected_grid_sha(p)
+
+
+def test_real_m2_grid_passes_all_four_reuse_checks(tmp_path):
+    """The real M2 grid, run_meta, analysis_meta and freeze, with the full-stage plan built as run_episodes builds it."""
+    from vlmtrust.agent.episode import episode_id
+    from vlmtrust.config import CONFIG_DIR, MANIFEST_DIR, ROOT, load_models, results_dir
+
+    cfg = load_experiment()
+    tag = load_models()["qwen"]["tag"]
+    grid = ROOT / "results" / "m2" / "grid"
+    run_meta = json.loads((grid / f"run_meta_{tag}.json").read_text(encoding="utf-8"))
+    frozen_fp = json.loads((CONFIG_DIR / "frozen_m2.json").read_text(encoding="utf-8"))["fingerprint"]
+    assert run_meta["freeze_fingerprint"] == frozen_fp == "e5ae48ef107b70b1"
+    # check 3 as Colab computes it: the committed prompts and manifests (LF) give the grid's input hashes
+    assert _lf_sha(list((CONFIG_DIR / "prompts").glob("*"))) == run_meta["inputs"]["prompts_sha"]
+    assert _lf_sha([MANIFEST_DIR / f"{d}.jsonl" for d in DOMAINS]) == run_meta["inputs"]["manifests_sha"]
+    to = [results_dir() / "tool_outputs" / f"{d}.jsonl" for d in DOMAINS]
+    if all(q.exists() for q in to):
+        assert _lf_sha(to) == run_meta["inputs"]["tool_outputs_sha"]
+    planned = [episode_id(tag, s, r["image_id"], rate) for d in DOMAINS
+               for r in load_manifest(d)[:cfg["images_per_domain"]] for s in cfg["strategies"] for rate in cfg["error_rates"]]
+    assert len(planned) == 2656
+    log = EpisodeLog(tmp_path / "full" / f"episodes_{tag}.jsonl")
+    out = m2_reuse.seed_full_from_grid(log, planned, tag, frozen_fp, run_meta["inputs"], grid)  # real analysis_meta
+    assert out["n_records"] == 720 and out["n_appended_this_run"] == 720
+    assert m2_reuse.file_sha256(log.path) == m2_reuse.expected_grid_sha()  # verbatim copy
+    assert len(set(planned) - log.done) == 1936
+
+
 # ---------------------------------------------------------------- ids and stage freezes (D-38)
 
 def test_condition_ids_never_collide_with_grid_ids():

@@ -28,8 +28,14 @@ def file_sha256(path: Path) -> str:
 
 
 def expected_grid_sha(meta_path: Path = ANALYSIS_META) -> str:
+    """sha256 of the M2 episode file the M2 analysis used: analysis_meta.json -> inputs.episodes_sha256 (written by
+    vlmtrust.metrics.report, D-32 'Inputs recorded')."""
     meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))
-    return meta["episodes_sha256"]
+    sha = (meta.get("inputs") or {}).get("episodes_sha256")
+    if not (isinstance(sha, str) and len(sha) == 64):
+        raise SystemExit(f"full: {meta_path} has no inputs.episodes_sha256, so the M2 episodes cannot be verified. "
+                         f"Nothing was copied or run.")
+    return sha
 
 
 def grid_lines(path: Path) -> list[tuple[str, dict]]:
