@@ -1,0 +1,4 @@
+domain,n_images,accuracy,ci_low,ci_high,mean_abs_error,parse_failures,parse_failure_rate,no_parseable_answer,bound_or_range,empty_replies,parsed_from_last_line,truncated,mean_gt_count,mean_latency_s,familiarity_rank
+coco,60,0.5167,0.4,0.65,0.6,0,0.0,0,0,0,0,0,3.57,4.62,1
+aerial,46,0.3478,0.2174,0.5,1.609,0,0.0,0,0,0,0,0,5.96,6.22,2
+industrial,60,0.2167,0.1167,0.3333,2.15,0,0.0,0,0,0,0,0,9.05,15.1,3
