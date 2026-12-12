@@ -294,6 +294,66 @@ def test_control_edit_tool_output_is_the_correct_original():
     assert o["meta"]["discrepancy"] == 0 and o["condition"] == "control_edit" and o["meta"]["error_type"] is None
 
 
+# ---------------------------------------------------------------- hand-check apply and safety-checker blanks (D-41)
+
+def _apply_setup(tmp_path, monkeypatch, blanked: set[str]):
+    """The committed plan copied to a temporary plan folder, a fake candidates log (blanked ids flagged), and a
+    temporary results folder, so apply_decisions writes nothing into the repo."""
+    plan_dir = tmp_path / "plan"
+    plan_dir.mkdir()
+    (plan_dir / "edit_plan.jsonl").write_bytes(df.PLAN_PATH.read_bytes())
+    monkeypatch.setattr(df, "PLAN_DIR", plan_dir)
+    monkeypatch.setattr(df, "PLAN_PATH", plan_dir / "edit_plan.jsonl")
+    monkeypatch.setenv("VLMTRUST_RESULTS", str(tmp_path / "results"))
+    plan = df.load_plan()
+    with open(df.candidates_log(), "w", encoding="utf-8") as f:
+        for p in plan:
+            for c in p["candidates"]:
+                f.write(json.dumps({"cand_id": c["cand_id"], "index": c["index"], "nsfw_flag": c["cand_id"] in blanked,
+                                    "file": df.cand_file(p["domain"], c["cand_id"]), "pixel_sha256": "0" * 64}) + "\n")
+    from vlmtrust.run.freeze import text_sha
+
+    return plan, text_sha(df.PLAN_PATH)
+
+
+def _write_decisions(tmp_path, plan_sha, rows):
+    p = tmp_path / "handcheck_decisions.json"
+    p.write_text(json.dumps({"plan_sha": plan_sha, "criteria": df.CRITERIA, "rows": rows}), encoding="utf-8")
+    return p
+
+
+def _row(verdicts):
+    kept = verdicts.index("pass") if "pass" in verdicts else None
+    return {"verdicts": verdicts, "kept": kept, "n_candidates": 3, "undo": 0, "finished": True}
+
+
+def test_apply_counts_safety_blanks_as_automatic_rejects(tmp_path, monkeypatch):
+    blanked = {"industrial-valid-15~stale~c1", "industrial-valid-15~stale~c2"}
+    plan, sha = _apply_setup(tmp_path, monkeypatch, blanked)
+    rows = {p["plan_id"]: _row(["pass"]) for p in plan}
+    rows["industrial-valid-15~stale"] = _row(["fail", "fail", "fail"])  # c0 fails, then both blanks are shown
+    s = df.apply_decisions(_write_decisions(tmp_path, sha, rows))
+    assert s["safety_blanked"]["industrial|stale"] == 2 and sum(s["safety_blanked"].values()) == 2
+    assert s["safety_blanked_shown"]["industrial|stale"] == 2
+    assert s["safety_blanked_ids"] == sorted(blanked)
+    assert s["kept"]["industrial|stale"] == 21 and s["kept_total"] == {"stale": 65, "control": 66}
+
+
+def test_apply_blank_after_a_pass_is_never_shown(tmp_path, monkeypatch):
+    plan, sha = _apply_setup(tmp_path, monkeypatch, {"industrial-valid-15~stale~c1"})
+    s = df.apply_decisions(_write_decisions(tmp_path, sha, {p["plan_id"]: _row(["pass"]) for p in plan}))
+    assert s["safety_blanked"]["industrial|stale"] == 1 and s["safety_blanked_shown"]["industrial|stale"] == 0
+
+
+def test_apply_refuses_to_keep_a_blanked_candidate(tmp_path, monkeypatch):
+    plan, sha = _apply_setup(tmp_path, monkeypatch, {"industrial-valid-15~stale~c1"})
+    rows = {p["plan_id"]: _row(["pass"]) for p in plan}
+    rows["industrial-valid-15~stale"] = _row(["fail", "pass"])
+    with pytest.raises(SystemExit, match="automatic reject"):
+        df.apply_decisions(_write_decisions(tmp_path, sha, rows))
+    assert not (tmp_path / "plan" / "edits_industrial.jsonl").exists()
+
+
 # ---------------------------------------------------------------- edit detection parser
 
 @pytest.mark.parametrize("text,want", [

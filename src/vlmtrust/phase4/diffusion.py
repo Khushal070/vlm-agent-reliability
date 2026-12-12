@@ -482,7 +482,9 @@ def decisions_path() -> Path:  # committed with the plan; the diffusion stage fr
 
 def apply_decisions(path: Optional[Path] = None) -> dict:
     """Kept edits -> manifests/diffusion/edits_<domain>.jsonl; generated vs kept -> results/diffusion_edits/handcheck_summary.json.
-    Stops if a row with candidates has no finished decision, or a decision breaks the leftmost-pass rule."""
+    Stops if a row with candidates has no finished decision, or a decision breaks the leftmost-pass rule.
+    A candidate the SD safety checker blanked (nsfw_flag: its mask region is black) is an automatic reject (D-41): its
+    verdict, if the sheet reached it, must be a fail, and it can never be kept. Blanked counts go into the summary."""
     from vlmtrust.run.freeze import text_sha
 
     cfg = load_experiment()
@@ -495,6 +497,7 @@ def apply_decisions(path: Optional[Path] = None) -> dict:
     problems, kept_rows = [], []
     gen = Counter()
     passes_by_index = Counter()
+    blanked, blanked_shown, blanked_ids = Counter(), Counter(), []
     for pid, p in plan.items():
         n_gen = sum(1 for c in p["candidates"] if c["cand_id"] in cands)
         if n_gen != len(p["candidates"]):
@@ -507,6 +510,16 @@ def apply_decisions(path: Optional[Path] = None) -> dict:
             continue
         v = r["verdicts"]
         kept = r["kept"]
+        for i, c in enumerate(p["candidates"]):  # safety-checker blanks: automatic rejects (D-41)
+            if not cands[c["cand_id"]].get("nsfw_flag"):
+                continue
+            blanked[(p["domain"], p["edit_type"])] += 1
+            blanked_ids.append(c["cand_id"])
+            if i < len(v):
+                blanked_shown[(p["domain"], p["edit_type"])] += 1
+                if v[i] != "fail":
+                    problems.append(f"{pid}: c{i} was blanked by the safety checker, an automatic reject (D-41), "
+                                    f"but its verdict is {v[i]!r}")
         if kept is None:
             if len(v) != n_gen or any(x != "fail" for x in v):
                 problems.append(f"{pid}: 'none kept' but verdicts {v}")
@@ -550,6 +563,11 @@ def apply_decisions(path: Optional[Path] = None) -> dict:
                "kept_total": {t: sum(kept[(d, t)] for d in DOMAINS) for t in EDIT_TYPES},
                "kept_by_candidate_index": dict(sorted(passes_by_index.items())),
                "rows_with_undo": sum(1 for _, _, r in kept_rows if r.get("undo")),
+               # automatic rejects (D-41): blanked = generated black by the safety checker; shown = reached in the
+               # one-at-a-time order (a fail verdict); the rest sit after an earlier pass and were never shown
+               "safety_blanked": {f"{d}|{t}": blanked[(d, t)] for d in DOMAINS for t in EDIT_TYPES},
+               "safety_blanked_shown": {f"{d}|{t}": blanked_shown[(d, t)] for d in DOMAINS for t in EDIT_TYPES},
+               "safety_blanked_ids": sorted(blanked_ids),
                "target_kept_per_type": 50}
     (ddir() / "handcheck_summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     return summary
