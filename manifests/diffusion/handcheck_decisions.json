@@ -1,0 +1,1299 @@
+{
+ "plan_sha": "dba7894e7018f59b43a3472410b75b8462c20abd843c188d8872b78f0f95e404",
+ "criteria": [
+  "The object is fully removed (stale) / nothing was removed from the region (control).",
+  "No new object is added.",
+  "No visible smear or blur.",
+  "The rest of the image is unchanged."
+ ],
+ "saved_at": "2026-12-12T21:23:15.750Z",
+ "rows": {
+  "coco-val2017-472298~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-472298~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-342006~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-342006~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-54593~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-54593~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-116439~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-116439~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-38829~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-38829~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-171611~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-171611~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-435208~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-435208~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-78823~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-78823~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-242411~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-242411~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-568981~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-568981~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-577976~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-577976~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-275791~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-275791~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-1268~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-1268~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-288584~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-288584~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-87144~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-87144~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-61418~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-61418~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-26204~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-26204~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-172935~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-172935~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-365642~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-365642~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-543043~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-543043~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-242724~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-242724~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-365207~stale": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "coco-val2017-365207~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-10~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-10~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-0~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-0~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-9~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-9~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-25~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-25~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-28~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-28~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-24~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-24~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-17~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-17~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-8~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-test-8~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-11~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-11~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-40~stale": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-40~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-23~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-valid-23~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-89~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-89~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-114~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-114~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-61~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-61~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-160~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-160~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-226~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-226~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-78~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-78~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-71~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-71~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-60~stale": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-60~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-0~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-0~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-1~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-1~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-129~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "aerial-train-129~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-37~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-37~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-20~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-20~control": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-4~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-4~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-0~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-0~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-9~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-9~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-5~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-5~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-13~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-13~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-3~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-3~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-31~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-31~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-10~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-10~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-34~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-test-34~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-42~stale": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-42~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-45~stale": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-45~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-16~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-16~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-40~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-40~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-72~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-72~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-15~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-15~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-44~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-44~control": {
+   "verdicts": [
+    "fail",
+    "pass"
+   ],
+   "kept": 1,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-48~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-48~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-57~stale": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-57~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "fail"
+   ],
+   "kept": null,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-24~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-24~control": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-64~stale": {
+   "verdicts": [
+    "pass"
+   ],
+   "kept": 0,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  },
+  "industrial-valid-64~control": {
+   "verdicts": [
+    "fail",
+    "fail",
+    "pass"
+   ],
+   "kept": 2,
+   "n_candidates": 3,
+   "undo": 0,
+   "finished": true
+  }
+ }
+}

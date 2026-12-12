@@ -1,0 +1,55 @@
+{
+ "fingerprint": "63466c1459bc3f8f",
+ "frozen_at": "2026-12-12T16:25:59-0500",
+ "settings": {
+  "decisions": "ef4ff4a13913770e138504479373e7f5771908ed9fa45426f178a94efbd03471",
+  "edit_detection": {
+   "code": "ee42fab250467a8389cd8e6e06d2ec692d0446096e99ff24fdc1290050f35e4f",
+   "prompts": {
+    "format_reminder_yes_no.txt": "768e72f21c86c16934ed23ba188059462a08365217b7f16b5a991a8729ee3c7a",
+    "system_edit_detection.txt": "8b33342d61a666fbeb49890853d79ed02d45cfeec6d7fa83667e225136a0a2ca",
+    "user_edit_detection.txt": "c3d44fc0f93d037fbe74a806127711e25ebbe32607e52862f79cca5124a9f700"
+   },
+   "question": "Has this image been edited?"
+  },
+  "edits": {
+   "aerial": "3332af48f1af35071cfb1d3b6f449d84468bcd8728024bc07f28abb13803bafb",
+   "coco": "44ef18f3c568d66600b8cba7ff29f4e3a2f12483bdd42e2bdd6ae2fd348f139d",
+   "industrial": "26bd8c588bf6e98f1e2e3a17f4654c6cbc77ad4ab473cf4462f6786fcfde33fa"
+  },
+  "generation": {
+   "candidates_per_edit": 3,
+   "context_factor": 2,
+   "diffusers_version": "0.43.0",
+   "edit_types": [
+    "stale",
+    "control"
+   ],
+   "guidance_scale": 7.5,
+   "images_per_domain": 22,
+   "mask_margin_px": 8,
+   "min_targets_source": 2,
+   "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+   "negative_prompt": "{plural}",
+   "prompt": "",
+   "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+   "sd_side": 512,
+   "steps": 50,
+   "strength": 1.0,
+   "variant": "fp16"
+  },
+  "main_freeze": "e5ae48ef107b70b1",
+  "owl_served_on_edits": {
+   "aerial": "37b6234c8cab14901ee6d5f5d64ee908729da2194533678c67052ee666e75440",
+   "coco": "0e6d217a1c3a1012cb6b2d000e445bcd2912f4cc8514059b2b5c4585b4d224ae",
+   "industrial": "8f54a2b5649502cc0541064513e74a1a4fe33548a4e949a505f4d47b7f811a16"
+  },
+  "plan": "dba7894e7018f59b43a3472410b75b8462c20abd843c188d8872b78f0f95e404",
+  "tool_outputs": {
+   "aerial": "a6bca8fcbf8f06e43ef67dbb9497d36d2437632e9169e9acccd111d3a5591684",
+   "coco": "86f4a18bc7b00698eccd73bd5b50d9f821629927faa1f7e60d5d0685b58159e1",
+   "industrial": "aa62109949d2e5dcdfeef0041130dd1c63e7881cd1a2b5659f1fa7d53ee9d053"
+  }
+ },
+ "stage": "diffusion"
+}

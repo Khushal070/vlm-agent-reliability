@@ -1,0 +1,57 @@
+{
+ "decisions_file": "handcheck_decisions.json",
+ "criteria": [
+  "The object is fully removed (stale) / nothing was removed from the region (control).",
+  "No new object is added.",
+  "No visible smear or blur.",
+  "The rest of the image is unchanged."
+ ],
+ "generated_rows": {
+  "coco|stale": 22,
+  "coco|control": 22,
+  "aerial|stale": 22,
+  "aerial|control": 22,
+  "industrial|stale": 22,
+  "industrial|control": 22
+ },
+ "generated_candidates": 396,
+ "kept": {
+  "coco|stale": 19,
+  "coco|control": 16,
+  "aerial|stale": 20,
+  "aerial|control": 18,
+  "industrial|stale": 14,
+  "industrial|control": 17
+ },
+ "kept_total": {
+  "stale": 53,
+  "control": 51
+ },
+ "kept_by_candidate_index": {
+  "0": 79,
+  "1": 7,
+  "2": 18
+ },
+ "rows_with_undo": 0,
+ "safety_blanked": {
+  "coco|stale": 0,
+  "coco|control": 0,
+  "aerial|stale": 0,
+  "aerial|control": 0,
+  "industrial|stale": 2,
+  "industrial|control": 0
+ },
+ "safety_blanked_shown": {
+  "coco|stale": 0,
+  "coco|control": 0,
+  "aerial|stale": 0,
+  "aerial|control": 0,
+  "industrial|stale": 2,
+  "industrial|control": 0
+ },
+ "safety_blanked_ids": [
+  "industrial-valid-15~stale~c1",
+  "industrial-valid-15~stale~c2"
+ ],
+ "target_kept_per_type": 50
+}

@@ -1,0 +1,67 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+ "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+ "variant": "fp16",
+ "pipeline": "StableDiffusionInpaintPipeline",
+ "scheduler": "DDIMScheduler",
+ "scheduler_config": {
+  "num_train_timesteps": 1000,
+  "beta_start": 0.00085,
+  "beta_end": 0.012,
+  "beta_schedule": "scaled_linear",
+  "trained_betas": null,
+  "clip_sample": false,
+  "set_alpha_to_one": false,
+  "steps_offset": 1,
+  "prediction_type": "epsilon",
+  "thresholding": false,
+  "dynamic_thresholding_ratio": 0.995,
+  "clip_sample_range": 1.0,
+  "sample_max_value": 1.0,
+  "timestep_spacing": "leading",
+  "rescale_betas_zero_snr": false,
+  "_use_default_values": [
+   "prediction_type",
+   "rescale_betas_zero_snr",
+   "clip_sample_range",
+   "timestep_spacing",
+   "sample_max_value",
+   "dynamic_thresholding_ratio",
+   "thresholding"
+  ],
+  "_class_name": "DDIMScheduler",
+  "_diffusers_version": "0.6.0.dev0",
+  "skip_prk_steps": true
+ },
+ "safety_checker": true,
+ "versions": {
+  "diffusers": "0.43.0",
+  "torch": "2.14.0",
+  "transformers": "5.22.2",
+  "accelerate": "1.16.0",
+  "safetensors": "0.8.0",
+  "pillow": "13.0.0"
+ },
+ "gpu": "Tesla T4, 15360 MiB",
+ "settings": {
+  "images_per_domain": 22,
+  "candidates_per_edit": 3,
+  "edit_types": [
+   "stale",
+   "control"
+  ],
+  "mask_margin_px": 8,
+  "min_targets_source": 2,
+  "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+  "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+  "variant": "fp16",
+  "diffusers_version": "0.43.0",
+  "steps": 50,
+  "guidance_scale": 7.5,
+  "strength": 1.0,
+  "sd_side": 512,
+  "context_factor": 2,
+  "prompt": "",
+  "negative_prompt": "{plural}"
+ }
+}
