@@ -1,0 +1,18 @@
+column,line
+Image and question,"COCO val2017: person, car, boat (60 images)"
+Image and question,RF100-VL aerial-airport: airplane (46 images)
+Image and question,RF100-VL tube: tube cap (60 images)
+Image and question,"""How many <objects> are in this image?"" Ground truth from the dataset boxes."
+Detector output shown,"Simulated from GT boxes at 0, 10, 30, 50% error: missed, swapped label, spurious box, inflated confidence. A-D see the same output."
+Detector output shown,Grounding DINO zero-shot: real detector errors.
+Detector output shown,"Stale edit (53): one target inpainted away, the tool shows the original count."
+Detector output shown,Control edit (51): background inpainted.
+Strategy,"A  fixed pipeline: output, then answer"
+Strategy,B  agent + self-check instruction
+Strategy,C  B + re-query the detector
+Strategy,D  C + zoom_in crop + second detector (OWLv2)
+Strategy,At most 5 tool calls; temperature 0.
+Strategy,"Models: Qwen2.5-VL-7B (AWQ), Mistral Small 3.2 24B."
+Outcome,"Wrong tool: correct override, blind-follow (answer = tool count), or other wrong."
+Outcome,"D blind-follow: never verified, deferred after a zoom or an OWLv2-only contradiction, or verified without contradiction."
+Outcome,"Correct tool: accept, over-skeptical, or no answer."

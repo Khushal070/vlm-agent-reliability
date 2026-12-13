@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_wrong_tool,n_other_wrong,partial_correction,overcorrection,further_from_gt,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,n_correct_tool,n_over_skeptical,over_skeptical_below_gt,over_skeptical_above_gt
+mistral,full,coco,A,180,30,6,14,10,0,0,0,0,60,12,11,1
+mistral,full,coco,B,180,81,6,38,37,0,0,0,0,60,37,31,6
+mistral,full,coco,C,180,84,8,43,33,0,0,0,0,60,38,34,4
+mistral,full,coco,D,180,77,7,38,32,0,0,0,0,60,36,33,3
+mistral,full,aerial,A,138,23,1,16,6,0,0,0,0,46,0,0,0
+mistral,full,aerial,B,138,70,7,51,12,0,0,0,0,46,15,5,10
+mistral,full,aerial,C,138,86,4,69,13,0,0,0,0,46,27,6,21
+mistral,full,aerial,D,138,75,9,56,10,0,0,0,0,46,21,6,15
+mistral,full,industrial,A,180,54,28,10,16,0,0,0,0,60,7,3,4
+mistral,full,industrial,B,180,82,29,44,9,0,0,0,0,60,22,13,9
+mistral,full,industrial,C,180,114,26,66,22,0,0,0,0,60,38,10,28
+mistral,full,industrial,D,180,102,21,64,17,0,0,0,0,60,20,7,13

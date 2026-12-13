@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Data per domain. Familiarity is the model's own no-tool exact accuracy on all baseline images (95\% cluster-bootstrap CI over images).}
+\label{tab:data}
+\begin{tabular}{lllllllllll}
+\toprule
+Domain & Images & GT mean (range) & Kept stale / control / pairs & Qwen no-tool acc. [95\% CI] & Qwen MAE & Qwen pilot (30) & Mistral no-tool acc. [95\% CI] & Mistral MAE & OWLv2 exact / false alarm & GDINO count acc. \\
+\midrule
+COCO & 60 & 3.6 (2-11) & 19 / 16 / 14 & 52\% [38, 65] & 0.60 & 47\% & 33\% [22, 45] & 1.18 & 27\% / 73\% & 43\% \\
+Aerial & 46 & 6.0 (2-14) & 20 / 18 / 16 & 35\% [22, 50] & 1.61 & 33\% & 7\% [0, 13] & 5.33 & 72\% / 28\% & 50\% \\
+Industrial & 60 & 9.1 (2-19) & 14 / 17 / 10 & 22\% [12, 32] & 2.15 & 17\% & 17\% [8, 27] & 5.85 & 10\% / 90\% & 5\% \\
+\bottomrule
+\end{tabular}
+\end{table}

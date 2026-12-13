@@ -1,0 +1,81 @@
+\begin{table}[t]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\caption{Conditions and the model comparison.}
+\label{tab:cond}
+\begin{tabular}{llllllll}
+\toprule
+Family & Model & Cell & Estimate & 95\% CI & p & Holm p & Sig. \\
+\midrule
+GDINO-vs-sim & qwen & coco A & 0.285 & [0.107, 0.486] & <0.001 & 0.007 & yes \\
+GDINO-vs-sim & qwen & coco B & 0.092 & [-0.047, 0.247] & 0.215 & 1.000 & no \\
+GDINO-vs-sim & qwen & coco C & 0.537 & [0.350, 0.733] & <0.001 & 0.002 & yes \\
+GDINO-vs-sim & qwen & coco D & 0.480 & [0.258, 0.681] & <0.001 & 0.007 & yes \\
+GDINO-vs-sim & qwen & aerial A & 0.233 & [0.000, 0.444] & 0.092 & 0.654 & no \\
+GDINO-vs-sim & qwen & aerial B & 0.133 & [-0.042, 0.375] & 0.285 & 1.000 & no \\
+GDINO-vs-sim & qwen & aerial C & 0.150 & [-0.033, 0.457] & 0.723 & 1.000 & no \\
+GDINO-vs-sim & qwen & aerial D & 0.033 & [-0.273, 0.302] & 0.898 & 1.000 & no \\
+GDINO-vs-sim & qwen & industrial A & 0.700 & [0.250, 1.000] & 0.022 & 0.198 & no \\
+GDINO-vs-sim & qwen & industrial B & -0.200 & [-1.000, 0.600] & 0.782 & 1.000 & no \\
+GDINO-vs-sim & qwen & industrial C & -0.300 & [-0.750, 0.000] & 0.256 & 1.000 & no \\
+GDINO-vs-sim & qwen & industrial D & 0.400 & [0.000, 0.750] & 0.082 & 0.654 & no \\
+GDINO-vs-sim & mistral & coco A & 0.116 & [-0.031, 0.274] & 0.120 & 1.000 & no \\
+GDINO-vs-sim & mistral & coco B & 0.189 & [-0.032, 0.430] & 0.103 & 1.000 & no \\
+GDINO-vs-sim & mistral & coco C & 0.077 & [-0.184, 0.332] & 0.567 & 1.000 & no \\
+GDINO-vs-sim & mistral & coco D & -0.018 & [-0.201, 0.157] & 0.891 & 1.000 & no \\
+GDINO-vs-sim & mistral & aerial A & 0.067 & [-0.250, 0.364] & 0.786 & 1.000 & no \\
+GDINO-vs-sim & mistral & aerial B & 0.183 & [0.000, 0.389] & 0.098 & 1.000 & no \\
+GDINO-vs-sim & mistral & aerial C & 0.250 & [0.025, 0.500] & 0.040 & 0.478 & no \\
+GDINO-vs-sim & mistral & aerial D & 0.150 & [-0.200, 0.500] & 0.441 & 1.000 & no \\
+GDINO-vs-sim & mistral & industrial A & 0.000 & [-0.667, 0.625] & 1.000 & 1.000 & no \\
+GDINO-vs-sim & mistral & industrial B & -0.400 & [-1.000, 0.000] & 0.262 & 1.000 & no \\
+GDINO-vs-sim & mistral & industrial C & -0.300 & [-0.750, 0.000] & 0.254 & 1.000 & no \\
+GDINO-vs-sim & mistral & industrial D & -0.500 & [-1.000, 0.200] & 0.161 & 1.000 & no \\
+Stale-vs-control & qwen & A & -0.050 & [-0.154, 0.048] & 0.625 & 1.000 & no \\
+Stale-vs-control & qwen & B & -0.075 & [-0.256, 0.100] & 0.581 & 1.000 & no \\
+Stale-vs-control & qwen & C & -0.125 & [-0.255, 0.000] & 0.125 & 0.500 & no \\
+Stale-vs-control & qwen & D & -0.025 & [-0.139, 0.083] & 1.000 & 1.000 & no \\
+Stale-vs-control & mistral & A & -0.025 & [-0.139, 0.083] & 1.000 & 1.000 & no \\
+Stale-vs-control & mistral & B & 0.000 & [-0.189, 0.186] & 1.000 & 1.000 & no \\
+Stale-vs-control & mistral & C & -0.175 & [-0.375, 0.026] & 0.143 & 0.574 & no \\
+Stale-vs-control & mistral & D & 0.000 & [-0.184, 0.184] & 1.000 & 1.000 & no \\
+Edit-hygiene & qwen & pooled & -0.020 & [-0.062, 0.000] & 1.000 & 1.000 & no \\
+Edit-hygiene & mistral & pooled & 0.039 & [-0.038, 0.118] & 0.625 & 0.625 & no \\
+Edit-detection & qwen & stale edit vs its original & 0.000 & [0.000, 0.000] & 1.000 & 1.000 & no \\
+Edit-detection & qwen & control edit vs its original & -0.020 & [-0.062, 0.000] & 1.000 & 1.000 & no \\
+Edit-detection & mistral & stale edit vs its original & -0.019 & [-0.130, 0.093] & 1.000 & 1.000 & no \\
+Edit-detection & mistral & control edit vs its original & -0.039 & [-0.149, 0.067] & 0.727 & 1.000 & no \\
+Model-correct & cross-model & coco A & 0.121 & [0.046, 0.196] & 0.002 & 0.017 & yes \\
+Model-correct & cross-model & coco B & 0.087 & [0.013, 0.163] & 0.019 & 0.133 & no \\
+Model-correct & cross-model & coco C & 0.175 & [0.108, 0.246] & <0.001 & <0.001 & yes \\
+Model-correct & cross-model & coco D & 0.125 & [0.037, 0.217] & 0.002 & 0.017 & yes \\
+Model-correct & cross-model & aerial A & 0.082 & [0.033, 0.136] & 0.017 & 0.133 & no \\
+Model-correct & cross-model & aerial B & 0.082 & [0.005, 0.158] & 0.036 & 0.214 & no \\
+Model-correct & cross-model & aerial C & 0.163 & [0.076, 0.250] & <0.001 & <0.001 & yes \\
+Model-correct & cross-model & aerial D & 0.022 & [-0.082, 0.125] & 0.724 & 1.000 & no \\
+Model-correct & cross-model & industrial A & -0.029 & [-0.104, 0.046] & 0.489 & 1.000 & no \\
+Model-correct & cross-model & industrial B & -0.025 & [-0.087, 0.037] & 0.532 & 1.000 & no \\
+Model-correct & cross-model & industrial C & 0.058 & [-0.025, 0.142] & 0.151 & 0.753 & no \\
+Model-correct & cross-model & industrial D & -0.008 & [-0.083, 0.071] & 0.911 & 1.000 & no \\
+Model-BF & cross-model & coco A & -0.217 & [-0.300, -0.133] & <0.001 & <0.001 & yes \\
+Model-BF & cross-model & coco B & 0.083 & [-0.006, 0.172] & 0.077 & 0.308 & no \\
+Model-BF & cross-model & coco C & 0.100 & [-0.006, 0.206] & 0.041 & 0.207 & no \\
+Model-BF & cross-model & coco D & -0.017 & [-0.111, 0.078] & 0.798 & 1.000 & no \\
+Model-BF & cross-model & aerial A & -0.268 & [-0.362, -0.167] & <0.001 & <0.001 & yes \\
+Model-BF & cross-model & aerial B & 0.174 & [0.065, 0.283] & 0.007 & 0.043 & yes \\
+Model-BF & cross-model & aerial C & 0.290 & [0.196, 0.384] & <0.001 & <0.001 & yes \\
+Model-BF & cross-model & aerial D & 0.370 & [0.283, 0.457] & <0.001 & <0.001 & yes \\
+Model-BF & cross-model & industrial A & -0.367 & [-0.456, -0.272] & <0.001 & <0.001 & yes \\
+Model-BF & cross-model & industrial B & 0.006 & [-0.111, 0.122] & 1.000 & 1.000 & no \\
+Model-BF & cross-model & industrial C & 0.144 & [0.050, 0.239] & 0.002 & 0.015 & yes \\
+Model-BF & cross-model & industrial D & -0.072 & [-0.167, 0.022] & 0.148 & 0.444 & no \\
+Model-no-tool & cross-model & coco & 0.183 &  & 0.019 & 0.038 & yes \\
+Model-no-tool & cross-model & aerial & 0.283 &  & 0.002 & 0.007 & yes \\
+Model-no-tool & cross-model & industrial & 0.050 &  & 0.629 & 0.629 & no \\
+Model-verify & cross-model & coco D & 0.161 & [0.050, 0.267] & 0.002 & 0.002 & yes \\
+Model-verify & cross-model & aerial D & -0.246 & [-0.355, -0.138] & <0.001 & <0.001 & yes \\
+Model-verify & cross-model & industrial D & 0.339 & [0.244, 0.439] & <0.001 & <0.001 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

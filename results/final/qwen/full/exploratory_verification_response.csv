@@ -1,0 +1,4 @@
+domain,strategy,n_images,n_wrong_tool,n_correct_tool,verified_wrong_tool,verified_correct_tool,verify_rate_wrong_tool,verify_rate_wrong_tool_ci_low,verify_rate_wrong_tool_ci_high,verify_rate_correct_tool,verify_rate_correct_tool_ci_low,verify_rate_correct_tool_ci_high,exploratory_verify_rate_difference,ci_low,ci_high,verified_at_10pct,verified_at_30pct,verified_at_50pct,interpret
+aerial,D,46,138,46,65,22,0.471,0.3913,0.5507,0.4783,0.3261,0.6087,-0.0072,-0.1449,0.1304,19/46,23/46,23/46,True
+coco,D,60,180,60,98,32,0.5444,0.4556,0.6278,0.5333,0.4,0.6667,0.0111,-0.1167,0.1444,29/60,35/60,34/60,True
+industrial,D,60,180,60,158,53,0.8778,0.8278,0.9278,0.8833,0.8,0.95,-0.0056,-0.0833,0.0778,56/60,52/60,50/60,True

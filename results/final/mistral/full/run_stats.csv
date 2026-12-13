@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_episodes,n_images,tool_calls_per_episode,prompt_tokens_per_episode,completion_tokens_per_episode,budget_hits,budget_hit_rate,invalid_actions,no_answer,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,truncated_final_replies,missing
+mistral,full,coco,A,240,60,0.0,866,64,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,coco,B,240,60,0.0,895,171,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,coco,C,240,60,0.3833,1808,154,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,coco,D,240,60,1.1583,5095,215,6,0.025,0,0,0,0,0,0,0,0
+mistral,full,aerial,A,184,46,0.0,816,56,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,aerial,B,184,46,0.0,845,302,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,aerial,C,184,46,1.1957,2828,226,1,0.0054,0,0,0,0,0,0,0,0
+mistral,full,aerial,D,184,46,2.7011,9661,339,19,0.1033,0,0,0,0,0,0,0,0
+mistral,full,industrial,A,240,60,0.0,1766,75,0,0.0,0,0,0,0,0,0,0,0
+mistral,full,industrial,B,240,60,0.0,1795,359,0,0.0,0,0,0,0,0,0,1,0
+mistral,full,industrial,C,240,60,0.7125,4197,237,2,0.0083,0,0,0,0,0,0,1,0
+mistral,full,industrial,D,240,60,1.6458,9316,344,9,0.0375,0,0,0,0,0,0,0,0

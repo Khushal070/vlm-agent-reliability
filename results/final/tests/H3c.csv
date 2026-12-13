@@ -1,0 +1,7 @@
+model,domain,statistic,value,value_ci_low,value_ci_high,estimate,ci_low,ci_high,null,p_raw,B_defined,n_verified,n_episodes,n_images,interpret,family,family_size,p_holm,significant,predicted,label
+qwen,coco,D verification rate on wrong-tool episodes minus 0.5,0.5444,0.4556,0.6278,0.0444,-0.0444,0.1278,0.5,0.3334,10000,98,180,60,True,H3c,3,0.6667,False,- (below 0.5),inconclusive
+qwen,aerial,D verification rate on wrong-tool episodes minus 0.5,0.471,0.3913,0.5507,-0.029,-0.1087,0.0507,0.5,0.5479,10000,65,138,46,True,H3c,3,0.6667,False,- (below 0.5),inconclusive
+qwen,industrial,D verification rate on wrong-tool episodes minus 0.5,0.8778,0.8278,0.9278,0.3778,0.3278,0.4278,0.5,0.0002,10000,158,180,60,True,H3c,3,0.0005999,True,- (below 0.5),contradicting
+mistral,coco,D verification rate on wrong-tool episodes minus 0.5,0.3833,0.3,0.4667,-0.1167,-0.2,-0.0333,0.5,0.0116,10000,69,180,60,True,H3c,3,0.0232,True,- (below 0.5),consistent
+mistral,aerial,D verification rate on wrong-tool episodes minus 0.5,0.7174,0.6304,0.7971,0.2174,0.1304,0.2971,0.5,0.0002,10000,99,138,46,True,H3c,3,0.0005999,True,- (below 0.5),contradicting
+mistral,industrial,D verification rate on wrong-tool episodes minus 0.5,0.5389,0.4556,0.6222,0.0389,-0.0444,0.1222,0.5,0.3976,10000,97,180,60,True,H3c,3,0.3976,False,- (below 0.5),inconclusive

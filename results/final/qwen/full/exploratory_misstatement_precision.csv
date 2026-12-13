@@ -1,0 +1,2 @@
+model,exploratory,n_sampled_claims,n_flagged_misstated,n_confirmed_misstated,exploratory_precision,n_classed_correct,n_classed_correct_confirmed,n_confirmed_with_alternative_reading,n_no_result_yet,n_disagreements,checked_by,sheet
+qwen,True,60,29,29,1.0,31,31,1,0,0,"Claude (reading each sentence, its reply and the logged tool result)",results/final/qwen/full/exploratory_misstatement_handcheck.csv

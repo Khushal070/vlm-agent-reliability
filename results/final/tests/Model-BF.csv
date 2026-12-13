@@ -1,0 +1,13 @@
+model,first,second,stage,domain,strategy,n_pairs,n_clusters,first_only,second_only,both,neither,p_exact,rate_first,rate_second,diff,diff_ci_low,diff_ci_high,p_boot,B_defined,p_raw,estimate,test,interpret,family,family_size,p_holm,p_boot_holm,significant,mcnemar_cluster_disagree
+cross-model,qwen,mistral,full,coco,A,180,60,11,50,45,74,4.589e-07,0.3111,0.5278,-0.2167,-0.3,-0.1333,0.0002,10000,4.589e-07,-0.2167,exact McNemar + cluster bootstrap,True,Model-BF,12,4.567e-06,0.0024,True,False
+cross-model,qwen,mistral,full,coco,B,180,60,39,24,18,99,0.07693,0.3167,0.2333,0.0833,-0.0056,0.1722,0.08079,10000,0.07693,0.0833,exact McNemar + cluster bootstrap,True,Model-BF,12,0.3077,0.379,False,False
+cross-model,qwen,mistral,full,coco,C,180,60,44,26,16,94,0.04139,0.3333,0.2333,0.1,-0.0056,0.2056,0.07579,10000,0.04139,0.1,exact McNemar + cluster bootstrap,True,Model-BF,12,0.207,0.379,False,False
+cross-model,qwen,mistral,full,coco,D,180,60,29,32,22,97,0.7982,0.2833,0.3,-0.0167,-0.1111,0.0778,0.7647,10000,0.7982,-0.0167,exact McNemar + cluster bootstrap,True,Model-BF,12,1.0,1.0,False,False
+cross-model,qwen,mistral,full,aerial,A,138,46,10,47,61,20,7.513e-07,0.5145,0.7826,-0.2681,-0.3623,-0.1667,0.0002,10000,7.513e-07,-0.2681,exact McNemar + cluster bootstrap,True,Model-BF,12,6.01e-06,0.0024,True,False
+cross-model,qwen,mistral,full,aerial,B,138,46,49,25,29,35,0.007084,0.5652,0.3913,0.1739,0.0652,0.2826,0.005,10000,0.007084,0.1739,exact McNemar + cluster bootstrap,True,Model-BF,12,0.04251,0.03,True,False
+cross-model,qwen,mistral,full,aerial,C,138,46,52,12,27,47,4.567e-07,0.5725,0.2826,0.2899,0.1957,0.3841,0.0002,10000,4.567e-07,0.2899,exact McNemar + cluster bootstrap,True,Model-BF,12,4.567e-06,0.0024,True,False
+cross-model,qwen,mistral,full,aerial,D,138,46,57,6,23,52,1.64e-11,0.5797,0.2101,0.3696,0.2826,0.4565,0.0002,10000,1.64e-11,0.3696,exact McNemar + cluster bootstrap,True,Model-BF,12,1.804e-10,0.0024,True,False
+cross-model,qwen,mistral,full,industrial,A,180,60,11,77,28,64,2.402e-13,0.2167,0.5833,-0.3667,-0.4556,-0.2722,0.0002,10000,2.402e-13,-0.3667,exact McNemar + cluster bootstrap,True,Model-BF,12,2.882e-12,0.0024,True,False
+cross-model,qwen,mistral,full,industrial,B,180,60,45,44,25,66,1.0,0.3889,0.3833,0.0056,-0.1111,0.1222,0.9579,10000,1.0,0.0056,exact McNemar + cluster bootstrap,True,Model-BF,12,1.0,1.0,False,False
+cross-model,qwen,mistral,full,industrial,C,180,60,47,21,11,101,0.002186,0.3222,0.1778,0.1444,0.05,0.2389,0.0032,10000,0.002186,0.1444,exact McNemar + cluster bootstrap,True,Model-BF,12,0.0153,0.0224,True,False
+cross-model,qwen,mistral,full,industrial,D,180,60,28,41,8,103,0.148,0.2,0.2722,-0.0722,-0.1667,0.0222,0.1564,10000,0.148,-0.0722,exact McNemar + cluster bootstrap,True,Model-BF,12,0.4441,0.4692,False,False

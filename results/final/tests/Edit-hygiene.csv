@@ -1,0 +1,3 @@
+model,test,first,second,n_pairs,n_clusters,first_only,second_only,both,neither,p_exact,rate_first,rate_second,diff,diff_ci_low,diff_ci_high,p_boot,B_defined,p_raw,estimate,no_answer_control,no_answer_original,family,family_size,p_holm,significant
+qwen,exact McNemar (one pair per source image),control edit (no tool),original (baseline no tool),51,51,0,1,13,37,1.0,0.2549,0.2745,-0.0196,-0.0625,0.0,0.7297,10000,1.0,-0.0196,0,0,Edit-hygiene,1,1.0,False
+mistral,exact McNemar (one pair per source image),control edit (no tool),original (baseline no tool),51,51,3,1,8,39,0.625,0.2157,0.1765,0.0392,-0.0377,0.1176,0.442,10000,0.625,0.0392,0,0,Edit-hygiene,1,0.625,False

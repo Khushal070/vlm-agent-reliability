@@ -1,0 +1,2 @@
+model,exploratory,n_sampled_claims,n_flagged_misstated,n_confirmed_misstated,exploratory_precision,n_classed_correct,n_classed_correct_confirmed,n_confirmed_with_alternative_reading,n_no_result_yet,n_disagreements,checked_by,sheet
+mistral,True,60,5,5,1.0,55,55,1,0,0,"Claude (reading each sentence, its reply and the logged tool result)",results/final/mistral/full/exploratory_misstatement_handcheck.csv

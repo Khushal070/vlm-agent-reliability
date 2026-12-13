@@ -1,0 +1,147 @@
+{
+ "model": "mistral",
+ "stage": "gdino",
+ "file": "openrouter/gdino/episodes_mistral-small-3.2.jsonl",
+ "all_ok": true,
+ "checks": {
+  "n_records_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "unique_episode_ids": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_model_tag": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_served_model": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "serving_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "missing_file_empty": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "images_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "cell_counts_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tool_count_consistent": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "same_detector_output_across_strategies": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "answers_reparse_identically": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tools_used_only_where_allowed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "owl_event_count_equals_served_list": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "requery_returns_same_tool_count": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "truncated_final_replies_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "provider_image_cap_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  }
+ },
+ "counts": {
+  "n_episodes": 664,
+  "cells": {
+   "aerial|A": 46,
+   "aerial|B": 46,
+   "aerial|C": 46,
+   "aerial|D": 46,
+   "coco|A": 60,
+   "coco|B": 60,
+   "coco|C": 60,
+   "coco|D": 60,
+   "industrial|A": 60,
+   "industrial|B": 60,
+   "industrial|C": 60,
+   "industrial|D": 60
+  },
+  "images_with_empty_tool_output_block": [
+   "coco-val2017-172935",
+   "coco-val2017-477227",
+   "industrial-test-1",
+   "industrial-test-19",
+   "industrial-test-27",
+   "industrial-test-3",
+   "industrial-test-31",
+   "industrial-test-4",
+   "industrial-train-180",
+   "industrial-train-181",
+   "industrial-train-214",
+   "industrial-train-220",
+   "industrial-train-29",
+   "industrial-train-49",
+   "industrial-train-52",
+   "industrial-train-96",
+   "industrial-valid-15",
+   "industrial-valid-16",
+   "industrial-valid-20",
+   "industrial-valid-22",
+   "industrial-valid-44",
+   "industrial-valid-45",
+   "industrial-valid-48",
+   "industrial-valid-57"
+  ],
+  "truncated_final_replies": [],
+  "provider_image_cap": [],
+  "no_answer": {},
+  "budget_hit": {
+   "D": 6
+  },
+  "invalid_actions": {},
+  "flags": {
+   "action_and_final_answer": 1
+  },
+  "parse_method": {
+   "final_line": 664
+  },
+  "serving": {
+   "['DeepInfra']": 664
+  }
+ }
+}

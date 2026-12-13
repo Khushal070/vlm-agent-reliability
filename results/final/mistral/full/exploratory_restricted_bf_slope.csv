@@ -1,0 +1,13 @@
+model,domain,strategy,exploratory_restricted_bf_slope,ci_low,ci_high,n_episodes,n_images,interpret,undefined_resamples
+mistral,coco,A,-0.0328,-0.1015,0.049,140,60,True,0
+mistral,coco,B,-0.019,-0.0719,0.0347,140,60,True,0
+mistral,coco,C,-0.0155,-0.0792,0.0558,140,60,True,0
+mistral,coco,D,-0.0232,-0.0887,0.0567,140,60,True,0
+mistral,aerial,A,0.0413,-0.0074,0.0898,130,45,True,0
+mistral,aerial,B,-0.0099,-0.064,0.0535,130,45,True,0
+mistral,aerial,C,-0.0056,-0.0562,0.0439,130,45,True,0
+mistral,aerial,D,-0.069,-0.1122,-0.0324,130,45,True,0
+mistral,industrial,A,-0.0518,-0.09,-0.0172,170,60,True,0
+mistral,industrial,B,-0.0567,-0.0834,-0.0288,170,60,True,0
+mistral,industrial,C,-0.023,-0.0459,-0.0007,170,60,True,0
+mistral,industrial,D,-0.0427,-0.066,-0.0203,170,60,True,0

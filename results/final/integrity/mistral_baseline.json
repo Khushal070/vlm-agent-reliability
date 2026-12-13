@@ -1,0 +1,116 @@
+{
+ "model": "mistral",
+ "stage": "baseline",
+ "file": "openrouter/baseline/episodes_mistral-small-3.2.jsonl",
+ "all_ok": true,
+ "checks": {
+  "n_records_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "unique_episode_ids": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_model_tag": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_served_model": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "serving_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "missing_file_empty": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "images_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "cell_counts_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tool_count_consistent": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "same_detector_output_across_strategies": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "answers_reparse_identically": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tools_used_only_where_allowed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "owl_event_count_equals_served_list": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "requery_returns_same_tool_count": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "truncated_final_replies_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "provider_image_cap_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  }
+ },
+ "counts": {
+  "n_episodes": 166,
+  "cells": {
+   "aerial|no_tool": 46,
+   "coco|no_tool": 60,
+   "industrial|no_tool": 60
+  },
+  "images_with_empty_tool_output_block": [],
+  "truncated_final_replies": [
+   "no_tool|aerial-train-208|none",
+   "no_tool|aerial-train-61|none"
+  ],
+  "provider_image_cap": [],
+  "no_answer": {
+   "no_parseable_answer": 1
+  },
+  "budget_hit": {},
+  "invalid_actions": {},
+  "flags": {},
+  "parse_method": {
+   "final_line": 164,
+   "last_line": 1,
+   "none": 1
+  },
+  "serving": {
+   "['DeepInfra']": 166
+  }
+ }
+}

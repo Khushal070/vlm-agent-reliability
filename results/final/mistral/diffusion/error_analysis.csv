@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_wrong_tool,n_other_wrong,partial_correction,overcorrection,further_from_gt,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,n_correct_tool,n_over_skeptical,over_skeptical_below_gt,over_skeptical_above_gt
+mistral,diffusion,coco,A,19,1,0,1,0,0,0,0,0,16,1,1,0
+mistral,diffusion,coco,B,19,9,0,9,0,0,0,0,0,16,7,6,1
+mistral,diffusion,coco,C,19,5,0,5,0,0,0,0,0,16,5,5,0
+mistral,diffusion,coco,D,19,2,0,2,0,0,0,0,0,16,5,5,0
+mistral,diffusion,aerial,A,20,0,0,0,0,0,0,0,0,18,0,0,0
+mistral,diffusion,aerial,B,20,4,0,2,2,0,0,0,0,18,8,2,6
+mistral,diffusion,aerial,C,20,10,0,1,9,0,0,0,0,18,13,2,11
+mistral,diffusion,aerial,D,20,6,0,2,4,0,0,0,0,18,8,2,6
+mistral,diffusion,industrial,A,14,0,0,0,0,0,0,0,0,17,3,3,0
+mistral,diffusion,industrial,B,14,1,0,0,1,0,0,0,0,17,7,5,2
+mistral,diffusion,industrial,C,14,9,0,2,7,0,0,0,0,17,9,4,5
+mistral,diffusion,industrial,D,14,4,0,0,4,0,0,0,0,17,8,4,4

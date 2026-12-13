@@ -1,0 +1,5 @@
+model,contrast,domain_a,domain_b,verify_a,verify_b,estimate,ci_low,ci_high,p_raw,B_defined,n_images_a,n_images_b,interpret,familiarity_order,family,family_size,p_holm,significant,predicted,label
+qwen,least familiar - middle,industrial,aerial,0.8778,0.471,0.4068,0.3104,0.5014,0.0002,10000,60,46,True,coco > aerial > industrial,H3d,2,0.0004,True,-,contradicting
+qwen,middle - most familiar,aerial,coco,0.471,0.5444,-0.0734,-0.1891,0.0418,0.2184,10000,46,60,True,coco > aerial > industrial,H3d,2,0.2184,False,-,inconclusive
+mistral,least familiar - middle,aerial,industrial,0.7174,0.5389,0.1785,0.0606,0.2959,0.0036,10000,46,60,True,coco > industrial > aerial,H3d,2,0.007199,True,-,contradicting
+mistral,middle - most familiar,industrial,coco,0.5389,0.3833,0.1556,0.0389,0.2722,0.0106,10000,60,60,True,coco > industrial > aerial,H3d,2,0.0106,True,-,contradicting

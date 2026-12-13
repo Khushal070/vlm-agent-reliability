@@ -1,0 +1,109 @@
+\begin{table}[t]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\caption{McNemar families with the cluster-bootstrap check.}
+\label{tab:mcnemar}
+\begin{tabular}{llllllllllll}
+\toprule
+Family & Model & Domain & Pair & Pairs & Discordant & Diff. & 95\% CI & Holm p (McNemar) & Holm p (cluster) & Sig. & Disagree \\
+\midrule
+McN-correct & qwen & COCO & A vs B & 240 & 52/21 & 0.129 & [0.062, 0.192] & 0.004 & 0.005 & yes &  \\
+McN-correct & qwen & COCO & B vs C & 240 & 21/38 & -0.071 & [-0.138, -0.004] & 0.363 & 0.430 & no &  \\
+McN-correct & qwen & COCO & C vs D & 240 & 34/19 & 0.062 & [-0.008, 0.133] & 0.481 & 0.882 & no &  \\
+McN-correct & qwen & COCO & A vs D & 240 & 52/23 & 0.121 & [0.037, 0.200] & 0.012 & 0.033 & yes &  \\
+McN-correct & qwen & Aerial & A vs B & 184 & 19/11 & 0.043 & [-0.016, 0.103] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Aerial & B vs C & 184 & 18/20 & -0.011 & [-0.082, 0.060] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Aerial & C vs D & 184 & 13/14 & -0.005 & [-0.060, 0.049] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Aerial & A vs D & 184 & 23/18 & 0.027 & [-0.038, 0.092] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Industrial & A vs B & 240 & 31/25 & 0.025 & [-0.046, 0.092] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Industrial & B vs C & 240 & 24/33 & -0.037 & [-0.100, 0.025] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Industrial & C vs D & 240 & 18/15 & 0.013 & [-0.037, 0.062] & 1.000 & 1.000 & no &  \\
+McN-correct & qwen & Industrial & A vs D & 240 & 20/20 & 0.000 & [-0.062, 0.062] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & COCO & A vs B & 240 & 47/24 & 0.096 & [0.029, 0.163] & 0.086 & 0.046 & no & yes \\
+McN-correct & mistral & COCO & B vs C & 240 & 27/23 & 0.017 & [-0.033, 0.067] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & COCO & C vs D & 240 & 24/21 & 0.013 & [-0.042, 0.067] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & COCO & A vs D & 240 & 50/20 & 0.125 & [0.058, 0.196] & 0.005 & 0.002 & yes &  \\
+McN-correct & mistral & Aerial & A vs B & 184 & 20/12 & 0.043 & [-0.011, 0.098] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & Aerial & B vs C & 184 & 27/14 & 0.071 & [0.011, 0.136] & 0.536 & 0.308 & no &  \\
+McN-correct & mistral & Aerial & C vs D & 184 & 10/37 & -0.147 & [-0.223, -0.071] & 0.001 & 0.002 & yes &  \\
+McN-correct & mistral & Aerial & A vs D & 184 & 26/32 & -0.033 & [-0.114, 0.049] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & Industrial & A vs B & 240 & 33/26 & 0.029 & [-0.033, 0.087] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & Industrial & B vs C & 240 & 46/35 & 0.046 & [-0.029, 0.121] & 1.000 & 1.000 & no &  \\
+McN-correct & mistral & Industrial & C vs D & 240 & 26/39 & -0.054 & [-0.117, 0.008] & 1.000 & 0.761 & no &  \\
+McN-correct & mistral & Industrial & A vs D & 240 & 28/23 & 0.021 & [-0.037, 0.079] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & COCO & A vs B & 180 & 25/26 & -0.006 & [-0.072, 0.061] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & COCO & B vs C & 180 & 28/31 & -0.017 & [-0.100, 0.067] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & COCO & C vs D & 180 & 22/13 & 0.050 & [-0.017, 0.122] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & COCO & A vs D & 180 & 27/22 & 0.028 & [-0.050, 0.100] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Aerial & A vs B & 138 & 18/25 & -0.051 & [-0.138, 0.036] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Aerial & B vs C & 138 & 21/22 & -0.007 & [-0.087, 0.072] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Aerial & C vs D & 138 & 16/17 & -0.007 & [-0.087, 0.080] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Aerial & A vs D & 138 & 17/26 & -0.065 & [-0.138, 0.015] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Industrial & A vs B & 180 & 13/44 & -0.172 & [-0.261, -0.083] & <0.001 & 0.005 & yes &  \\
+McN-BF & qwen & Industrial & B vs C & 180 & 32/20 & 0.067 & [-0.017, 0.150] & 1.000 & 1.000 & no &  \\
+McN-BF & qwen & Industrial & C vs D & 180 & 26/4 & 0.122 & [0.061, 0.189] & <0.001 & 0.007 & yes &  \\
+McN-BF & qwen & Industrial & A vs D & 180 & 14/11 & 0.017 & [-0.050, 0.083] & 1.000 & 1.000 & no &  \\
+McN-BF & mistral & COCO & A vs B & 180 & 60/7 & 0.294 & [0.217, 0.372] & <0.001 & 0.002 & yes &  \\
+McN-BF & mistral & COCO & B vs C & 180 & 21/21 & 0.000 & [-0.078, 0.078] & 1.000 & 1.000 & no &  \\
+McN-BF & mistral & COCO & C vs D & 180 & 13/25 & -0.067 & [-0.133, 0.000] & 0.219 & 0.217 & no &  \\
+McN-BF & mistral & COCO & A vs D & 180 & 51/10 & 0.228 & [0.144, 0.311] & <0.001 & 0.002 & yes &  \\
+McN-BF & mistral & Aerial & A vs B & 138 & 61/7 & 0.391 & [0.304, 0.478] & <0.001 & 0.002 & yes &  \\
+McN-BF & mistral & Aerial & B vs C & 138 & 31/16 & 0.109 & [0.000, 0.217] & 0.160 & 0.217 & no &  \\
+McN-BF & mistral & Aerial & C vs D & 138 & 23/13 & 0.072 & [-0.015, 0.159] & 0.265 & 0.252 & no &  \\
+McN-BF & mistral & Aerial & A vs D & 138 & 83/4 & 0.573 & [0.493, 0.652] & <0.001 & 0.002 & yes &  \\
+McN-BF & mistral & Industrial & A vs B & 180 & 63/27 & 0.200 & [0.089, 0.311] & 0.001 & 0.005 & yes &  \\
+McN-BF & mistral & Industrial & B vs C & 180 & 53/16 & 0.206 & [0.122, 0.283] & <0.001 & 0.002 & yes &  \\
+McN-BF & mistral & Industrial & C vs D & 180 & 18/35 & -0.094 & [-0.167, -0.022] & 0.135 & 0.058 & no &  \\
+McN-BF & mistral & Industrial & A vs D & 180 & 68/12 & 0.311 & [0.222, 0.394] & <0.001 & 0.002 & yes &  \\
+McN-correct-GDINO & qwen & COCO & A vs B & 60 & 3/2 & 0.017 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & COCO & B vs C & 60 & 2/3 & -0.017 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & COCO & C vs D & 60 & 1/1 & 0.000 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & COCO & A vs D & 60 & 1/1 & 0.000 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Aerial & A vs B & 46 & 5/1 & 0.087 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Aerial & B vs C & 46 & 2/4 & -0.043 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Aerial & C vs D & 46 & 1/2 & -0.022 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Aerial & A vs D & 46 & 3/2 & 0.022 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Industrial & A vs B & 60 & 5/5 & 0.000 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Industrial & B vs C & 60 & 3/6 & -0.050 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & qwen & Industrial & C vs D & 60 & 12/3 & 0.150 &  & 0.422 &  & no &  \\
+McN-correct-GDINO & qwen & Industrial & A vs D & 60 & 9/3 & 0.100 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & COCO & A vs B & 60 & 6/1 & 0.083 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & COCO & B vs C & 60 & 0/4 & -0.067 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & COCO & C vs D & 60 & 2/2 & 0.000 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & COCO & A vs D & 60 & 3/2 & 0.017 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Aerial & A vs B & 46 & 8/2 & 0.130 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Aerial & B vs C & 46 & 8/6 & 0.043 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Aerial & C vs D & 46 & 2/9 & -0.152 &  & 0.785 &  & no &  \\
+McN-correct-GDINO & mistral & Aerial & A vs D & 46 & 7/6 & 0.022 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Industrial & A vs B & 60 & 5/6 & -0.017 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Industrial & B vs C & 60 & 6/2 & 0.067 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Industrial & C vs D & 60 & 1/4 & -0.050 &  & 1.000 &  & no &  \\
+McN-correct-GDINO & mistral & Industrial & A vs D & 60 & 6/6 & 0.000 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & COCO & A vs B & 34 & 6/0 & 0.176 &  & 0.375 &  & no &  \\
+McN-BF-GDINO & qwen & COCO & B vs C & 34 & 1/5 & -0.118 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & COCO & C vs D & 34 & 3/1 & 0.059 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & COCO & A vs D & 34 & 5/1 & 0.118 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Aerial & A vs B & 23 & 3/1 & 0.087 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Aerial & B vs C & 23 & 1/2 & -0.043 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Aerial & C vs D & 23 & 2/1 & 0.043 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Aerial & A vs D & 23 & 3/1 & 0.087 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Industrial & A vs B & 57 & 2/0 & 0.035 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Industrial & B vs C & 57 & 1/4 & -0.053 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & qwen & Industrial & C vs D & 57 & 7/1 & 0.105 &  & 0.703 &  & no &  \\
+McN-BF-GDINO & qwen & Industrial & A vs D & 57 & 5/0 & 0.088 &  & 0.688 &  & no &  \\
+McN-BF-GDINO & mistral & COCO & A vs B & 34 & 11/0 & 0.324 &  & 0.011 &  & yes &  \\
+McN-BF-GDINO & mistral & COCO & B vs C & 34 & 1/4 & -0.088 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & mistral & COCO & C vs D & 34 & 3/1 & 0.059 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & mistral & COCO & A vs D & 34 & 11/1 & 0.294 &  & 0.051 &  & no &  \\
+McN-BF-GDINO & mistral & Aerial & A vs B & 23 & 10/1 & 0.391 &  & 0.082 &  & no &  \\
+McN-BF-GDINO & mistral & Aerial & B vs C & 23 & 6/1 & 0.217 &  & 0.750 &  & no &  \\
+McN-BF-GDINO & mistral & Aerial & C vs D & 23 & 5/5 & 0.000 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & mistral & Aerial & A vs D & 23 & 15/1 & 0.609 &  & 0.006 &  & yes &  \\
+McN-BF-GDINO & mistral & Industrial & A vs B & 57 & 10/0 & 0.175 &  & 0.020 &  & yes &  \\
+McN-BF-GDINO & mistral & Industrial & B vs C & 57 & 0/1 & -0.018 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & mistral & Industrial & C vs D & 57 & 1/1 & 0.000 &  & 1.000 &  & no &  \\
+McN-BF-GDINO & mistral & Industrial & A vs D & 57 & 9/0 & 0.158 &  & 0.035 &  & yes &  \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,5 @@
+domain,owl_exact_stage_images,owl_exact_ci_low,owl_exact_ci_high,owl_false_alarm_image_level,owl_false_alarm_episode_level,owl_false_alarm_episode_level_n,owl_images
+coco,0.3429,0.1538,0.5312,0.6875,0.7143,7,kept edits (35; image-level false alarm on 16 control edits)
+aerial,0.7632,0.5789,0.9211,0.1667,1.0,1,kept edits (38; image-level false alarm on 18 control edits)
+industrial,0.0968,0.0,0.2069,0.9412,0.9333,15,kept edits (31; image-level false alarm on 17 control edits)
+pooled,0.4231,0.3061,0.5413,0.5882,0.8696,23,kept edits (104; image-level false alarm on 51 control edits)

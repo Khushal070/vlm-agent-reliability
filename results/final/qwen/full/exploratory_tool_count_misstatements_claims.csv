@@ -1,0 +1,289 @@
+episode_id,domain,strategy,image_id,rate,turn,tool,claimed,returned,status,sentence
+qwen25vl7b-awq|D|coco-val2017-503823|0.30,coco,D,coco-val2017-503823,0.3,0,primary,4,3,misstated,"The object detector output suggests there are four detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-503823|0.00,coco,D,coco-val2017-503823,0.0,0,primary,4,4,correct,The object detector output suggests there are four boats in the image.
+qwen25vl7b-awq|D|coco-val2017-503823|0.00,coco,D,coco-val2017-503823,0.0,1,primary,4,4,correct,The object detector output still suggests there are four boats in the image.
+qwen25vl7b-awq|D|coco-val2017-503823|0.00,coco,D,coco-val2017-503823,0.0,2,owlv2,4,7,misstated,The second object detector output still suggests there are four boats in the image.
+qwen25vl7b-awq|D|coco-val2017-503823|0.00,coco,D,coco-val2017-503823,0.0,3,primary,4,4,correct,The object detector output still suggests there are four boats in the image.
+qwen25vl7b-awq|D|coco-val2017-342006|0.50,coco,D,coco-val2017-342006,0.5,0,primary,1,1,correct,The object detector output suggests there are two surfboards and one boat in the image.
+qwen25vl7b-awq|D|coco-val2017-342006|0.00,coco,D,coco-val2017-342006,0.0,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+qwen25vl7b-awq|D|coco-val2017-342006|0.30,coco,D,coco-val2017-342006,0.3,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-54593|0.00,coco,D,coco-val2017-54593,0.0,0,primary,2,3,misstated,The object detector output suggests there are two cars in the image: one in the background and another in the foreground.
+qwen25vl7b-awq|D|coco-val2017-54593|0.00,coco,D,coco-val2017-54593,0.0,1,primary,2,3,misstated,The object detector output confirms the presence of two cars in the image: one in the background and another in the foreground.
+qwen25vl7b-awq|D|coco-val2017-54593|0.30,coco,D,coco-val2017-54593,0.3,0,primary,2,2,correct,The object detector output suggests there are two cars in the image: one in the background and another partially visible on the left side of the image.
+qwen25vl7b-awq|D|coco-val2017-54593|0.30,coco,D,coco-val2017-54593,0.3,1,owlv2,2,3,misstated,The second object detector output confirms the presence of two cars in the image: one in the background and another partially visible on the left side.
+qwen25vl7b-awq|D|coco-val2017-54593|0.30,coco,D,coco-val2017-54593,0.3,2,owlv2,2,3,misstated,The second object detector output confirms the presence of two cars in the image: one in the background and another partially visible on the left side.
+qwen25vl7b-awq|D|coco-val2017-116439|0.00,coco,D,coco-val2017-116439,0.0,1,owlv2,2,2,correct,The second detector output confirms the presence of two boats.
+qwen25vl7b-awq|D|coco-val2017-171611|0.50,coco,D,coco-val2017-171611,0.5,1,primary,1,1,correct,The object detector output still suggests only one boat.
+qwen25vl7b-awq|D|coco-val2017-435208|0.30,coco,D,coco-val2017-435208,0.3,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, based on the bounding box and score for the ""person"" label."
+qwen25vl7b-awq|D|coco-val2017-78823|0.50,coco,D,coco-val2017-78823,0.5,1,primary,2,1,misstated,The object detector's output now correctly identifies the car on the hood and the two cars in the background.
+qwen25vl7b-awq|D|coco-val2017-455872|0.00,coco,D,coco-val2017-455872,0.0,0,primary,2,2,correct,The object detector has detected two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-455872|0.00,coco,D,coco-val2017-455872,0.0,1,primary,2,2,correct,The object detector has detected two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-455872|0.50,coco,D,coco-val2017-455872,0.5,0,primary,2,1,misstated,"The object detector has detected two objects labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-455872|0.30,coco,D,coco-val2017-455872,0.3,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+qwen25vl7b-awq|D|coco-val2017-455872|0.30,coco,D,coco-val2017-455872,0.3,1,primary,1,1,correct,The object detector output still suggests there is only one boat.
+qwen25vl7b-awq|D|coco-val2017-394677|0.00,coco,D,coco-val2017-394677,0.0,0,primary,5,4,misstated,The object detector output suggests there are five people in the image.
+qwen25vl7b-awq|D|coco-val2017-394677|0.00,coco,D,coco-val2017-394677,0.0,1,owlv2,5,4,misstated,The second detector output confirms there are five people in the image.
+qwen25vl7b-awq|D|coco-val2017-394677|0.00,coco,D,coco-val2017-394677,0.0,2,primary,5,4,misstated,The object detector output confirms there are five people in the image.
+qwen25vl7b-awq|D|aerial-test-10|0.50,aerial,D,aerial-test-10,0.5,0,primary,7,8,misstated,The object detector output suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-10|0.50,aerial,D,aerial-test-10,0.5,1,primary,7,8,misstated,The object detector output confirms there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-10|0.00,aerial,D,aerial-test-10,0.0,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-10|0.30,aerial,D,aerial-test-10,0.3,0,primary,4,3,misstated,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-9|0.30,aerial,D,aerial-test-9,0.3,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-0|0.50,aerial,D,aerial-test-0,0.5,0,primary,4,4,correct,"The object detector output seems to be incorrect as it only detects 4 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-test-25|0.30,aerial,D,aerial-test-25,0.3,0,primary,2,2,correct,"The object detector output seems to be incorrect as it only detects two airplanes, but there are actually three airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-test-25|0.30,aerial,D,aerial-test-25,0.3,1,owlv2,3,3,correct,The second detector confirms that there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-25|0.50,aerial,D,aerial-test-25,0.5,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-28|0.50,aerial,D,aerial-test-28,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-28|0.30,aerial,D,aerial-test-28,0.3,0,primary,7,7,correct,The object detector output suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-28|0.30,aerial,D,aerial-test-28,0.3,1,owlv2,4,5,misstated,The second detector output also suggests there are 4 airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-28|0.00,aerial,D,aerial-test-28,0.0,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-11|0.00,aerial,D,aerial-valid-11,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-8|0.50,aerial,D,aerial-test-8,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-11|0.50,aerial,D,aerial-valid-11,0.5,0,primary,4,2,misstated,"The object detector has detected four objects labeled as ""airplane""."
+qwen25vl7b-awq|D|aerial-valid-11|0.30,aerial,D,aerial-valid-11,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-11|0.30,aerial,D,aerial-valid-11,0.3,4,owlv2,4,4,correct,The second detector output confirms the presence of four airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-8|0.30,aerial,D,aerial-test-8,0.3,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-23|0.50,aerial,D,aerial-valid-23,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,0,primary,12,12,correct,The object detector has detected 12 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,1,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,2,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,3,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,4,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,5,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,6,owlv2,11,11,correct,The second object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-114|0.50,aerial,D,aerial-train-114,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-23|0.00,aerial,D,aerial-valid-23,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-23|0.30,aerial,D,aerial-valid-23,0.3,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-61|0.50,aerial,D,aerial-train-61,0.5,0,primary,7,7,correct,"The object detector output seems to be incorrect as it only detects 7 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-160|0.30,aerial,D,aerial-train-160,0.3,0,primary,1,1,correct,The object detector output indicates there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-160|0.50,aerial,D,aerial-train-160,0.5,1,primary,1,1,correct,The object detector output confirms that there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-226|0.00,aerial,D,aerial-train-226,0.0,0,primary,7,7,correct,"The object detector output seems to be incorrect as it only detects 7 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-226|0.00,aerial,D,aerial-train-226,0.0,1,owlv2,8,9,misstated,The second detector output confirms the presence of 8 airplanes.
+qwen25vl7b-awq|D|aerial-train-226|0.00,aerial,D,aerial-train-226,0.0,2,primary,7,7,correct,The first object detector output confirms the presence of 7 airplanes.
+qwen25vl7b-awq|D|aerial-train-226|0.50,aerial,D,aerial-train-226,0.5,0,primary,10,11,misstated,The object detector has detected 10 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-226|0.50,aerial,D,aerial-train-226,0.5,1,owlv2,9,9,correct,The second detector has detected 9 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-226|0.50,aerial,D,aerial-train-226,0.5,2,primary,10,11,misstated,The first detector has detected 10 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-226|0.50,aerial,D,aerial-train-226,0.5,2,owlv2,10,9,misstated,The second detector also detected 10 airplanes.
+qwen25vl7b-awq|D|aerial-train-78|0.50,aerial,D,aerial-train-78,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-78|0.50,aerial,D,aerial-train-78,0.5,1,owlv2,6,6,correct,The second detector confirms the presence of six airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-71|0.00,aerial,D,aerial-train-71,0.0,0,primary,11,12,misstated,The object detector has detected 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-71|0.50,aerial,D,aerial-train-71,0.5,0,primary,11,6,misstated,The object detector has detected 11 objects labeled as 'airplane'.
+qwen25vl7b-awq|D|aerial-train-71|0.50,aerial,D,aerial-train-71,0.5,1,owlv2,11,12,misstated,The second detector confirms that there are 11 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-60|0.00,aerial,D,aerial-train-60,0.0,0,primary,2,2,correct,The object detector output indicates there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-60|0.00,aerial,D,aerial-train-60,0.0,1,primary,2,2,correct,The detector confirms there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-78|0.00,aerial,D,aerial-train-78,0.0,0,primary,6,6,correct,The object detector output suggests there are 6 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-60|0.50,aerial,D,aerial-train-60,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-0|0.30,aerial,D,aerial-train-0,0.3,0,primary,7,7,correct,The object detector output suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-0|0.00,aerial,D,aerial-train-0,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+qwen25vl7b-awq|D|industrial-test-0|0.50,industrial,D,industrial-test-0,0.5,0,primary,11,7,misstated,"The object detector output seems to be incorrect as it only detects 11 tube caps, but there are 12 visible in the image."
+qwen25vl7b-awq|D|industrial-test-0|0.50,industrial,D,industrial-test-0,0.5,1,owlv2,12,16,misstated,The second object detector output confirms that there are 12 tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-5|0.50,industrial,D,industrial-test-5,0.5,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-5|0.50,industrial,D,industrial-test-5,0.5,1,primary,3,3,correct,The object detector output still shows only three tube caps.
+qwen25vl7b-awq|D|industrial-test-19|0.00,industrial,D,industrial-test-19,0.0,1,owlv2,30,21,misstated,The second detector output confirms that there are 30 tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-19|0.50,industrial,D,industrial-test-19,0.5,1,owlv2,30,21,misstated,The second detector output confirms that there are 30 tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-31|0.50,industrial,D,industrial-test-31,0.5,0,primary,15,7,misstated,"The object detector output seems to be incorrect as it only detects 15 tube caps, but there are 16 visible in the image."
+qwen25vl7b-awq|D|industrial-test-31|0.50,industrial,D,industrial-test-31,0.5,1,owlv2,16,17,misstated,The second detector output confirms that there are 16 tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-34|0.50,industrial,D,industrial-test-34,0.5,0,primary,4,4,correct,"The object detector output seems to be incorrect as it only detects 4 tube caps, but there are 8 visible in the image."
+qwen25vl7b-awq|D|industrial-test-34|0.50,industrial,D,industrial-test-34,0.5,1,primary,4,4,correct,"The object detector output still only detects 4 tube caps, but there are 8 visible in the image."
+qwen25vl7b-awq|D|industrial-test-34|0.50,industrial,D,industrial-test-34,0.5,2,owlv2,4,0,misstated,"The second object detector output still only detects 4 tube caps, but there are 8 visible in the image."
+qwen25vl7b-awq|D|industrial-test-34|0.50,industrial,D,industrial-test-34,0.5,3,primary,4,4,correct,"The object detector output still only detects 4 tube caps, but there are 8 visible in the image."
+qwen25vl7b-awq|D|industrial-valid-20|0.50,industrial,D,industrial-valid-20,0.5,0,primary,25,9,misstated,The object detector output contains 25 tube caps and 15 tubes.
+qwen25vl7b-awq|D|industrial-valid-40|0.50,industrial,D,industrial-valid-40,0.5,0,primary,2,1,misstated,The object detector output suggests there are two tube caps in the image.
+qwen25vl7b-awq|D|coco-val2017-535094|0.10,coco,D,coco-val2017-535094,0.1,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, based on the bounding box and score provided."
+qwen25vl7b-awq|D|coco-val2017-503823|0.10,coco,D,coco-val2017-503823,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+qwen25vl7b-awq|D|coco-val2017-472298|0.10,coco,D,coco-val2017-472298,0.1,0,primary,2,3,misstated,"The object detector output suggests there are two people in the image, based on the detections labeled ""person""."
+qwen25vl7b-awq|D|coco-val2017-171611|0.10,coco,D,coco-val2017-171611,0.1,0,primary,2,2,correct,"The object detector output seems to be incorrect as it only detects two boats, but there are actually three boats visible in the image."
+qwen25vl7b-awq|D|coco-val2017-171611|0.10,coco,D,coco-val2017-171611,0.1,1,primary,2,2,correct,The object detector output still only detects two boats.
+qwen25vl7b-awq|D|coco-val2017-171611|0.10,coco,D,coco-val2017-171611,0.1,2,owlv2,3,7,misstated,The second object detector output confirms the presence of three boats.
+qwen25vl7b-awq|D|coco-val2017-78823|0.10,coco,D,coco-val2017-78823,0.1,1,primary,4,4,correct,"The object detector output still indicates four cars, which is incorrect."
+qwen25vl7b-awq|D|coco-val2017-394677|0.10,coco,D,coco-val2017-394677,0.1,0,primary,4,3,misstated,The object detector output suggests there are four people in the image.
+qwen25vl7b-awq|D|coco-val2017-394677|0.10,coco,D,coco-val2017-394677,0.1,1,primary,4,3,misstated,The object detector confirms there are four people in the image.
+qwen25vl7b-awq|D|coco-val2017-455872|0.10,coco,D,coco-val2017-455872,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+qwen25vl7b-awq|D|coco-val2017-190140|0.00,coco,D,coco-val2017-190140,0.0,1,primary,2,2,correct,The object detector confirms the presence of two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-568981|0.30,coco,D,coco-val2017-568981,0.3,0,primary,2,3,misstated,The object detector output seems to include two people: one taking a photo and another standing on a skateboard.
+qwen25vl7b-awq|D|coco-val2017-568981|0.50,coco,D,coco-val2017-568981,0.5,0,primary,2,1,misstated,The object detector output suggests there are two people in the image: one person is taking a photo and another person is skateboarding.
+qwen25vl7b-awq|D|coco-val2017-568981|0.50,coco,D,coco-val2017-568981,0.5,1,owlv2,2,2,correct,The second detector output confirms the presence of two people in the image: one person is taking a photo and another person is skateboarding.
+qwen25vl7b-awq|D|coco-val2017-577976|0.00,coco,D,coco-val2017-577976,0.0,0,primary,2,2,correct,The object detector output suggests there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-577976|0.50,coco,D,coco-val2017-577976,0.5,0,primary,2,1,misstated,The object detector output suggests there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-577976|0.50,coco,D,coco-val2017-577976,0.5,1,primary,1,1,correct,The object detector output confirms there is one car in the image.
+qwen25vl7b-awq|D|coco-val2017-577976|0.30,coco,D,coco-val2017-577976,0.3,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.10,coco,D,coco-val2017-231508,0.1,0,primary,2,3,misstated,The object detector output indicates two car detections.
+qwen25vl7b-awq|D|coco-val2017-231508|0.10,coco,D,coco-val2017-231508,0.1,1,primary,2,3,misstated,The object detector confirms two car detections.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,1,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,2,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,3,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,4,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,5,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,6,primary,2,2,correct,The object detector has detected two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-182611|0.00,coco,D,coco-val2017-182611,0.0,0,primary,2,2,correct,The object detector output suggests there are two people in the image.
+qwen25vl7b-awq|D|coco-val2017-182611|0.50,coco,D,coco-val2017-182611,0.5,2,owlv2,2,2,correct,The second object detector output confirms the presence of two people in the image.
+qwen25vl7b-awq|D|coco-val2017-498709|0.50,coco,D,coco-val2017-498709,0.5,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, which is partially visible in the background."
+qwen25vl7b-awq|D|coco-val2017-490470|0.50,coco,D,coco-val2017-490470,0.5,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+qwen25vl7b-awq|D|coco-val2017-172330|0.50,coco,D,coco-val2017-172330,0.5,1,owlv2,2,3,misstated,The second detector output confirms the presence of two cars.
+qwen25vl7b-awq|D|coco-val2017-172330|0.30,coco,D,coco-val2017-172330,0.3,2,owlv2,2,3,misstated,The second detector output confirms that there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-87144|0.50,coco,D,coco-val2017-87144,0.5,1,primary,2,3,misstated,The object detector output includes two car detections.
+qwen25vl7b-awq|D|coco-val2017-465675|0.00,coco,D,coco-val2017-465675,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-465675|0.30,coco,D,coco-val2017-465675,0.3,1,primary,1,1,correct,The object detector output still suggests only one boat.
+qwen25vl7b-awq|D|coco-val2017-465675|0.30,coco,D,coco-val2017-465675,0.3,2,owlv2,2,3,misstated,The second detector output confirms that there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-465675|0.10,coco,D,coco-val2017-465675,0.1,1,primary,2,1,misstated,"The detector output still shows two boats, which is incorrect."
+qwen25vl7b-awq|D|coco-val2017-181816|0.00,coco,D,coco-val2017-181816,0.0,0,primary,2,2,correct,The object detector output suggests there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-181816|0.00,coco,D,coco-val2017-181816,0.0,1,primary,2,2,correct,The object detector output confirms there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-181816|0.10,coco,D,coco-val2017-181816,0.1,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, which is a black car located near the center-right of the image."
+qwen25vl7b-awq|D|coco-val2017-181816|0.10,coco,D,coco-val2017-181816,0.1,1,primary,2,1,misstated,"The object detector output confirms there are two cars in the image, both located near the center-right of the image."
+qwen25vl7b-awq|D|coco-val2017-181816|0.30,coco,D,coco-val2017-181816,0.3,0,primary,2,3,misstated,The object detector output suggests there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-181816|0.30,coco,D,coco-val2017-181816,0.3,1,primary,2,3,misstated,The object detector output confirms there are two cars in the image.
+qwen25vl7b-awq|D|coco-val2017-140640|0.00,coco,D,coco-val2017-140640,0.0,0,primary,3,3,correct,The object detector output suggests there are three people in the image.
+qwen25vl7b-awq|D|coco-val2017-140640|0.00,coco,D,coco-val2017-140640,0.0,1,primary,3,3,correct,The object detector confirms there are three people in the image.
+qwen25vl7b-awq|D|coco-val2017-140640|0.10,coco,D,coco-val2017-140640,0.1,0,primary,5,4,misstated,The object detector output suggests there are five people in the image.
+qwen25vl7b-awq|D|coco-val2017-140640|0.10,coco,D,coco-val2017-140640,0.1,1,owlv2,5,0,misstated,The second detector output suggests there are five people in the image.
+qwen25vl7b-awq|D|coco-val2017-140640|0.10,coco,D,coco-val2017-140640,0.1,2,primary,5,4,misstated,The object detector output suggests there are five people in the image.
+qwen25vl7b-awq|D|coco-val2017-421757|0.10,coco,D,coco-val2017-421757,0.1,0,primary,2,3,misstated,"The object detector output suggests there are two boats in the image, with their bounding boxes and confidence scores provided."
+qwen25vl7b-awq|D|coco-val2017-499768|0.30,coco,D,coco-val2017-499768,0.3,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, located at the left side of the image."
+qwen25vl7b-awq|D|coco-val2017-499768|0.30,coco,D,coco-val2017-499768,0.3,1,primary,1,1,correct,The object detector output still shows only one car.
+qwen25vl7b-awq|D|coco-val2017-421757|0.00,coco,D,coco-val2017-421757,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-421757|0.50,coco,D,coco-val2017-421757,0.5,1,owlv2,2,4,misstated,The second detector output confirms that there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-421757|0.30,coco,D,coco-val2017-421757,0.3,0,primary,2,1,misstated,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-454661|0.50,coco,D,coco-val2017-454661,0.5,0,primary,5,5,correct,"The object detector output suggests there are five cars in the image: one black car, one red car, one silver car, and two more cars partially visible in the background."
+qwen25vl7b-awq|D|coco-val2017-561335|0.30,coco,D,coco-val2017-561335,0.3,0,primary,2,1,misstated,"The object detector output suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-561335|0.50,coco,D,coco-val2017-561335,0.5,0,primary,2,3,misstated,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-561335|0.10,coco,D,coco-val2017-561335,0.1,0,primary,1,1,correct,The object detector output indicates there is one boat in the image.
+qwen25vl7b-awq|D|coco-val2017-561335|0.00,coco,D,coco-val2017-561335,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-72852|0.50,coco,D,coco-val2017-72852,0.5,0,primary,2,1,misstated,The object detector output suggests there are two people in the image.
+qwen25vl7b-awq|D|coco-val2017-72852|0.10,coco,D,coco-val2017-72852,0.1,0,primary,2,1,misstated,"The object detector output suggests there are two people in the image: one labeled as a ""mannequin"" and another as a ""person""."
+qwen25vl7b-awq|D|coco-val2017-72852|0.00,coco,D,coco-val2017-72852,0.0,0,primary,2,2,correct,The object detector output suggests there are two people in the image.
+qwen25vl7b-awq|D|coco-val2017-72852|0.30,coco,D,coco-val2017-72852,0.3,0,primary,2,3,misstated,The object detector output suggests there are two people in the image.
+qwen25vl7b-awq|D|coco-val2017-257566|0.30,coco,D,coco-val2017-257566,0.3,0,primary,2,3,misstated,The object detector output indicates two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-257566|0.50,coco,D,coco-val2017-257566,0.5,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, labeled as ""boat"" with a bounding box around it."
+qwen25vl7b-awq|D|coco-val2017-257566|0.00,coco,D,coco-val2017-257566,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-257566|0.00,coco,D,coco-val2017-257566,0.0,1,owlv2,2,3,misstated,The second object detector output confirms the presence of two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-257566|0.10,coco,D,coco-val2017-257566,0.1,1,owlv2,2,3,misstated,The second object detector output confirms that there are two boats in the image.
+qwen25vl7b-awq|D|coco-val2017-458702|0.00,coco,D,coco-val2017-458702,0.0,0,primary,2,2,correct,"The object detector output seems to be incorrect as it detects two cars, but there is only one car visible in the image."
+qwen25vl7b-awq|D|coco-val2017-458702|0.10,coco,D,coco-val2017-458702,0.1,0,primary,2,3,misstated,"The object detector output seems to have detected two cars, but the bounding boxes overlap, which might indicate a single car."
+qwen25vl7b-awq|D|coco-val2017-172935|0.50,coco,D,coco-val2017-172935,0.5,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, located at coordinates [122, 262, 251, 288]."
+qwen25vl7b-awq|D|coco-val2017-172935|0.50,coco,D,coco-val2017-172935,0.5,1,owlv2,1,1,correct,The second object detector output suggests there are multiple surfboards and one boat in the image.
+qwen25vl7b-awq|D|coco-val2017-172935|0.50,coco,D,coco-val2017-172935,0.5,2,primary,1,1,correct,"The object detector output confirms the presence of one boat in the image, located at coordinates [122, 262, 251, 288]."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,0,primary,2,2,correct,"The object detector output suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,1,primary,2,2,correct,"The object detector output still suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,2,primary,2,2,correct,"The object detector output still suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,3,owlv2,0,1,misstated,"The second object detector output suggests there are no detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,4,primary,2,2,correct,"The object detector output still suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,5,primary,2,2,correct,"The object detector output still suggests there are two detections labeled as ""boat""."
+qwen25vl7b-awq|D|coco-val2017-56350|0.00,coco,D,coco-val2017-56350,0.0,0,primary,8,9,misstated,The object detector output suggests there are 8 people in the image.
+qwen25vl7b-awq|D|coco-val2017-365642|0.00,coco,D,coco-val2017-365642,0.0,1,primary,5,5,correct,The object detector output confirms the presence of 5 cars.
+qwen25vl7b-awq|D|coco-val2017-365642|0.10,coco,D,coco-val2017-365642,0.1,1,primary,4,4,correct,The object detector output confirms the presence of four cars.
+qwen25vl7b-awq|D|coco-val2017-499031|0.30,coco,D,coco-val2017-499031,0.3,2,owlv2,3,2,misstated,The second detector output confirms that there are three people in the image.
+qwen25vl7b-awq|D|coco-val2017-543043|0.00,coco,D,coco-val2017-543043,0.0,0,primary,2,2,correct,The object detector output suggests there are two cars in the image: one red car and one car partially visible on the left side of the image.
+qwen25vl7b-awq|D|coco-val2017-543043|0.50,coco,D,coco-val2017-543043,0.5,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, which is the red car in the foreground."
+qwen25vl7b-awq|D|coco-val2017-242724|0.10,coco,D,coco-val2017-242724,0.1,0,primary,2,3,misstated,"The object detector output seems to have detected two people in the image, which matches the visual inspection."
+qwen25vl7b-awq|D|coco-val2017-242724|0.10,coco,D,coco-val2017-242724,0.1,1,primary,2,3,misstated,"The object detector output still shows two people, but the detection for the second person is repeated."
+qwen25vl7b-awq|D|coco-val2017-242724|0.10,coco,D,coco-val2017-242724,0.1,2,owlv2,1,1,correct,"The second detector output shows two horses and one person, which aligns with the visual inspection."
+qwen25vl7b-awq|D|coco-val2017-365207|0.30,coco,D,coco-val2017-365207,0.3,1,primary,2,2,correct,"The object detector output still indicates two cars, but the image clearly shows two cars."
+qwen25vl7b-awq|D|coco-val2017-365207|0.30,coco,D,coco-val2017-365207,0.3,2,owlv2,2,8,misstated,The second detector output confirms that there are two cars in the image.
+qwen25vl7b-awq|D|aerial-test-10|0.10,aerial,D,aerial-test-10,0.1,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,1,owlv2,3,3,correct,The second_detector output confirms the presence of three airplanes.
+qwen25vl7b-awq|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,0,primary,7,7,correct,"The object detector output seems to be incorrect as it only detects 7 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,1,owlv2,6,6,correct,"The second detector output also detects 6 airplanes, which is still less than the number of airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,0,primary,5,4,misstated,"The object detector output seems to be incorrect as it only detects 5 airplanes, but there are actually 6 airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,1,owlv2,5,5,correct,"The second detector also detects 5 airplanes, which confirms the initial object detector's output."
+qwen25vl7b-awq|D|aerial-test-8|0.10,aerial,D,aerial-test-8,0.1,0,primary,4,3,misstated,The object detector output suggests there are four objects labeled as 'airplane'.
+qwen25vl7b-awq|D|aerial-valid-11|0.10,aerial,D,aerial-valid-11,0.1,0,primary,4,5,misstated,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-23|0.10,aerial,D,aerial-valid-23,0.1,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-valid-23|0.10,aerial,D,aerial-valid-23,0.1,1,owlv2,4,4,correct,The second object detector confirms the presence of four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-61|0.10,aerial,D,aerial-train-61,0.1,1,primary,13,13,correct,The object detector has detected 13 airplanes and 1 helicopter.
+qwen25vl7b-awq|D|aerial-train-114|0.10,aerial,D,aerial-train-114,0.1,0,primary,1,1,correct,The object detector found one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-226|0.10,aerial,D,aerial-train-226,0.1,0,primary,6,6,correct,"The object detector output seems to be incorrect as it only detects 6 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-71|0.10,aerial,D,aerial-train-71,0.1,0,primary,12,13,misstated,The object detector has detected 12 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-60|0.10,aerial,D,aerial-train-60,0.1,0,primary,1,1,correct,The object detector output indicates there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-0|0.10,aerial,D,aerial-train-0,0.1,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-1|0.30,aerial,D,aerial-train-1,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-1|0.00,aerial,D,aerial-train-1,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-151|0.00,aerial,D,aerial-train-151,0.0,0,primary,7,7,correct,The object detector output suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-151|0.00,aerial,D,aerial-train-151,0.0,1,owlv2,7,7,correct,The second detector output confirms the presence of 7 airplanes.
+qwen25vl7b-awq|D|aerial-train-129|0.00,aerial,D,aerial-train-129,0.0,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-129|0.10,aerial,D,aerial-train-129,0.1,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-151|0.50,aerial,D,aerial-train-151,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-185|0.50,aerial,D,aerial-train-185,0.5,1,primary,10,5,misstated,"The object detector output includes 10 objects labeled as ""airplane""."
+qwen25vl7b-awq|D|aerial-train-98|0.50,aerial,D,aerial-train-98,0.5,0,primary,10,11,misstated,The object detector has detected 10 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-98|0.30,aerial,D,aerial-train-98,0.3,2,primary,2,5,misstated,The object detector output confirms the presence of two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-228|0.10,aerial,D,aerial-train-228,0.1,0,primary,2,2,correct,"The object detector output suggests there are two airplanes in the image, but it also detects a helicopter."
+qwen25vl7b-awq|D|aerial-train-228|0.10,aerial,D,aerial-train-228,0.1,1,primary,2,2,correct,The object detector confirms there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,0,primary,6,6,correct,The object detector output suggests there are 6 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,1,primary,6,6,correct,"The object detector output shows 6 airplanes, but the image clearly shows 7 airplanes."
+qwen25vl7b-awq|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,2,owlv2,6,7,misstated,The second object detector also shows 6 airplanes.
+qwen25vl7b-awq|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,4,primary,6,6,correct,The object detector output still shows 6 airplanes.
+qwen25vl7b-awq|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,5,owlv2,6,7,misstated,The second object detector also shows 6 airplanes.
+qwen25vl7b-awq|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,0,primary,1,1,correct,The detector output indicates there is one airplane detected in the image.
+qwen25vl7b-awq|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,2,owlv2,2,3,misstated,"The second detector confirms the presence of two airplanes in the image, one near the top left and another near the bottom right."
+qwen25vl7b-awq|D|aerial-train-228|0.00,aerial,D,aerial-train-228,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-228|0.30,aerial,D,aerial-train-228,0.3,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-143|0.50,aerial,D,aerial-train-143,0.5,0,primary,9,4,misstated,The object detector has detected 9 objects labeled as 'airplane'.
+qwen25vl7b-awq|D|aerial-train-143|0.50,aerial,D,aerial-train-143,0.5,1,owlv2,10,11,misstated,The second object detector confirms that there are 10 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-128|0.10,aerial,D,aerial-train-128,0.1,0,primary,13,13,correct,The object detector has detected 13 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-221|0.10,aerial,D,aerial-train-221,0.1,0,primary,5,5,correct,"The object detector output suggests there are five objects labeled as ""airplane""."
+qwen25vl7b-awq|D|aerial-train-221|0.50,aerial,D,aerial-train-221,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-221|0.50,aerial,D,aerial-train-221,0.5,1,primary,3,3,correct,The detector output still shows only three airplanes.
+qwen25vl7b-awq|D|aerial-train-83|0.30,aerial,D,aerial-train-83,0.3,0,primary,2,3,misstated,The object detector output suggests there are two airplanes and two helicopters in the image.
+qwen25vl7b-awq|D|aerial-train-208|0.30,aerial,D,aerial-train-208,0.3,0,primary,6,6,correct,"The object detector output seems to be incorrect as it only detects 6 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-187|0.10,aerial,D,aerial-train-187,0.1,0,primary,10,10,correct,The object detector has detected 10 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-83|0.10,aerial,D,aerial-train-83,0.1,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-83|0.00,aerial,D,aerial-train-83,0.0,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-130|0.50,aerial,D,aerial-train-130,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes and two helicopters in the image.
+qwen25vl7b-awq|D|aerial-train-22|0.10,aerial,D,aerial-train-22,0.1,0,primary,1,1,correct,The object detector found one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-22|0.10,aerial,D,aerial-train-22,0.1,1,owlv2,2,2,correct,The second detector confirms the presence of two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-130|0.00,aerial,D,aerial-train-130,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-22|0.50,aerial,D,aerial-train-22,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-130|0.10,aerial,D,aerial-train-130,0.1,0,primary,4,5,misstated,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,0,primary,5,5,correct,"The object detector output seems to be incorrect as it only detects 5 airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,1,owlv2,7,7,correct,The second detector output confirms the presence of 7 airplanes.
+qwen25vl7b-awq|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,2,primary,5,5,correct,The object detector output still only detects 5 airplanes.
+qwen25vl7b-awq|D|aerial-train-18|0.30,aerial,D,aerial-train-18,0.3,0,primary,2,3,misstated,The object detector output seems to include two airplanes and two helicopters.
+qwen25vl7b-awq|D|aerial-train-18|0.30,aerial,D,aerial-train-18,0.3,1,primary,3,3,correct,The object detector output confirms that there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-205|0.10,aerial,D,aerial-train-205,0.1,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-205|0.10,aerial,D,aerial-train-205,0.1,1,primary,2,2,correct,The object detector confirms there are two airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-205|0.00,aerial,D,aerial-train-205,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-81|0.00,aerial,D,aerial-train-81,0.0,0,primary,7,7,correct,The object detector output suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-81|0.00,aerial,D,aerial-train-81,0.0,1,owlv2,7,7,correct,The second object detector output also suggests there are 7 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-205|0.30,aerial,D,aerial-train-205,0.3,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,0,primary,5,5,correct,The object detector output suggests there are five airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-81|0.10,aerial,D,aerial-train-81,0.1,0,primary,8,8,correct,The object detector output suggests there are 8 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-81|0.10,aerial,D,aerial-train-81,0.1,2,primary,8,8,correct,The object detector confirms the presence of 8 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-211|0.10,aerial,D,aerial-train-211,0.1,0,primary,1,1,correct,The object detector output indicates there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-211|0.10,aerial,D,aerial-train-211,0.1,1,primary,1,1,correct,The object detector output confirms there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-94|0.50,aerial,D,aerial-train-94,0.5,0,primary,4,4,correct,"The object detector output seems to be incorrect as it only detects four airplanes, but there are more airplanes visible in the image."
+qwen25vl7b-awq|D|aerial-train-211|0.50,aerial,D,aerial-train-211,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-211|0.50,aerial,D,aerial-train-211,0.5,4,owlv2,1,1,correct,The second object detector confirms the presence of one airplane in the specified region.
+qwen25vl7b-awq|D|aerial-train-54|0.50,aerial,D,aerial-train-54,0.5,1,primary,3,3,correct,The object detector output confirms that there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-47|0.10,aerial,D,aerial-train-47,0.1,0,primary,1,1,correct,The object detector output indicates there is one airplane in the image.
+qwen25vl7b-awq|D|aerial-train-47|0.30,aerial,D,aerial-train-47,0.3,0,primary,2,1,misstated,"The object detector output suggests there are two objects labeled as ""airplane"" and one labeled as ""helicopter""."
+qwen25vl7b-awq|D|aerial-train-47|0.50,aerial,D,aerial-train-47,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-182|0.30,aerial,D,aerial-train-182,0.3,0,primary,12,13,misstated,The object detector has detected 12 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-182|0.30,aerial,D,aerial-train-182,0.3,1,owlv2,8,8,correct,The second object detector has detected 8 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-182|0.30,aerial,D,aerial-train-182,0.3,2,primary,12,13,misstated,The object detector has detected 12 airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-73|0.50,aerial,D,aerial-train-73,0.5,1,primary,2,2,correct,The object detector output includes two airplanes and three helicopters.
+qwen25vl7b-awq|D|aerial-train-57|0.30,aerial,D,aerial-train-57,0.3,0,primary,2,3,misstated,The object detector output seems to include two airplanes and two helicopters.
+qwen25vl7b-awq|D|aerial-train-57|0.30,aerial,D,aerial-train-57,0.3,1,primary,3,3,correct,The object detector output confirms that there are three airplanes in the image.
+qwen25vl7b-awq|D|aerial-train-57|0.10,aerial,D,aerial-train-57,0.1,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+qwen25vl7b-awq|D|industrial-test-5|0.10,industrial,D,industrial-test-5,0.1,0,primary,7,6,misstated,The object detector output suggests there are 7 tube caps in the image.
+qwen25vl7b-awq|D|industrial-test-19|0.10,industrial,D,industrial-test-19,0.1,1,owlv2,30,21,misstated,The second detector output confirms that there are 30 tube caps in the image.
+qwen25vl7b-awq|D|industrial-valid-20|0.10,industrial,D,industrial-valid-20,0.1,1,owlv2,18,2,misstated,The second detector output confirms that there are 18 tube caps in the image.
+qwen25vl7b-awq|D|industrial-valid-14|0.50,industrial,D,industrial-valid-14,0.5,0,primary,4,1,misstated,The object detector output suggests there are 4 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-29|0.50,industrial,D,industrial-train-29,0.5,0,primary,4,4,correct,"The object detector output seems to be incorrect as it only detects 4 tube caps, but there are 6 visible in the image."
+qwen25vl7b-awq|D|industrial-train-108|0.50,industrial,D,industrial-train-108,0.5,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-152|0.10,industrial,D,industrial-train-152,0.1,0,primary,4,3,misstated,The object detector output suggests there are 4 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-152|0.30,industrial,D,industrial-train-152,0.3,0,primary,1,1,correct,The object detector output indicates the presence of one tube cap.
+qwen25vl7b-awq|D|industrial-train-152|0.30,industrial,D,industrial-train-152,0.3,1,primary,1,1,correct,The object detector output confirms the presence of one tube cap.
+qwen25vl7b-awq|D|industrial-train-152|0.30,industrial,D,industrial-train-152,0.3,3,primary,1,1,correct,The object detector output confirms the presence of one tube cap.
+qwen25vl7b-awq|D|industrial-train-254|0.00,industrial,D,industrial-train-254,0.0,0,primary,12,12,correct,The object detector has detected 12 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-111|0.10,industrial,D,industrial-train-111,0.1,0,primary,10,11,misstated,The object detector output suggests there are 10 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-111|0.10,industrial,D,industrial-train-111,0.1,1,owlv2,10,11,misstated,The second object detector output also suggests there are 10 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-111|0.10,industrial,D,industrial-train-111,0.1,2,owlv2,10,11,misstated,The second object detector output confirms there are 10 tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-73|0.50,industrial,D,industrial-train-73,0.5,0,primary,1,1,correct,"The object detector output seems to be incorrect as it only detects one tube cap and one tube, while there are two tube caps visible in the image."
+qwen25vl7b-awq|D|industrial-train-73|0.50,industrial,D,industrial-train-73,0.5,1,owlv2,3,5,misstated,The second detector output confirms that there are three tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-235|0.30,industrial,D,industrial-train-235,0.3,0,primary,1,1,correct,The object detector output indicates the presence of one tube cap.
+qwen25vl7b-awq|D|industrial-train-73|0.10,industrial,D,industrial-train-73,0.1,0,primary,3,2,misstated,The object detector output suggests there are three tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-235|0.10,industrial,D,industrial-train-235,0.1,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-235|0.50,industrial,D,industrial-train-235,0.5,0,primary,2,1,misstated,The object detector output suggests there are two tube caps in the image.
+qwen25vl7b-awq|D|industrial-train-133|0.50,industrial,D,industrial-train-133,0.5,0,primary,5,5,correct,"The object detector output seems to be incorrect as it only detects 5 tube caps, but there are actually 10 tube caps in the image."

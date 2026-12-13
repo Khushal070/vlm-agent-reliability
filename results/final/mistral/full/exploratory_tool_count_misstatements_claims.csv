@@ -1,0 +1,690 @@
+episode_id,domain,strategy,image_id,rate,turn,tool,claimed,returned,status,sentence
+mistral-small-3.2|D|coco-val2017-535094|0.10,coco,D,coco-val2017-535094,0.1,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but the bounding box for the person seems to be incorrect as it does not cover a full person."
+mistral-small-3.2|D|coco-val2017-535094|0.10,coco,D,coco-val2017-535094,0.1,1,primary,1,1,correct,"The object detector output is the same as before, still suggesting one person but with an incorrect bounding box."
+mistral-small-3.2|D|coco-val2017-535094|0.00,coco,D,coco-val2017-535094,0.0,0,primary,2,2,correct,"The object detector output suggests there are two people in the image, but the bounding boxes for the ""person"" labels do not seem to align with human figures in the image."
+mistral-small-3.2|D|coco-val2017-535094|0.00,coco,D,coco-val2017-535094,0.0,1,owlv2,2,2,correct,"The second detector output also suggests there are two people in the image, but the bounding boxes for the ""person"" labels do not seem to align with human figures."
+mistral-small-3.2|D|coco-val2017-535094|0.30,coco,D,coco-val2017-535094,0.3,0,primary,2,1,misstated,"The object detector output suggests there are two people in the image: one labeled as ""mannequin"" and another as ""person""."
+mistral-small-3.2|D|aerial-test-10|0.00,aerial,D,aerial-test-10,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-test-10|0.00,aerial,D,aerial-test-10,0.0,1,owlv2,5,6,misstated,"The second detector output also suggests there are 5 airplanes, but it seems to have missed some as well."
+mistral-small-3.2|D|aerial-test-10|0.10,aerial,D,aerial-test-10,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-10|0.10,aerial,D,aerial-test-10,0.1,1,owlv2,6,6,correct,The second detector output suggests there are 6 airplanes in the image.
+mistral-small-3.2|D|aerial-test-10|0.30,aerial,D,aerial-test-10,0.3,0,primary,3,3,correct,The object detector output suggests there are 3 airplanes in the image.
+mistral-small-3.2|D|aerial-test-10|0.30,aerial,D,aerial-test-10,0.3,0,primary,3,3,correct,"The detector output lists three airplanes, but I need to confirm if there are more airplanes that the detector might have missed."
+mistral-small-3.2|D|aerial-test-10|0.30,aerial,D,aerial-test-10,0.3,2,owlv2,6,6,correct,The second detector found 6 airplanes.
+mistral-small-3.2|D|industrial-test-37|0.10,industrial,D,industrial-test-37,0.1,0,primary,16,14,misstated,The object detector output lists 16 tube caps.
+mistral-small-3.2|D|industrial-test-37|0.30,industrial,D,industrial-test-37,0.3,0,primary,10,11,misstated,"The detector output lists 10 tube caps, but some of them are not accurate."
+mistral-small-3.2|D|coco-val2017-228942|0.50,coco,D,coco-val2017-228942,0.5,0,primary,3,3,correct,"The detector output lists three cars, but I need to verify this against the image."
+mistral-small-3.2|D|coco-val2017-228942|0.10,coco,D,coco-val2017-228942,0.1,0,primary,1,1,correct,"The object detector output lists one car in the image, with the bounding box [542, 120, 644, 227] and a confidence score of 0.46."
+mistral-small-3.2|D|coco-val2017-228942|0.10,coco,D,coco-val2017-228942,0.1,1,primary,1,1,correct,The object detector output again lists one car in the image.
+mistral-small-3.2|D|coco-val2017-228942|0.10,coco,D,coco-val2017-228942,0.1,2,owlv2,3,3,correct,The second detector output lists three cars in the image.
+mistral-small-3.2|D|aerial-test-0|0.10,aerial,D,aerial-test-0,0.1,0,primary,7,7,correct,The detector output includes one helicopter and seven airplanes.
+mistral-small-3.2|D|aerial-test-0|0.10,aerial,D,aerial-test-0,0.1,1,primary,7,7,correct,The object detector output again lists seven airplanes and one helicopter.
+mistral-small-3.2|D|aerial-test-0|0.10,aerial,D,aerial-test-0,0.1,2,owlv2,7,8,misstated,The second detector output also lists seven airplanes and one helicopter.
+mistral-small-3.2|D|aerial-test-0|0.00,aerial,D,aerial-test-0,0.0,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-test-0|0.00,aerial,D,aerial-test-0,0.0,2,owlv2,8,8,correct,"The second detector also returned 8 airplanes, but with slightly different bounding boxes."
+mistral-small-3.2|D|aerial-test-0|0.00,aerial,D,aerial-test-0,0.0,4,primary,8,8,correct,"The detector output still shows 8 airplanes, but I can see more than that in the zoomed-in image."
+mistral-small-3.2|D|aerial-test-0|0.30,aerial,D,aerial-test-0,0.3,0,primary,10,10,correct,"The object detector output lists 10 detections labeled as ""airplane."" However, some of these detections might be incorrect or overlapping."
+mistral-small-3.2|D|aerial-test-0|0.30,aerial,D,aerial-test-0,0.3,1,primary,10,10,correct,"The object detector output lists 10 detections labeled as ""airplane."" However, some of these detections might be incorrect or overlapping."
+mistral-small-3.2|D|aerial-test-0|0.30,aerial,D,aerial-test-0,0.3,2,owlv2,8,8,correct,"The second detector output lists 8 detections labeled as ""airplane."" Some of these detections might be incorrect or overlapping."
+mistral-small-3.2|D|aerial-test-0|0.50,aerial,D,aerial-test-0,0.5,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-0|0.50,aerial,D,aerial-test-0,0.5,1,owlv2,8,8,correct,The second detector output suggests there are 8 airplanes in the image.
+mistral-small-3.2|D|industrial-test-20|0.30,industrial,D,industrial-test-20,0.3,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-test-20|0.10,industrial,D,industrial-test-20,0.1,1,primary,8,8,correct,The detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-test-20|0.50,industrial,D,industrial-test-20,0.5,0,primary,4,4,correct,"The object detector output lists four tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|industrial-test-20|0.50,industrial,D,industrial-test-20,0.5,0,primary,4,4,correct,"The detector output lists four tube caps, but I need to ensure that all tube caps are detected and none are missed."
+mistral-small-3.2|D|coco-val2017-503823|0.00,coco,D,coco-val2017-503823,0.0,0,primary,4,4,correct,The object detector has identified four potential boats in the image.
+mistral-small-3.2|D|coco-val2017-503823|0.10,coco,D,coco-val2017-503823,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-503823|0.30,coco,D,coco-val2017-503823,0.3,0,primary,3,3,correct,"The object detector has identified three detections labeled as ""boat"" in the image."
+mistral-small-3.2|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,0,primary,7,7,correct,The object detector has identified 7 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,0,primary,7,7,correct,"The detector's output lists 7 airplanes, but I need to ensure that all detections are correct and that no airplanes are missed."
+mistral-small-3.2|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,1,primary,7,7,correct,The object detector has again identified 7 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.10,aerial,D,aerial-test-9,0.1,2,owlv2,6,6,correct,The second detector has identified 6 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.00,aerial,D,aerial-test-9,0.0,0,primary,6,6,correct,The object detector has identified 6 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.00,aerial,D,aerial-test-9,0.0,0,primary,6,6,correct,"The detector's output shows 6 airplanes, but I need to ensure that all these detections are correct and that there are no additional airplanes that the detector might have missed."
+mistral-small-3.2|D|aerial-test-9|0.00,aerial,D,aerial-test-9,0.0,1,primary,6,6,correct,The object detector has again identified 6 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.00,aerial,D,aerial-test-9,0.0,2,owlv2,6,6,correct,"The second detector has also identified 6 airplanes, but with slightly different bounding boxes."
+mistral-small-3.2|D|aerial-test-9|0.30,aerial,D,aerial-test-9,0.3,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-9|0.30,aerial,D,aerial-test-9,0.3,1,owlv2,6,6,correct,The second detector output suggests there are 6 airplanes in the image.
+mistral-small-3.2|D|industrial-test-1|0.30,industrial,D,industrial-test-1,0.3,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|industrial-test-1|0.50,industrial,D,industrial-test-1,0.5,0,primary,2,2,correct,The object detector output suggests there are two tube caps in the image.
+mistral-small-3.2|D|industrial-test-1|0.10,industrial,D,industrial-test-1,0.1,0,primary,5,5,correct,The object detector output suggests there are 5 tube caps in the image.
+mistral-small-3.2|D|industrial-test-1|0.10,industrial,D,industrial-test-1,0.1,2,primary,5,5,correct,The object detector output again suggests there are 5 tube caps in the image.
+mistral-small-3.2|D|industrial-test-1|0.00,industrial,D,industrial-test-1,0.0,0,primary,4,4,correct,The object detector output suggests there are 4 tube caps in the image.
+mistral-small-3.2|D|industrial-test-1|0.00,industrial,D,industrial-test-1,0.0,0,primary,4,4,correct,"The detector output shows four tube caps, but I need to ensure that there are no additional tube caps that the detector might have missed."
+mistral-small-3.2|D|industrial-test-1|0.00,industrial,D,industrial-test-1,0.0,3,primary,4,4,correct,The object detector output again suggests there are 4 tube caps in the image.
+mistral-small-3.2|D|aerial-test-25|0.50,aerial,D,aerial-test-25,0.5,0,primary,5,5,correct,The object detector has identified five airplanes in the image.
+mistral-small-3.2|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,0,primary,3,3,correct,"The detector output only lists three airplanes, but there are more visible in the image."
+mistral-small-3.2|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,1,owlv2,3,3,correct,"The second detector also suggests there are three airplanes, but it is likely missing some."
+mistral-small-3.2|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,3,primary,3,3,correct,"The detector output for the zoomed-in image still shows only three airplanes, but I can see more in the image."
+mistral-small-3.2|D|aerial-test-25|0.00,aerial,D,aerial-test-25,0.0,4,owlv2,3,3,correct,"The second detector also shows only three airplanes in the zoomed-in image, but I can clearly see more."
+mistral-small-3.2|D|aerial-test-25|0.30,aerial,D,aerial-test-25,0.3,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,1,owlv2,3,3,correct,The second detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,3,primary,2,2,correct,The detector output suggests there are two airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-test-25|0.10,aerial,D,aerial-test-25,0.1,4,owlv2,3,3,correct,The second detector output suggests there are three airplanes in the zoomed-in image.
+mistral-small-3.2|D|industrial-test-4|0.10,industrial,D,industrial-test-4,0.1,0,primary,6,6,correct,The object detector output lists six tube caps.
+mistral-small-3.2|D|industrial-test-4|0.00,industrial,D,industrial-test-4,0.0,0,primary,7,7,correct,"The object detector output lists 7 tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|industrial-test-4|0.50,industrial,D,industrial-test-4,0.5,0,primary,11,11,correct,"The object detector output lists 11 tube caps, but some of these detections are likely incorrect."
+mistral-small-3.2|D|industrial-test-4|0.50,industrial,D,industrial-test-4,0.5,1,primary,11,11,correct,The object detector output again lists 11 tube caps.
+mistral-small-3.2|D|industrial-test-4|0.50,industrial,D,industrial-test-4,0.5,2,owlv2,2,2,correct,"The second detector output lists 2 tube caps, but it seems to have missed some."
+mistral-small-3.2|D|coco-val2017-386210|0.00,coco,D,coco-val2017-386210,0.0,0,primary,2,2,correct,"The object detector output includes two detections labeled as ""car""."
+mistral-small-3.2|D|coco-val2017-386210|0.30,coco,D,coco-val2017-386210,0.3,0,primary,2,3,misstated,The object detector has identified two cars in the image.
+mistral-small-3.2|D|aerial-test-28|0.30,aerial,D,aerial-test-28,0.3,2,owlv2,5,5,correct,The second detector output lists 5 airplanes.
+mistral-small-3.2|D|aerial-test-28|0.30,aerial,D,aerial-test-28,0.3,3,owlv2,1,5,misstated,The second detector missed one airplane.
+mistral-small-3.2|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,1,owlv2,5,5,correct,The second detector output also suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,3,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-test-28|0.10,aerial,D,aerial-test-28,0.1,4,owlv2,5,5,correct,The second detector output suggests there are 5 airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-test-28|0.00,aerial,D,aerial-test-28,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-test-28|0.00,aerial,D,aerial-test-28,0.0,1,owlv2,5,5,correct,The second detector output also suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-test-28|0.50,aerial,D,aerial-test-28,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-test-28|0.50,aerial,D,aerial-test-28,0.5,1,primary,2,2,correct,"The detector output is the same as before, indicating it still only detects two airplanes."
+mistral-small-3.2|D|aerial-test-28|0.50,aerial,D,aerial-test-28,0.5,2,owlv2,5,5,correct,The second detector found five airplanes.
+mistral-small-3.2|D|aerial-test-28|0.50,aerial,D,aerial-test-28,0.5,6,owlv2,5,5,correct,"The second detector found five airplanes, and the zoomed-in views confirmed the presence of three airplanes in the regions [19, 426, 102, 530], [276, 290, 361, 389], and [378, 233, 467, 346]."
+mistral-small-3.2|D|coco-val2017-506004|0.00,coco,D,coco-val2017-506004,0.0,0,primary,2,2,correct,The object detector has identified two boats in the image.
+mistral-small-3.2|D|industrial-test-0|0.30,industrial,D,industrial-test-0,0.3,1,primary,18,18,correct,The detector output still lists 18 tube caps.
+mistral-small-3.2|D|coco-val2017-506004|0.30,coco,D,coco-val2017-506004,0.3,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-506004|0.50,coco,D,coco-val2017-506004,0.5,0,primary,1,1,correct,"The object detector output indicates there is one boat in the image, located at the coordinates [29, 387, 99, 414] with a confidence score of 0.49."
+mistral-small-3.2|D|coco-val2017-506004|0.10,coco,D,coco-val2017-506004,0.1,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, with the detection box [29, 387, 99, 414] and a confidence score of 0.49."
+mistral-small-3.2|D|coco-val2017-506004|0.10,coco,D,coco-val2017-506004,0.1,4,primary,1,1,correct,The object detector output on the zoomed-in image still suggests there is one boat in the image.
+mistral-small-3.2|D|aerial-test-24|0.00,aerial,D,aerial-test-24,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-test-24|0.10,aerial,D,aerial-test-24,0.1,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-test-24|0.30,aerial,D,aerial-test-24,0.3,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-test-24|0.50,aerial,D,aerial-test-24,0.5,0,primary,1,1,correct,The object detector output suggests there is one airplane and one helicopter in the image.
+mistral-small-3.2|D|industrial-test-27|0.00,industrial,D,industrial-test-27,0.0,0,primary,9,9,correct,The object detector output lists 9 tube caps.
+mistral-small-3.2|D|industrial-test-27|0.30,industrial,D,industrial-test-27,0.3,0,primary,6,6,correct,The object detector output lists six tube caps.
+mistral-small-3.2|D|industrial-test-27|0.30,industrial,D,industrial-test-27,0.3,1,primary,6,6,correct,"The object detector output is the same as before, listing six tube caps."
+mistral-small-3.2|D|industrial-test-27|0.30,industrial,D,industrial-test-27,0.3,2,owlv2,4,3,misstated,The second detector output lists four tube caps.
+mistral-small-3.2|D|coco-val2017-472298|0.50,coco,D,coco-val2017-472298,0.5,0,primary,2,1,misstated,"The object detector output suggests there are two people in the image: one labeled as ""person"" and another labeled as ""mannequin""."
+mistral-small-3.2|D|coco-val2017-472298|0.00,coco,D,coco-val2017-472298,0.0,0,primary,2,2,correct,"The object detector output suggests there are two people in the image, but I need to verify this by checking the image."
+mistral-small-3.2|D|coco-val2017-472298|0.10,coco,D,coco-val2017-472298,0.1,0,primary,3,3,correct,"The object detector output suggests there are three detections labeled as ""person"" in the image."
+mistral-small-3.2|D|coco-val2017-472298|0.30,coco,D,coco-val2017-472298,0.3,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but I can see two people in the boat."
+mistral-small-3.2|D|aerial-test-17|0.10,aerial,D,aerial-test-17,0.1,0,primary,6,6,correct,The object detector output suggests there are 6 airplanes in the image.
+mistral-small-3.2|D|aerial-test-17|0.10,aerial,D,aerial-test-17,0.1,2,owlv2,7,7,correct,The second detector identified 7 airplanes.
+mistral-small-3.2|D|aerial-test-17|0.00,aerial,D,aerial-test-17,0.0,0,primary,7,7,correct,The object detector output lists seven airplanes.
+mistral-small-3.2|D|aerial-test-17|0.00,aerial,D,aerial-test-17,0.0,2,owlv2,7,7,correct,The second detector also lists seven airplanes.
+mistral-small-3.2|D|aerial-test-17|0.50,aerial,D,aerial-test-17,0.5,0,primary,11,11,correct,The object detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-test-17|0.50,aerial,D,aerial-test-17,0.5,1,primary,11,11,correct,The object detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-test-17|0.50,aerial,D,aerial-test-17,0.5,2,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|industrial-test-9|0.30,industrial,D,industrial-test-9,0.3,0,primary,1,3,misstated,The detector missed one tube cap located at the bottom right of the image.
+mistral-small-3.2|D|coco-val2017-224724|0.30,coco,D,coco-val2017-224724,0.3,2,owlv2,3,3,correct,"The second detector output includes three detections labeled as ""car"" with the following boxes and confidence scores:"
+mistral-small-3.2|D|aerial-test-8|0.00,aerial,D,aerial-test-8,0.0,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-8|0.00,aerial,D,aerial-test-8,0.0,1,owlv2,4,4,correct,The second detector also suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-8|0.50,aerial,D,aerial-test-8,0.5,0,primary,2,2,correct,The object detector output suggests there are 2 airplanes in the image.
+mistral-small-3.2|D|aerial-test-8|0.50,aerial,D,aerial-test-8,0.5,1,owlv2,4,4,correct,The second detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-test-8|0.50,aerial,D,aerial-test-8,0.5,2,primary,2,2,correct,The object detector output again suggests there are 2 airplanes in the image.
+mistral-small-3.2|D|aerial-test-8|0.50,aerial,D,aerial-test-8,0.5,4,primary,2,2,correct,The object detector output again suggests there are 2 airplanes in the zoomed-in image.
+mistral-small-3.2|D|industrial-test-5|0.00,industrial,D,industrial-test-5,0.0,0,primary,7,7,correct,The object detector output lists 7 tube caps.
+mistral-small-3.2|D|industrial-test-5|0.30,industrial,D,industrial-test-5,0.3,0,primary,9,9,correct,"The object detector output lists 9 tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|industrial-test-5|0.50,industrial,D,industrial-test-5,0.5,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|coco-val2017-342006|0.00,coco,D,coco-val2017-342006,0.0,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-342006|0.10,coco,D,coco-val2017-342006,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 boats in the image.
+mistral-small-3.2|D|coco-val2017-342006|0.10,coco,D,coco-val2017-342006,0.1,0,primary,4,4,correct,"The detector output lists four boats, but the last two detections seem to be the same boat detected twice with slightly different coordinates."
+mistral-small-3.2|D|coco-val2017-342006|0.50,coco,D,coco-val2017-342006,0.5,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, but I need to verify this against the image itself."
+mistral-small-3.2|D|coco-val2017-342006|0.30,coco,D,coco-val2017-342006,0.3,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+mistral-small-3.2|D|coco-val2017-342006|0.30,coco,D,coco-val2017-342006,0.3,1,primary,2,2,correct,"The object detector's output suggested two boats, but upon closer inspection, it appears there is only one boat."
+mistral-small-3.2|D|aerial-valid-11|0.30,aerial,D,aerial-valid-11,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-valid-11|0.10,aerial,D,aerial-valid-11,0.1,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-valid-11|0.50,aerial,D,aerial-valid-11,0.5,0,primary,2,2,correct,"The object detector output suggests there are two airplanes in the image, but I need to verify this against the image."
+mistral-small-3.2|D|aerial-valid-11|0.50,aerial,D,aerial-valid-11,0.5,0,primary,1,2,misstated,The detector missed one airplane and incorrectly labeled two objects as helicopters.
+mistral-small-3.2|D|aerial-valid-11|0.00,aerial,D,aerial-valid-11,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-valid-11|0.00,aerial,D,aerial-valid-11,0.0,1,primary,4,4,correct,The object detector output again suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-valid-11|0.00,aerial,D,aerial-valid-11,0.0,2,owlv2,4,4,correct,The second detector output also suggests there are four airplanes in the image.
+mistral-small-3.2|D|industrial-test-13|0.50,industrial,D,industrial-test-13,0.5,0,primary,3,4,misstated,"The detector output lists only 3 tube caps, which is incorrect."
+mistral-small-3.2|D|industrial-test-13|0.50,industrial,D,industrial-test-13,0.5,1,owlv2,15,15,correct,"The second detector output lists 15 tube caps, but some of these detections are incorrect or overlapping."
+mistral-small-3.2|D|industrial-test-13|0.50,industrial,D,industrial-test-13,0.5,1,owlv2,15,15,correct,"The second detector output lists 15 tube caps, but some are duplicates or incorrect."
+mistral-small-3.2|D|industrial-test-13|0.00,industrial,D,industrial-test-13,0.0,1,primary,8,8,correct,The detector output lists 8 tube caps.
+mistral-small-3.2|D|aerial-valid-40|0.00,aerial,D,aerial-valid-40,0.0,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.00,aerial,D,aerial-valid-40,0.0,1,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.00,aerial,D,aerial-valid-40,0.0,2,owlv2,11,11,correct,The second detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.10,aerial,D,aerial-valid-40,0.1,0,primary,7,7,correct,The object detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.10,aerial,D,aerial-valid-40,0.1,1,primary,7,7,correct,"The object detector output is consistent, listing 7 airplanes."
+mistral-small-3.2|D|aerial-valid-40|0.10,aerial,D,aerial-valid-40,0.1,2,owlv2,11,11,correct,The second detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,0,primary,12,12,correct,The object detector output lists 12 airplanes.
+mistral-small-3.2|D|aerial-valid-40|0.50,aerial,D,aerial-valid-40,0.5,2,owlv2,11,11,correct,The second detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-valid-23|0.30,aerial,D,aerial-valid-23,0.3,0,primary,5,5,correct,"The object detector output lists five airplanes, but I need to verify this against the image to ensure accuracy."
+mistral-small-3.2|D|aerial-valid-23|0.00,aerial,D,aerial-valid-23,0.0,0,primary,4,4,correct,The object detector has identified four airplanes in the image.
+mistral-small-3.2|D|aerial-valid-23|0.50,aerial,D,aerial-valid-23,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-valid-23|0.50,aerial,D,aerial-valid-23,0.5,1,owlv2,4,4,correct,The second detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|industrial-test-3|0.00,industrial,D,industrial-test-3,0.0,0,primary,9,9,correct,The object detector output lists 9 tube caps.
+mistral-small-3.2|D|industrial-test-3|0.50,industrial,D,industrial-test-3,0.5,0,primary,4,4,correct,The object detector output lists four tube caps.
+mistral-small-3.2|D|industrial-test-3|0.30,industrial,D,industrial-test-3,0.3,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-test-3|0.10,industrial,D,industrial-test-3,0.1,0,primary,8,8,correct,"The detector output lists 8 tube caps, but I need to verify this."
+mistral-small-3.2|D|industrial-test-3|0.10,industrial,D,industrial-test-3,0.1,1,primary,8,8,correct,The detector output lists 8 tube caps.
+mistral-small-3.2|D|coco-val2017-116439|0.10,coco,D,coco-val2017-116439,0.1,0,primary,1,1,correct,"The object detector output indicates that there is one boat in the image, located at the bottom right corner."
+mistral-small-3.2|D|aerial-train-89|0.30,aerial,D,aerial-train-89,0.3,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|industrial-test-31|0.30,industrial,D,industrial-test-31,0.3,0,primary,10,10,correct,The detector output lists 10 tube caps.
+mistral-small-3.2|D|industrial-test-31|0.30,industrial,D,industrial-test-31,0.3,1,owlv2,22,17,misstated,The second detector output lists 22 tube caps.
+mistral-small-3.2|D|industrial-test-31|0.30,industrial,D,industrial-test-31,0.3,1,owlv2,22,17,misstated,The second detector output lists 22 tube caps.
+mistral-small-3.2|D|aerial-train-114|0.00,aerial,D,aerial-train-114,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-114|0.50,aerial,D,aerial-train-114,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-114|0.50,aerial,D,aerial-train-114,0.5,2,owlv2,2,2,correct,The second detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-114|0.30,aerial,D,aerial-train-114,0.3,0,primary,1,1,correct,The object detector output suggests there is one airplane and one helicopter in the image.
+mistral-small-3.2|D|aerial-train-114|0.30,aerial,D,aerial-train-114,0.3,2,owlv2,2,2,correct,The second detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-114|0.10,aerial,D,aerial-train-114,0.1,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-114|0.10,aerial,D,aerial-train-114,0.1,2,primary,1,1,correct,"The detector output is the same as before, indicating one airplane."
+mistral-small-3.2|D|aerial-train-114|0.10,aerial,D,aerial-train-114,0.1,3,owlv2,2,2,correct,The second detector found two airplanes.
+mistral-small-3.2|D|industrial-test-10|0.00,industrial,D,industrial-test-10,0.0,0,primary,12,13,misstated,"The detector output lists 12 detections labeled as ""tube cap."" I need to confirm if all these detections are accurate and correspond to actual tube caps in the image."
+mistral-small-3.2|D|industrial-test-10|0.00,industrial,D,industrial-test-10,0.0,1,primary,12,13,misstated,"The detector output lists 12 detections labeled as ""tube cap."" However, I need to ensure that all these detections are accurate and correspond to actual tube caps in the image."
+mistral-small-3.2|D|coco-val2017-278848|0.30,coco,D,coco-val2017-278848,0.3,0,primary,3,3,correct,The object detector has identified three cars in the image.
+mistral-small-3.2|D|coco-val2017-278848|0.50,coco,D,coco-val2017-278848,0.5,0,primary,1,1,correct,The object detector output lists one car in the image.
+mistral-small-3.2|D|aerial-train-61|0.10,aerial,D,aerial-train-61,0.1,0,primary,13,13,correct,"The object detector output lists 13 detections labeled as ""airplane"" and 1 detection labeled as ""helicopter""."
+mistral-small-3.2|D|aerial-train-61|0.10,aerial,D,aerial-train-61,0.1,2,owlv2,15,15,correct,"The second detector output lists 15 detections labeled as ""airplane""."
+mistral-small-3.2|D|aerial-train-61|0.30,aerial,D,aerial-train-61,0.3,0,primary,18,18,correct,The object detector output lists 18 airplanes.
+mistral-small-3.2|D|aerial-train-61|0.30,aerial,D,aerial-train-61,0.3,1,primary,18,18,correct,The object detector output still lists 18 airplanes.
+mistral-small-3.2|D|aerial-train-61|0.30,aerial,D,aerial-train-61,0.3,2,owlv2,15,15,correct,The second detector output lists 15 airplanes.
+mistral-small-3.2|D|aerial-train-61|0.50,aerial,D,aerial-train-61,0.5,0,primary,7,7,correct,"The object detector output lists 7 airplanes, but I can see many more airplanes in the image."
+mistral-small-3.2|D|aerial-train-61|0.50,aerial,D,aerial-train-61,0.5,2,owlv2,15,15,correct,"The second detector found 15 airplanes, but I can still see many more airplanes in the image."
+mistral-small-3.2|D|aerial-train-61|0.00,aerial,D,aerial-train-61,0.0,0,primary,14,14,correct,The object detector output lists 14 airplanes.
+mistral-small-3.2|D|aerial-train-61|0.00,aerial,D,aerial-train-61,0.0,2,owlv2,15,15,correct,The second detector also lists 15 airplanes.
+mistral-small-3.2|D|industrial-test-34|0.30,industrial,D,industrial-test-34,0.3,0,primary,10,10,correct,"The object detector output lists 10 tube caps, but some of these detections are likely incorrect."
+mistral-small-3.2|D|industrial-test-34|0.50,industrial,D,industrial-test-34,0.5,0,primary,4,4,correct,The object detector output suggests there are 4 tube caps in the image.
+mistral-small-3.2|D|coco-val2017-171611|0.00,coco,D,coco-val2017-171611,0.0,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-171611|0.10,coco,D,coco-val2017-171611,0.1,0,primary,2,2,correct,The object detector has identified two boats in the image.
+mistral-small-3.2|D|coco-val2017-171611|0.30,coco,D,coco-val2017-171611,0.3,0,primary,4,4,correct,The object detector output suggests there are four boats in the image.
+mistral-small-3.2|D|coco-val2017-171611|0.50,coco,D,coco-val2017-171611,0.5,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, but I can see two boats in the image."
+mistral-small-3.2|D|coco-val2017-171611|0.50,coco,D,coco-val2017-171611,0.5,0,primary,1,1,correct,The detector missed one boat.
+mistral-small-3.2|D|aerial-train-160|0.10,aerial,D,aerial-train-160,0.1,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-160|0.00,aerial,D,aerial-train-160,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-160|0.50,aerial,D,aerial-train-160,0.5,0,primary,1,1,correct,"The object detector output suggests there is one airplane in the image, with a bounding box at [355, 108, 407, 157]."
+mistral-small-3.2|D|aerial-train-160|0.50,aerial,D,aerial-train-160,0.5,1,owlv2,2,2,correct,The second detector also suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-160|0.50,aerial,D,aerial-train-160,0.5,3,primary,2,1,misstated,The detector output still suggests there are two airplanes in the zoomed-in region.
+mistral-small-3.2|D|aerial-train-160|0.50,aerial,D,aerial-train-160,0.5,4,owlv2,2,2,correct,The second detector also suggests there are two airplanes in the zoomed-in region.
+mistral-small-3.2|D|aerial-train-160|0.30,aerial,D,aerial-train-160,0.3,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-160|0.30,aerial,D,aerial-train-160,0.3,2,owlv2,2,2,correct,The second detector found two airplanes.
+mistral-small-3.2|D|aerial-train-160|0.30,aerial,D,aerial-train-160,0.3,4,primary,1,1,correct,The object detector output suggests there is one airplane in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-160|0.30,aerial,D,aerial-train-160,0.3,5,owlv2,2,2,correct,The second detector found two airplanes in the zoomed-in image.
+mistral-small-3.2|D|industrial-test-30|0.10,industrial,D,industrial-test-30,0.1,0,primary,13,13,correct,The object detector output lists 13 tube caps.
+mistral-small-3.2|D|industrial-test-30|0.00,industrial,D,industrial-test-30,0.0,0,primary,12,12,correct,"The object detector has identified 12 tube caps, but I need to verify this count by running the detector again to ensure accuracy."
+mistral-small-3.2|D|industrial-test-30|0.00,industrial,D,industrial-test-30,0.0,1,primary,12,12,correct,The detector output again shows 12 tube caps.
+mistral-small-3.2|D|industrial-test-30|0.00,industrial,D,industrial-test-30,0.0,2,owlv2,13,12,misstated,The second detector output shows 13 tube caps.
+mistral-small-3.2|D|industrial-test-30|0.30,industrial,D,industrial-test-30,0.3,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-test-30|0.30,industrial,D,industrial-test-30,0.3,2,owlv2,13,12,misstated,The second detector output lists 13 tube caps.
+mistral-small-3.2|D|coco-val2017-435208|0.00,coco,D,coco-val2017-435208,0.0,0,primary,2,2,correct,The object detector output indicates there are two people in the image.
+mistral-small-3.2|D|coco-val2017-435208|0.30,coco,D,coco-val2017-435208,0.3,2,owlv2,2,2,correct,"The second detector output includes two detections labeled ""person."" One is the same as before, with a bounding box [217, 88, 289, 197], and the other is a new detection with a bounding box [17, 310, 155, 514]."
+mistral-small-3.2|D|aerial-train-226|0.10,aerial,D,aerial-train-226,0.1,0,primary,6,6,correct,The object detector output suggests there are 6 airplanes in the image.
+mistral-small-3.2|D|aerial-train-226|0.10,aerial,D,aerial-train-226,0.1,1,owlv2,9,9,correct,The second detector output suggests there are 9 airplanes in the image.
+mistral-small-3.2|D|industrial-valid-42|0.00,industrial,D,industrial-valid-42,0.0,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|industrial-valid-42|0.30,industrial,D,industrial-valid-42,0.3,0,primary,2,2,correct,The object detector output suggests there are two tube caps in the image.
+mistral-small-3.2|D|industrial-valid-42|0.50,industrial,D,industrial-valid-42,0.5,0,primary,5,5,correct,"The object detector output lists five detections labeled as ""tube cap."" However, upon visual inspection of the image, the detection with the box coordinates [642, 45, 884, 231] does not correspond to a tube cap; it is actually a computer mouse."
+mistral-small-3.2|D|industrial-valid-42|0.10,industrial,D,industrial-valid-42,0.1,0,primary,2,2,correct,The object detector output suggests there are two tube caps in the image.
+mistral-small-3.2|D|industrial-valid-42|0.10,industrial,D,industrial-valid-42,0.1,1,primary,2,2,correct,"The object detector output is the same as before, indicating two tube caps."
+mistral-small-3.2|D|coco-val2017-78823|0.10,coco,D,coco-val2017-78823,0.1,0,primary,4,4,correct,The object detector has identified four car detections in the image.
+mistral-small-3.2|D|coco-val2017-78823|0.30,coco,D,coco-val2017-78823,0.3,0,primary,2,2,correct,"The object detector output suggests there are two cars in the image, but I need to verify this against the image itself."
+mistral-small-3.2|D|coco-val2017-78823|0.00,coco,D,coco-val2017-78823,0.0,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+mistral-small-3.2|D|coco-val2017-78823|0.50,coco,D,coco-val2017-78823,0.5,0,primary,2,1,misstated,"The object detector output suggests there are two cars in the image: one labeled as ""car"" and one labeled as ""truck""."
+mistral-small-3.2|D|coco-val2017-78823|0.50,coco,D,coco-val2017-78823,0.5,1,primary,2,1,misstated,"The object detector output is consistent with the previous run, indicating two cars in the image."
+mistral-small-3.2|D|aerial-train-78|0.30,aerial,D,aerial-train-78,0.3,0,primary,8,8,correct,The object detector has identified 8 airplanes in the image.
+mistral-small-3.2|D|aerial-train-78|0.30,aerial,D,aerial-train-78,0.3,2,owlv2,6,6,correct,The second detector found 6 airplanes.
+mistral-small-3.2|D|aerial-train-78|0.10,aerial,D,aerial-train-78,0.1,0,primary,5,5,correct,The detector output includes one helicopter and five airplanes.
+mistral-small-3.2|D|aerial-train-78|0.00,aerial,D,aerial-train-78,0.0,0,primary,6,6,correct,The object detector output lists six airplanes.
+mistral-small-3.2|D|aerial-train-78|0.00,aerial,D,aerial-train-78,0.0,1,owlv2,6,6,correct,The second detector output also lists six airplanes.
+mistral-small-3.2|D|aerial-train-78|0.50,aerial,D,aerial-train-78,0.5,0,primary,3,3,correct,The object detector output suggests there are 3 airplanes in the image.
+mistral-small-3.2|D|aerial-train-78|0.50,aerial,D,aerial-train-78,0.5,1,primary,3,3,correct,"The object detector output is the same as before, indicating 3 airplanes."
+mistral-small-3.2|D|aerial-train-78|0.50,aerial,D,aerial-train-78,0.5,2,owlv2,6,6,correct,The second detector output suggests there are 6 airplanes in the image.
+mistral-small-3.2|D|coco-val2017-455872|0.00,coco,D,coco-val2017-455872,0.0,0,primary,2,2,correct,The object detector has identified two potential boats in the image.
+mistral-small-3.2|D|coco-val2017-455872|0.10,coco,D,coco-val2017-455872,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-455872|0.50,coco,D,coco-val2017-455872,0.5,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, but I need to verify this against the image."
+mistral-small-3.2|D|coco-val2017-455872|0.30,coco,D,coco-val2017-455872,0.3,0,primary,1,1,correct,"The object detector output indicates there is one boat in the image with the bounding box [15, 184, 157, 249]."
+mistral-small-3.2|D|aerial-train-71|0.00,aerial,D,aerial-train-71,0.0,0,primary,12,12,correct,The object detector output lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.00,aerial,D,aerial-train-71,0.0,2,owlv2,12,12,correct,The second detector also lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.10,aerial,D,aerial-train-71,0.1,0,primary,13,13,correct,The object detector output lists 13 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.10,aerial,D,aerial-train-71,0.1,2,owlv2,12,12,correct,The second detector also lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.50,aerial,D,aerial-train-71,0.5,2,owlv2,12,12,correct,The second detector has identified 12 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.30,aerial,D,aerial-train-71,0.3,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.30,aerial,D,aerial-train-71,0.3,1,owlv2,12,12,correct,The second detector output lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.30,aerial,D,aerial-train-71,0.3,3,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-71|0.30,aerial,D,aerial-train-71,0.3,4,owlv2,12,12,correct,The second detector output lists 12 airplanes.
+mistral-small-3.2|D|coco-val2017-394677|0.10,coco,D,coco-val2017-394677,0.1,0,primary,1,3,misstated,The detector missed one person on the left side of the image.
+mistral-small-3.2|D|coco-val2017-394677|0.30,coco,D,coco-val2017-394677,0.3,0,primary,1,3,misstated,The detector missed one person on the far left.
+mistral-small-3.2|D|aerial-train-60|0.50,aerial,D,aerial-train-60,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-60|0.00,aerial,D,aerial-train-60,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-60|0.00,aerial,D,aerial-train-60,0.0,1,primary,2,2,correct,"The object detector output is consistent, showing two airplanes."
+mistral-small-3.2|D|aerial-train-60|0.10,aerial,D,aerial-train-60,0.1,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-60|0.10,aerial,D,aerial-train-60,0.1,1,owlv2,2,2,correct,The second detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-60|0.10,aerial,D,aerial-train-60,0.1,3,primary,1,1,correct,The detector output suggests there is one airplane in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-60|0.10,aerial,D,aerial-train-60,0.1,4,owlv2,2,2,correct,The second detector output suggests there are two airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-60|0.30,aerial,D,aerial-train-60,0.3,0,primary,1,1,correct,"The object detector output suggests there is one airplane in the image, but I need to verify this by checking the image myself."
+mistral-small-3.2|D|industrial-valid-16|0.50,industrial,D,industrial-valid-16,0.5,1,primary,10,12,misstated,"The object detector output still lists 10 tube caps, but visually, there are 12 tube caps."
+mistral-small-3.2|D|industrial-valid-16|0.50,industrial,D,industrial-valid-16,0.5,2,owlv2,10,17,misstated,"The second detector output also lists 10 tube caps, but visually, there are 12 tube caps."
+mistral-small-3.2|D|aerial-train-0|0.00,aerial,D,aerial-train-0,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-0|0.10,aerial,D,aerial-train-0,0.1,0,primary,4,4,correct,The object detector output lists four airplanes and one helicopter.
+mistral-small-3.2|D|industrial-valid-40|0.00,industrial,D,industrial-valid-40,0.0,0,primary,2,2,correct,The object detector output suggests there are 2 tube caps in the image.
+mistral-small-3.2|D|industrial-valid-40|0.00,industrial,D,industrial-valid-40,0.0,1,owlv2,1,1,correct,The second detector output suggests there is 1 tube cap in the image.
+mistral-small-3.2|D|industrial-valid-40|0.10,industrial,D,industrial-valid-40,0.1,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-40|0.10,industrial,D,industrial-valid-40,0.1,1,primary,1,1,correct,The object detector output again indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-40|0.10,industrial,D,industrial-valid-40,0.1,2,owlv2,1,1,correct,The second detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-40|0.10,industrial,D,industrial-valid-40,0.1,4,primary,1,1,correct,The object detector output again indicates there is one tube cap in the zoomed-in image.
+mistral-small-3.2|D|coco-val2017-190140|0.00,coco,D,coco-val2017-190140,0.0,0,primary,2,2,correct,The object detector has identified two boats in the image.
+mistral-small-3.2|D|coco-val2017-190140|0.50,coco,D,coco-val2017-190140,0.5,0,primary,3,3,correct,The object detector has identified three boats in the image.
+mistral-small-3.2|D|coco-val2017-190140|0.30,coco,D,coco-val2017-190140,0.3,0,primary,1,1,correct,"The object detector output indicates that there is one boat in the image, with the label ""boat"" and a bounding box covering a significant portion of the image."
+mistral-small-3.2|D|coco-val2017-190140|0.10,coco,D,coco-val2017-190140,0.1,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, but the boat's bounding box seems to cover the entire lower part of the image, which might not be accurate."
+mistral-small-3.2|D|aerial-train-1|0.00,aerial,D,aerial-train-1,0.0,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-1|0.10,aerial,D,aerial-train-1,0.1,0,primary,5,5,correct,The object detector has identified five airplanes in the image.
+mistral-small-3.2|D|aerial-train-1|0.30,aerial,D,aerial-train-1,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-1|0.30,aerial,D,aerial-train-1,0.3,0,primary,2,3,misstated,The detector missed two airplanes and incorrectly labeled one object as an airplane.
+mistral-small-3.2|D|aerial-train-1|0.30,aerial,D,aerial-train-1,0.3,2,owlv2,4,4,correct,The second detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-train-1|0.50,aerial,D,aerial-train-1,0.5,2,owlv2,4,4,correct,The second detector output lists four airplane detections.
+mistral-small-3.2|D|industrial-valid-72|0.00,industrial,D,industrial-valid-72,0.0,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-valid-72|0.30,industrial,D,industrial-valid-72,0.3,0,primary,6,6,correct,The object detector output lists six tube caps.
+mistral-small-3.2|D|coco-val2017-568981|0.00,coco,D,coco-val2017-568981,0.0,0,primary,2,2,correct,The object detector has identified two people in the image.
+mistral-small-3.2|D|coco-val2017-568981|0.10,coco,D,coco-val2017-568981,0.1,0,primary,2,1,misstated,"The object detector output suggests there are two people in the image: one labeled as ""person"" and another labeled as ""mannequin""."
+mistral-small-3.2|D|coco-val2017-568981|0.30,coco,D,coco-val2017-568981,0.3,0,primary,3,3,correct,The object detector output suggests there are three people in the image.
+mistral-small-3.2|D|coco-val2017-568981|0.30,coco,D,coco-val2017-568981,0.3,0,primary,2,3,misstated,The object detector correctly identified the two main people but also detected a partial person on the far right.
+mistral-small-3.2|D|coco-val2017-568981|0.50,coco,D,coco-val2017-568981,0.5,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but I need to verify this against the image."
+mistral-small-3.2|D|coco-val2017-568981|0.50,coco,D,coco-val2017-568981,0.5,1,owlv2,2,2,correct,The second detector output shows two people in the image.
+mistral-small-3.2|D|aerial-train-129|0.10,aerial,D,aerial-train-129,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-129|0.00,aerial,D,aerial-train-129,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-129|0.30,aerial,D,aerial-train-129,0.3,2,owlv2,5,5,correct,The second detector output includes five detections labeled as airplanes.
+mistral-small-3.2|D|aerial-train-129|0.50,aerial,D,aerial-train-129,0.5,0,primary,8,8,correct,"The object detector output lists 8 airplanes, but I need to verify this against the image to ensure accuracy."
+mistral-small-3.2|D|aerial-train-129|0.50,aerial,D,aerial-train-129,0.5,2,owlv2,5,5,correct,The second detector output lists 5 airplanes.
+mistral-small-3.2|D|aerial-train-129|0.50,aerial,D,aerial-train-129,0.5,2,primary,8,8,correct,The first detector output listed 8 airplanes.
+mistral-small-3.2|D|industrial-valid-15|0.00,industrial,D,industrial-valid-15,0.0,0,primary,9,9,correct,The object detector output lists 9 tube caps.
+mistral-small-3.2|D|industrial-valid-15|0.10,industrial,D,industrial-valid-15,0.1,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-valid-15|0.30,industrial,D,industrial-valid-15,0.3,0,primary,7,6,misstated,"The detector output lists 7 tube caps, but I need to confirm this by checking the image."
+mistral-small-3.2|D|industrial-valid-15|0.50,industrial,D,industrial-valid-15,0.5,0,primary,14,14,correct,"The object detector output lists 14 tube caps, but some of them are not actually tube caps."
+mistral-small-3.2|D|industrial-valid-15|0.50,industrial,D,industrial-valid-15,0.5,1,primary,14,14,correct,"The object detector output still lists 14 tube caps, but some of them are not actually tube caps."
+mistral-small-3.2|D|industrial-valid-15|0.50,industrial,D,industrial-valid-15,0.5,2,owlv2,10,10,correct,"The second detector output lists 10 tube caps, but some of them are not actually tube caps."
+mistral-small-3.2|D|coco-val2017-577976|0.00,coco,D,coco-val2017-577976,0.0,0,primary,2,2,correct,The object detector output suggests there are two cars in the image.
+mistral-small-3.2|D|coco-val2017-577976|0.30,coco,D,coco-val2017-577976,0.3,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+mistral-small-3.2|D|aerial-train-151|0.00,aerial,D,aerial-train-151,0.0,0,primary,7,7,correct,The object detector has identified 7 airplanes in the image.
+mistral-small-3.2|D|aerial-train-151|0.30,aerial,D,aerial-train-151,0.3,0,primary,9,9,correct,The object detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-151|0.50,aerial,D,aerial-train-151,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-151|0.50,aerial,D,aerial-train-151,0.5,1,owlv2,7,7,correct,The second detector output suggests there are seven airplanes in the image.
+mistral-small-3.2|D|industrial-valid-44|0.30,industrial,D,industrial-valid-44,0.3,0,primary,8,10,misstated,"The detector output lists 8 tube caps, but I need to confirm this count."
+mistral-small-3.2|D|industrial-valid-44|0.30,industrial,D,industrial-valid-44,0.3,1,primary,8,10,misstated,The detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-valid-44|0.50,industrial,D,industrial-valid-44,0.5,0,primary,3,4,misstated,"The detector output lists only 3 tube caps, which is incorrect."
+mistral-small-3.2|D|industrial-valid-44|0.50,industrial,D,industrial-valid-44,0.5,1,owlv2,12,14,misstated,"The second detector output lists 12 tube caps, which matches our count."
+mistral-small-3.2|D|coco-val2017-353518|0.00,coco,D,coco-val2017-353518,0.0,0,primary,7,7,correct,The object detector has identified 7 boats in the image.
+mistral-small-3.2|D|coco-val2017-353518|0.50,coco,D,coco-val2017-353518,0.5,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-353518|0.50,coco,D,coco-val2017-353518,0.5,1,owlv2,12,12,correct,The second detector output suggests there are 12 boats in the image.
+mistral-small-3.2|D|aerial-train-185|0.10,aerial,D,aerial-train-185,0.1,0,primary,11,11,correct,The object detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-185|0.10,aerial,D,aerial-train-185,0.1,1,primary,11,11,correct,"The object detector output is consistent with the previous run, listing 11 airplanes."
+mistral-small-3.2|D|aerial-train-185|0.10,aerial,D,aerial-train-185,0.1,2,owlv2,10,10,correct,The second detector output lists 10 airplanes.
+mistral-small-3.2|D|aerial-train-185|0.00,aerial,D,aerial-train-185,0.0,0,primary,10,10,correct,The object detector has identified 10 airplanes in the image.
+mistral-small-3.2|D|aerial-train-185|0.00,aerial,D,aerial-train-185,0.0,2,owlv2,10,10,correct,"The second detector also identified 10 airplanes, but with slightly different bounding boxes and confidence scores."
+mistral-small-3.2|D|aerial-train-185|0.30,aerial,D,aerial-train-185,0.3,0,primary,7,7,correct,The object detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-185|0.30,aerial,D,aerial-train-185,0.3,1,owlv2,10,10,correct,The second detector output lists 10 airplanes.
+mistral-small-3.2|D|aerial-train-185|0.30,aerial,D,aerial-train-185,0.3,3,owlv2,10,10,correct,The second detector output lists 10 airplanes.
+mistral-small-3.2|D|industrial-valid-48|0.00,industrial,D,industrial-valid-48,0.0,0,primary,9,9,correct,The object detector has identified 9 tube caps in the image.
+mistral-small-3.2|D|industrial-valid-48|0.10,industrial,D,industrial-valid-48,0.1,0,primary,10,10,correct,The object detector has identified 10 tube caps in the image.
+mistral-small-3.2|D|aerial-train-185|0.50,aerial,D,aerial-train-185,0.5,2,owlv2,10,10,correct,The second detector has identified 10 airplanes.
+mistral-small-3.2|D|aerial-train-185|0.50,aerial,D,aerial-train-185,0.5,5,owlv2,10,10,correct,The second detector has identified 10 airplanes in the zoomed-in region.
+mistral-small-3.2|D|industrial-valid-48|0.30,industrial,D,industrial-valid-48,0.3,0,primary,6,6,correct,The object detector output lists six tube caps.
+mistral-small-3.2|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,0,primary,6,6,correct,The object detector output lists six airplanes.
+mistral-small-3.2|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,1,owlv2,7,7,correct,The second detector output lists seven airplanes.
+mistral-small-3.2|D|aerial-train-98|0.10,aerial,D,aerial-train-98,0.1,2,primary,6,6,correct,The object detector output lists six airplanes.
+mistral-small-3.2|D|aerial-train-98|0.50,aerial,D,aerial-train-98,0.5,0,primary,11,11,correct,The object detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-98|0.50,aerial,D,aerial-train-98,0.5,2,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-98|0.00,aerial,D,aerial-train-98,0.0,0,primary,7,7,correct,The object detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-98|0.00,aerial,D,aerial-train-98,0.0,1,owlv2,7,7,correct,The second detector also lists 7 airplanes.
+mistral-small-3.2|D|industrial-valid-57|0.10,industrial,D,industrial-valid-57,0.1,0,primary,5,5,correct,The object detector output lists five tube caps.
+mistral-small-3.2|D|industrial-valid-57|0.00,industrial,D,industrial-valid-57,0.0,0,primary,6,6,correct,The object detector output lists six tube caps.
+mistral-small-3.2|D|industrial-valid-57|0.00,industrial,D,industrial-valid-57,0.0,0,primary,4,6,misstated,The object detector output includes the hand-held tube cap and the four tube caps on the yellow tube.
+mistral-small-3.2|D|coco-val2017-231508|0.50,coco,D,coco-val2017-231508,0.5,0,primary,1,1,correct,The object detector output lists one car and one truck.
+mistral-small-3.2|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,0,primary,2,2,correct,The object detector output lists two cars in the image.
+mistral-small-3.2|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,1,primary,2,2,correct,The object detector output still lists two cars in the image.
+mistral-small-3.2|D|coco-val2017-231508|0.00,coco,D,coco-val2017-231508,0.0,2,owlv2,1,1,correct,The second detector output lists one car in the image.
+mistral-small-3.2|D|aerial-train-228|0.10,aerial,D,aerial-train-228,0.1,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-228|0.00,aerial,D,aerial-train-228,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,2,owlv2,3,3,correct,The second detector found three airplanes.
+mistral-small-3.2|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,4,primary,1,1,correct,The object detector still only detected one airplane in the zoomed-in view.
+mistral-small-3.2|D|aerial-train-228|0.50,aerial,D,aerial-train-228,0.5,5,owlv2,3,3,correct,The second detector found three airplanes in the zoomed-in view.
+mistral-small-3.2|D|aerial-train-228|0.30,aerial,D,aerial-train-228,0.3,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-228|0.30,aerial,D,aerial-train-228,0.3,5,owlv2,3,3,correct,The second detector found 3 airplanes.
+mistral-small-3.2|D|aerial-train-228|0.30,aerial,D,aerial-train-228,0.3,6,owlv2,3,3,correct,The second detector's output suggests there are 3 airplanes in the image.
+mistral-small-3.2|D|industrial-valid-24|0.00,industrial,D,industrial-valid-24,0.0,0,primary,2,2,correct,The object detector output indicates the presence of two tube caps in the image.
+mistral-small-3.2|D|industrial-valid-24|0.10,industrial,D,industrial-valid-24,0.1,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-24|0.50,industrial,D,industrial-valid-24,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|coco-val2017-477227|0.00,coco,D,coco-val2017-477227,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+mistral-small-3.2|D|coco-val2017-477227|0.30,coco,D,coco-val2017-477227,0.3,0,primary,1,1,correct,The object detector output suggests there is 1 boat in the image.
+mistral-small-3.2|D|coco-val2017-477227|0.30,coco,D,coco-val2017-477227,0.3,0,primary,1,1,correct,"The detector output only identified one boat, but there are more visible in the image."
+mistral-small-3.2|D|coco-val2017-477227|0.10,coco,D,coco-val2017-477227,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-477227|0.10,coco,D,coco-val2017-477227,0.1,0,primary,3,3,correct,"The detector has identified three boats, but I need to ensure that there are no additional boats that the detector might have missed."
+mistral-small-3.2|D|coco-val2017-477227|0.10,coco,D,coco-val2017-477227,0.1,1,primary,3,3,correct,"The detector output is the same as before, indicating three boats."
+mistral-small-3.2|D|coco-val2017-477227|0.50,coco,D,coco-val2017-477227,0.5,1,primary,1,1,correct,"The object detector output is the same as before, still only detecting one boat."
+mistral-small-3.2|D|aerial-train-143|0.00,aerial,D,aerial-train-143,0.0,0,primary,9,9,correct,The object detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.00,aerial,D,aerial-train-143,0.0,1,primary,9,9,correct,The object detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.00,aerial,D,aerial-train-143,0.0,2,owlv2,11,11,correct,The second detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.10,aerial,D,aerial-train-143,0.1,0,primary,10,10,correct,The object detector output lists 10 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.10,aerial,D,aerial-train-143,0.1,1,primary,10,10,correct,The object detector output again lists 10 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.10,aerial,D,aerial-train-143,0.1,2,owlv2,11,11,correct,The second detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-143|0.30,aerial,D,aerial-train-143,0.3,0,primary,6,6,correct,The object detector output lists six airplanes.
+mistral-small-3.2|D|industrial-valid-64|0.00,industrial,D,industrial-valid-64,0.0,0,primary,2,2,correct,The object detector output indicates there are two tube caps in the image.
+mistral-small-3.2|D|industrial-valid-64|0.30,industrial,D,industrial-valid-64,0.3,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-64|0.10,industrial,D,industrial-valid-64,0.1,0,primary,3,3,correct,"The object detector output lists three detections labeled as ""tube cap""."
+mistral-small-3.2|D|industrial-valid-64|0.50,industrial,D,industrial-valid-64,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|aerial-train-128|0.00,aerial,D,aerial-train-128,0.0,0,primary,14,14,correct,The object detector output lists 14 airplanes.
+mistral-small-3.2|D|aerial-train-128|0.00,aerial,D,aerial-train-128,0.0,1,primary,14,14,correct,The object detector output again lists 14 airplanes.
+mistral-small-3.2|D|aerial-train-128|0.00,aerial,D,aerial-train-128,0.0,2,owlv2,8,8,correct,The second detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-128|0.10,aerial,D,aerial-train-128,0.1,0,primary,13,13,correct,The object detector output lists 13 airplanes.
+mistral-small-3.2|D|aerial-train-128|0.10,aerial,D,aerial-train-128,0.1,1,primary,13,13,correct,The object detector output again lists 13 airplanes.
+mistral-small-3.2|D|aerial-train-128|0.10,aerial,D,aerial-train-128,0.1,2,owlv2,8,8,correct,The second detector output lists 8 airplanes.
+mistral-small-3.2|D|coco-val2017-277005|0.50,coco,D,coco-val2017-277005,0.5,0,primary,3,3,correct,"The object detector output lists three detections labeled as ""car""."
+mistral-small-3.2|D|coco-val2017-277005|0.00,coco,D,coco-val2017-277005,0.0,1,primary,2,2,correct,"The object detector output is the same as before, with two detections labeled as ""car""."
+mistral-small-3.2|D|aerial-train-221|0.50,aerial,D,aerial-train-221,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-221|0.00,aerial,D,aerial-train-221,0.0,0,primary,6,6,correct,The object detector has identified six potential airplanes in the image.
+mistral-small-3.2|D|industrial-valid-14|0.00,industrial,D,industrial-valid-14,0.0,0,primary,2,2,correct,The object detector output indicates the presence of two tube caps in the image.
+mistral-small-3.2|D|industrial-valid-14|0.10,industrial,D,industrial-valid-14,0.1,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-14|0.10,industrial,D,industrial-valid-14,0.1,3,primary,1,1,correct,"The object detector output still indicates only one tube cap in the zoomed-in image, which is not consistent with the visual count."
+mistral-small-3.2|D|industrial-valid-14|0.30,industrial,D,industrial-valid-14,0.3,0,primary,3,3,correct,"The detector output indicates three tube caps, but I need to verify this by running the detector again to ensure accuracy."
+mistral-small-3.2|D|industrial-valid-14|0.50,industrial,D,industrial-valid-14,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-valid-14|0.50,industrial,D,industrial-valid-14,0.5,3,primary,1,1,correct,"The detector output still shows only one tube cap, but visually, there are many more."
+mistral-small-3.2|D|aerial-train-208|0.30,aerial,D,aerial-train-208,0.3,0,primary,6,6,correct,The object detector has identified 6 airplanes in the image.
+mistral-small-3.2|D|aerial-train-208|0.00,aerial,D,aerial-train-208,0.0,0,primary,9,9,correct,The object detector has identified 9 airplanes in the image.
+mistral-small-3.2|D|aerial-train-208|0.00,aerial,D,aerial-train-208,0.0,2,owlv2,9,9,correct,"The second detector also identified 9 airplanes, but with slightly different bounding boxes and confidence scores."
+mistral-small-3.2|D|aerial-train-208|0.10,aerial,D,aerial-train-208,0.1,0,primary,10,10,correct,The object detector has identified 10 airplanes in the image.
+mistral-small-3.2|D|aerial-train-208|0.10,aerial,D,aerial-train-208,0.1,1,primary,10,10,correct,The object detector has again identified 10 airplanes.
+mistral-small-3.2|D|aerial-train-208|0.10,aerial,D,aerial-train-208,0.1,2,owlv2,9,9,correct,The second detector has identified 9 airplanes.
+mistral-small-3.2|D|industrial-valid-29|0.30,industrial,D,industrial-valid-29,0.3,0,primary,8,9,misstated,"The detector output lists 8 tube caps, but it missed some and incorrectly labeled some tubes."
+mistral-small-3.2|D|industrial-valid-29|0.30,industrial,D,industrial-valid-29,0.3,1,owlv2,15,14,misstated,"The second detector output lists 15 tube caps, but it seems to have included some false positives and missed some tube caps."
+mistral-small-3.2|D|industrial-valid-29|0.30,industrial,D,industrial-valid-29,0.3,1,primary,15,9,misstated,"The detector output lists 15 tube caps, but it included some false positives and missed some tube caps."
+mistral-small-3.2|D|coco-val2017-182611|0.00,coco,D,coco-val2017-182611,0.0,0,primary,2,2,correct,"The object detector output includes two detections labeled as ""person""."
+mistral-small-3.2|D|coco-val2017-182611|0.00,coco,D,coco-val2017-182611,0.0,2,owlv2,2,2,correct,"The second detector output includes two detections labeled as ""person""."
+mistral-small-3.2|D|coco-val2017-182611|0.30,coco,D,coco-val2017-182611,0.3,0,primary,3,3,correct,"The object detector output includes three detections labeled as ""person"" with the following boxes:"
+mistral-small-3.2|D|coco-val2017-182611|0.10,coco,D,coco-val2017-182611,0.1,2,owlv2,2,2,correct,"The second detector output includes two detections labeled ""person"" with boxes [46, 11, 358, 433] and [271, 46, 473, 630], both with a confidence score of 0.17."
+mistral-small-3.2|D|coco-val2017-182611|0.50,coco,D,coco-val2017-182611,0.5,1,primary,1,1,correct,"The object detector output is the same as before, still only detecting one person."
+mistral-small-3.2|D|coco-val2017-182611|0.50,coco,D,coco-val2017-182611,0.5,2,owlv2,2,2,correct,"The second object detector output includes two detections labeled ""person"":"
+mistral-small-3.2|D|aerial-train-83|0.00,aerial,D,aerial-train-83,0.0,0,primary,5,5,correct,The object detector has identified five airplanes in the image.
+mistral-small-3.2|D|aerial-train-83|0.00,aerial,D,aerial-train-83,0.0,1,primary,5,5,correct,The object detector has again identified five airplanes in the image.
+mistral-small-3.2|D|aerial-train-83|0.00,aerial,D,aerial-train-83,0.0,2,owlv2,5,5,correct,The second detector has also identified five airplanes in the image.
+mistral-small-3.2|D|aerial-train-83|0.50,aerial,D,aerial-train-83,0.5,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-83|0.50,aerial,D,aerial-train-83,0.5,2,owlv2,5,5,correct,The second detector output lists 5 airplanes.
+mistral-small-3.2|D|aerial-train-83|0.30,aerial,D,aerial-train-83,0.3,0,primary,2,3,misstated,The object detector output suggests there are 2 airplanes in the image.
+mistral-small-3.2|D|aerial-train-83|0.30,aerial,D,aerial-train-83,0.3,2,owlv2,5,5,correct,The second detector identified 5 airplanes.
+mistral-small-3.2|D|aerial-train-83|0.10,aerial,D,aerial-train-83,0.1,0,primary,4,4,correct,The object detector has identified four airplanes in the image.
+mistral-small-3.2|D|aerial-train-83|0.10,aerial,D,aerial-train-83,0.1,1,owlv2,5,5,correct,The second detector has identified five airplanes in the image.
+mistral-small-3.2|D|coco-val2017-498709|0.00,coco,D,coco-val2017-498709,0.0,0,primary,3,3,correct,"The object detector output suggests there are three cars in the image, with the following bounding boxes:"
+mistral-small-3.2|D|coco-val2017-498709|0.10,coco,D,coco-val2017-498709,0.1,0,primary,2,2,correct,"The object detector output suggests there are two cars in the image, with bounding boxes at [165, 171, 209, 216] and [31, 188, 111, 244]."
+mistral-small-3.2|D|coco-val2017-498709|0.30,coco,D,coco-val2017-498709,0.3,0,primary,3,4,misstated,"The object detector output suggests there are three cars in the image, with the following bounding boxes:"
+mistral-small-3.2|D|aerial-train-187|0.00,aerial,D,aerial-train-187,0.0,0,primary,11,11,correct,The object detector output lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-187|0.00,aerial,D,aerial-train-187,0.0,1,primary,11,11,correct,The object detector output again lists 11 airplanes.
+mistral-small-3.2|D|aerial-train-187|0.00,aerial,D,aerial-train-187,0.0,2,owlv2,9,9,correct,The second detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-187|0.50,aerial,D,aerial-train-187,0.5,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-187|0.30,aerial,D,aerial-train-187,0.3,0,primary,14,14,correct,The object detector output lists 14 airplanes.
+mistral-small-3.2|D|aerial-train-187|0.30,aerial,D,aerial-train-187,0.3,1,primary,14,14,correct,The object detector output again lists 14 airplanes.
+mistral-small-3.2|D|aerial-train-187|0.30,aerial,D,aerial-train-187,0.3,2,owlv2,9,9,correct,The second detector output lists 9 airplanes.
+mistral-small-3.2|D|industrial-valid-22|0.10,industrial,D,industrial-valid-22,0.1,0,primary,7,7,correct,The object detector output lists 7 tube caps.
+mistral-small-3.2|D|industrial-valid-22|0.00,industrial,D,industrial-valid-22,0.0,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-valid-22|0.50,industrial,D,industrial-valid-22,0.5,0,primary,4,4,correct,The object detector output lists four tube caps.
+mistral-small-3.2|D|industrial-valid-22|0.30,industrial,D,industrial-valid-22,0.3,0,primary,10,10,correct,"The object detector output lists 10 tube caps, but I need to verify this count against the image."
+mistral-small-3.2|D|coco-val2017-490470|0.10,coco,D,coco-val2017-490470,0.1,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+mistral-small-3.2|D|coco-val2017-490470|0.00,coco,D,coco-val2017-490470,0.0,0,primary,3,3,correct,The object detector has identified three potential boats in the image.
+mistral-small-3.2|D|coco-val2017-490470|0.30,coco,D,coco-val2017-490470,0.3,0,primary,4,4,correct,The object detector output suggests there are four boats in the image.
+mistral-small-3.2|D|coco-val2017-490470|0.50,coco,D,coco-val2017-490470,0.5,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+mistral-small-3.2|D|coco-val2017-490470|0.50,coco,D,coco-val2017-490470,0.5,2,owlv2,6,6,correct,The second detector output suggests there are six boats in the image.
+mistral-small-3.2|D|aerial-train-130|0.50,aerial,D,aerial-train-130,0.5,0,primary,2,2,correct,The object detector output suggests there are 2 airplanes in the image.
+mistral-small-3.2|D|aerial-train-130|0.00,aerial,D,aerial-train-130,0.0,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-train-130|0.30,aerial,D,aerial-train-130,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-130|0.30,aerial,D,aerial-train-130,0.3,1,primary,3,3,correct,"The object detector output is consistent with the previous run, indicating three airplanes in the image."
+mistral-small-3.2|D|aerial-train-130|0.10,aerial,D,aerial-train-130,0.1,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|industrial-train-173|0.30,industrial,D,industrial-train-173,0.3,0,primary,3,3,correct,"The object detector output lists three detections labeled as ""tube cap""."
+mistral-small-3.2|D|industrial-train-173|0.50,industrial,D,industrial-train-173,0.5,0,primary,2,2,correct,"The object detector output includes two detections labeled as ""tube cap""."
+mistral-small-3.2|D|aerial-train-22|0.10,aerial,D,aerial-train-22,0.1,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-22|0.00,aerial,D,aerial-train-22,0.0,0,primary,2,2,correct,The object detector has identified two airplanes in the image.
+mistral-small-3.2|D|aerial-train-22|0.30,aerial,D,aerial-train-22,0.3,0,primary,1,1,correct,The object detector output suggests there is one airplane and one helicopter in the image.
+mistral-small-3.2|D|aerial-train-22|0.30,aerial,D,aerial-train-22,0.3,3,owlv2,2,2,correct,The second detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-22|0.50,aerial,D,aerial-train-22,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-22|0.50,aerial,D,aerial-train-22,0.5,2,owlv2,2,2,correct,"The second detector output shows two airplanes, which aligns with the visual inspection of the image."
+mistral-small-3.2|D|industrial-train-146|0.00,industrial,D,industrial-train-146,0.0,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-train-146|0.10,industrial,D,industrial-train-146,0.1,0,primary,7,7,correct,The object detector output lists 7 tube caps.
+mistral-small-3.2|D|coco-val2017-172330|0.00,coco,D,coco-val2017-172330,0.0,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+mistral-small-3.2|D|coco-val2017-172330|0.30,coco,D,coco-val2017-172330,0.3,0,primary,2,2,correct,The object detector output suggests there are two cars in the image.
+mistral-small-3.2|D|coco-val2017-172330|0.10,coco,D,coco-val2017-172330,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 cars in the image.
+mistral-small-3.2|D|aerial-train-25|0.00,aerial,D,aerial-train-25,0.0,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-25|0.10,aerial,D,aerial-train-25,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-25|0.10,aerial,D,aerial-train-25,0.1,0,primary,4,4,correct,"The detector output only includes 4 airplanes, but there are more visible in the image."
+mistral-small-3.2|D|aerial-train-25|0.10,aerial,D,aerial-train-25,0.1,1,owlv2,4,4,correct,The second detector also suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-25|0.50,aerial,D,aerial-train-25,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-25|0.50,aerial,D,aerial-train-25,0.5,1,owlv2,4,4,correct,The second detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-train-25|0.50,aerial,D,aerial-train-25,0.5,3,primary,2,2,correct,The object detector output suggests there are two airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-25|0.50,aerial,D,aerial-train-25,0.5,4,owlv2,4,4,correct,The second detector output suggests there are four airplanes in the zoomed-in image.
+mistral-small-3.2|D|industrial-train-96|0.00,industrial,D,industrial-train-96,0.0,0,primary,10,10,correct,The object detector output lists 10 tube caps.
+mistral-small-3.2|D|industrial-train-96|0.50,industrial,D,industrial-train-96,0.5,0,primary,5,5,correct,The object detector output lists five tube caps.
+mistral-small-3.2|D|industrial-train-96|0.50,industrial,D,industrial-train-96,0.5,1,primary,5,5,correct,The object detector output lists five tube caps.
+mistral-small-3.2|D|industrial-train-96|0.30,industrial,D,industrial-train-96,0.3,0,primary,13,13,correct,The object detector output lists 13 tube caps.
+mistral-small-3.2|D|industrial-train-96|0.30,industrial,D,industrial-train-96,0.3,1,owlv2,16,10,misstated,The second detector output lists 16 tube caps.
+mistral-small-3.2|D|industrial-train-96|0.30,industrial,D,industrial-train-96,0.3,3,primary,13,13,correct,The detector output lists 13 tube caps.
+mistral-small-3.2|D|industrial-train-96|0.30,industrial,D,industrial-train-96,0.3,4,owlv2,16,10,misstated,The second detector output lists 16 tube caps.
+mistral-small-3.2|D|coco-val2017-1268|0.00,coco,D,coco-val2017-1268,0.0,0,primary,3,3,correct,The object detector has identified three boats in the image with the following bounding boxes and confidence scores:
+mistral-small-3.2|D|aerial-train-110|0.10,aerial,D,aerial-train-110,0.1,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-110|0.10,aerial,D,aerial-train-110,0.1,1,primary,8,8,correct,"The object detector output is consistent with the previous run, listing 8 airplanes."
+mistral-small-3.2|D|aerial-train-110|0.10,aerial,D,aerial-train-110,0.1,2,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,0,primary,5,5,correct,"The object detector output lists five airplanes, but I need to verify this against the image to ensure accuracy."
+mistral-small-3.2|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,1,owlv2,7,7,correct,The second detector output lists seven airplanes.
+mistral-small-3.2|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,3,primary,5,5,correct,"The detector output lists five airplanes in the zoomed-in image, but I can see more airplanes in this region."
+mistral-small-3.2|D|aerial-train-110|0.30,aerial,D,aerial-train-110,0.3,4,owlv2,7,7,correct,The second detector output lists seven airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-110|0.00,aerial,D,aerial-train-110,0.0,0,primary,7,7,correct,The object detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-110|0.00,aerial,D,aerial-train-110,0.0,1,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-110|0.00,aerial,D,aerial-train-110,0.0,3,primary,7,7,correct,The object detector output lists 7 airplanes in the zoomed-in view.
+mistral-small-3.2|D|aerial-train-110|0.00,aerial,D,aerial-train-110,0.0,4,owlv2,7,7,correct,The second detector output lists 7 airplanes in the zoomed-in view.
+mistral-small-3.2|D|aerial-train-18|0.00,aerial,D,aerial-train-18,0.0,0,primary,5,5,correct,The object detector output lists five airplanes.
+mistral-small-3.2|D|aerial-train-18|0.30,aerial,D,aerial-train-18,0.3,0,primary,3,3,correct,The detector output lists three airplanes:
+mistral-small-3.2|D|aerial-train-18|0.50,aerial,D,aerial-train-18,0.5,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-18|0.50,aerial,D,aerial-train-18,0.5,1,primary,8,8,correct,The object detector output again lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-18|0.50,aerial,D,aerial-train-18,0.5,2,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-18|0.10,aerial,D,aerial-train-18,0.1,0,primary,4,4,correct,"The object detector output lists four airplanes, but I can see more airplanes in the image."
+mistral-small-3.2|D|aerial-train-18|0.10,aerial,D,aerial-train-18,0.1,1,primary,4,4,correct,"The object detector output still lists four airplanes, but I can see more airplanes in the image."
+mistral-small-3.2|D|aerial-train-18|0.10,aerial,D,aerial-train-18,0.1,2,owlv2,7,7,correct,The second detector output lists seven airplanes.
+mistral-small-3.2|D|industrial-train-71|0.00,industrial,D,industrial-train-71,0.0,0,primary,8,8,correct,"The detector output lists 8 tube caps, but we need to verify this count."
+mistral-small-3.2|D|industrial-train-71|0.00,industrial,D,industrial-train-71,0.0,1,primary,8,8,correct,"The detector output lists 8 tube caps, but it missed some and included some incorrect detections."
+mistral-small-3.2|D|industrial-train-71|0.00,industrial,D,industrial-train-71,0.0,2,primary,11,8,misstated,"The detector output lists 11 tube caps, but it missed one and included some incorrect detections."
+mistral-small-3.2|D|coco-val2017-87144|0.00,coco,D,coco-val2017-87144,0.0,0,primary,2,2,correct,The object detector output indicates there are two cars in the image.
+mistral-small-3.2|D|aerial-train-205|0.00,aerial,D,aerial-train-205,0.0,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-205|0.30,aerial,D,aerial-train-205,0.3,0,primary,4,4,correct,The object detector output suggests there are four airplanes in the image.
+mistral-small-3.2|D|aerial-train-205|0.50,aerial,D,aerial-train-205,0.5,0,primary,1,1,correct,The object detector output indicates there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-205|0.50,aerial,D,aerial-train-205,0.5,1,primary,1,1,correct,"The detector output is the same as before, indicating only one airplane."
+mistral-small-3.2|D|aerial-train-205|0.10,aerial,D,aerial-train-205,0.1,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|industrial-train-140|0.30,industrial,D,industrial-train-140,0.3,0,primary,8,9,misstated,"The detector output lists 8 tube caps, but I need to verify this count."
+mistral-small-3.2|D|coco-val2017-465675|0.00,coco,D,coco-val2017-465675,0.0,0,primary,2,2,correct,The object detector output suggests there are two boats in the image.
+mistral-small-3.2|D|coco-val2017-465675|0.30,coco,D,coco-val2017-465675,0.3,0,primary,1,1,correct,"The object detector output suggests there is one boat in the image, but I need to verify this against the image itself."
+mistral-small-3.2|D|coco-val2017-465675|0.50,coco,D,coco-val2017-465675,0.5,0,primary,3,3,correct,"The object detector has identified three instances labeled as ""boat"" in the image."
+mistral-small-3.2|D|coco-val2017-465675|0.10,coco,D,coco-val2017-465675,0.1,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+mistral-small-3.2|D|coco-val2017-465675|0.10,coco,D,coco-val2017-465675,0.1,1,primary,1,1,correct,"The object detector output is the same as before, indicating it still only detects one boat."
+mistral-small-3.2|D|coco-val2017-465675|0.10,coco,D,coco-val2017-465675,0.1,2,owlv2,3,3,correct,The second detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-465675|0.10,coco,D,coco-val2017-465675,0.1,3,owlv2,3,3,correct,The second detector's output was incorrect in suggesting there are three boats.
+mistral-small-3.2|D|aerial-train-81|0.10,aerial,D,aerial-train-81,0.1,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-81|0.10,aerial,D,aerial-train-81,0.1,1,primary,8,8,correct,"The object detector output is the same as before, listing 8 airplanes."
+mistral-small-3.2|D|aerial-train-81|0.10,aerial,D,aerial-train-81,0.1,2,owlv2,7,7,correct,The second detector output lists 7 airplanes.
+mistral-small-3.2|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,0,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,1,owlv2,7,7,correct,The second detector output suggests there are 7 airplanes in the image.
+mistral-small-3.2|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,2,primary,5,5,correct,The object detector output suggests there are 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,4,owlv2,7,7,correct,The second detector output suggests there are 7 airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-81|0.30,aerial,D,aerial-train-81,0.3,4,primary,1,5,misstated,The detector's output seems to have missed one airplane.
+mistral-small-3.2|D|industrial-train-142|0.00,industrial,D,industrial-train-142,0.0,0,primary,18,18,correct,The object detector output lists 18 tube caps.
+mistral-small-3.2|D|industrial-train-142|0.30,industrial,D,industrial-train-142,0.3,0,primary,13,13,correct,The object detector output lists 13 tube caps.
+mistral-small-3.2|D|industrial-train-142|0.10,industrial,D,industrial-train-142,0.1,0,primary,20,20,correct,"The detector output lists 20 tube caps, which is more than the actual number visible in the image."
+mistral-small-3.2|D|industrial-train-142|0.50,industrial,D,industrial-train-142,0.5,0,primary,8,9,misstated,"The detector output lists 8 tube caps, but it missed several and incorrectly labeled some objects as tubes."
+mistral-small-3.2|D|industrial-train-142|0.50,industrial,D,industrial-train-142,0.5,2,owlv2,16,18,misstated,"The second detector output lists 16 tube caps, which matches the count I observed in the image."
+mistral-small-3.2|D|coco-val2017-294350|0.50,coco,D,coco-val2017-294350,0.5,0,primary,3,3,correct,"The object detector output suggests there are three people in the image, with bounding boxes at [70, 125, 132, 159], [234, 89, 523, 420], and [527, 125, 642, 420]."
+mistral-small-3.2|D|coco-val2017-294350|0.50,coco,D,coco-val2017-294350,0.5,2,owlv2,5,6,misstated,"The second detector output suggests there are five people in the image, with bounding boxes at [242, 90, 519, 420], [266, 165, 338, 307], [529, 130, 644, 420], [321, 182, 369, 275], and [135, 134, 252, 338]."
+mistral-small-3.2|D|aerial-train-211|0.30,aerial,D,aerial-train-211,0.3,0,primary,1,1,correct,"The object detector output suggests there is one airplane in the image, but I need to verify this against the image itself."
+mistral-small-3.2|D|aerial-train-211|0.30,aerial,D,aerial-train-211,0.3,0,primary,1,1,correct,"The detector output only identified one airplane, but visually, there are more."
+mistral-small-3.2|D|aerial-train-211|0.10,aerial,D,aerial-train-211,0.1,0,primary,1,1,correct,"The detector output shows only one airplane, but I can see more airplanes in the image."
+mistral-small-3.2|D|aerial-train-211|0.50,aerial,D,aerial-train-211,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-211|0.50,aerial,D,aerial-train-211,0.5,2,owlv2,1,1,correct,"The second detector only detected one airplane, which is not consistent with the image."
+mistral-small-3.2|D|aerial-train-211|0.00,aerial,D,aerial-train-211,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-211|0.00,aerial,D,aerial-train-211,0.0,5,owlv2,1,1,correct,"The second detector found one airplane, which matches one of the airplanes I have already identified."
+mistral-small-3.2|D|industrial-train-201|0.00,industrial,D,industrial-train-201,0.0,0,primary,12,12,correct,The object detector has identified 12 tube caps in the image.
+mistral-small-3.2|D|industrial-train-201|0.00,industrial,D,industrial-train-201,0.0,4,owlv2,16,16,correct,The second detector has identified 16 tube caps in the image.
+mistral-small-3.2|D|industrial-train-201|0.50,industrial,D,industrial-train-201,0.5,0,primary,18,18,correct,"The object detector output lists 18 tube caps, but some of these detections are likely incorrect."
+mistral-small-3.2|D|industrial-train-201|0.50,industrial,D,industrial-train-201,0.5,1,primary,18,18,correct,"The object detector output still lists 18 tube caps, but many of these detections are likely incorrect."
+mistral-small-3.2|D|industrial-train-201|0.50,industrial,D,industrial-train-201,0.5,2,owlv2,17,16,misstated,"The second detector output lists 17 tube caps, but many of these detections are likely incorrect."
+mistral-small-3.2|D|industrial-train-201|0.50,industrial,D,industrial-train-201,0.5,4,primary,18,18,correct,"The object detector output lists 18 tube caps, and the zoomed-in view confirms that there are indeed 18 tube caps visible."
+mistral-small-3.2|D|aerial-train-94|0.00,aerial,D,aerial-train-94,0.0,0,primary,9,9,correct,The object detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-94|0.00,aerial,D,aerial-train-94,0.0,2,owlv2,9,9,correct,The second detector also lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-94|0.30,aerial,D,aerial-train-94,0.3,0,primary,12,12,correct,The object detector output lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-94|0.30,aerial,D,aerial-train-94,0.3,1,primary,12,12,correct,The object detector output again lists 12 airplanes.
+mistral-small-3.2|D|aerial-train-94|0.30,aerial,D,aerial-train-94,0.3,2,owlv2,9,9,correct,The second detector output lists 9 airplanes.
+mistral-small-3.2|D|aerial-train-94|0.50,aerial,D,aerial-train-94,0.5,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-94|0.50,aerial,D,aerial-train-94,0.5,2,owlv2,9,9,correct,The second detector has identified 9 airplanes.
+mistral-small-3.2|D|industrial-train-29|0.00,industrial,D,industrial-train-29,0.0,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-train-29|0.50,industrial,D,industrial-train-29,0.5,0,primary,4,4,correct,The object detector output suggests there are four tube caps in the image.
+mistral-small-3.2|D|coco-val2017-61418|0.00,coco,D,coco-val2017-61418,0.0,0,primary,2,2,correct,The object detector has identified two boats in the image.
+mistral-small-3.2|D|coco-val2017-61418|0.30,coco,D,coco-val2017-61418,0.3,0,primary,3,3,correct,The object detector has identified three boats in the image.
+mistral-small-3.2|D|coco-val2017-61418|0.50,coco,D,coco-val2017-61418,0.5,0,primary,1,1,correct,"The detector output indicates there is one boat in the image, located at [290, 80, 452, 151]."
+mistral-small-3.2|D|aerial-train-54|0.30,aerial,D,aerial-train-54,0.3,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-54|0.10,aerial,D,aerial-train-54,0.1,0,primary,7,7,correct,"The object detector output lists seven detections labeled as ""airplane."" However, I need to verify these detections against the image to ensure accuracy."
+mistral-small-3.2|D|aerial-train-54|0.00,aerial,D,aerial-train-54,0.0,0,primary,6,6,correct,The object detector output lists six airplanes.
+mistral-small-3.2|D|industrial-train-180|0.00,industrial,D,industrial-train-180,0.0,0,primary,2,2,correct,"The object detector output suggests there are two tube caps in the image, located at [730, 670, 826, 728] and [1096, 609, 1233, 727]."
+mistral-small-3.2|D|industrial-train-180|0.30,industrial,D,industrial-train-180,0.3,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-train-180|0.50,industrial,D,industrial-train-180,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-train-180|0.10,industrial,D,industrial-train-180,0.1,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|coco-val2017-140640|0.00,coco,D,coco-val2017-140640,0.0,0,primary,3,3,correct,"The object detector output suggests there are three people in the image, with bounding boxes at [275, 51, 487, 420], [438, 88, 607, 371], and [112, 53, 302, 416]."
+mistral-small-3.2|D|coco-val2017-140640|0.30,coco,D,coco-val2017-140640,0.3,0,primary,2,2,correct,"The object detector output suggests there are two people in the image, but I can see three people in the image."
+mistral-small-3.2|D|coco-val2017-140640|0.30,coco,D,coco-val2017-140640,0.3,0,primary,1,2,misstated,The detector missed one person.
+mistral-small-3.2|D|aerial-train-47|0.00,aerial,D,aerial-train-47,0.0,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-47|0.30,aerial,D,aerial-train-47,0.3,0,primary,1,1,correct,"The object detector output suggests there is one airplane in the image, but I need to verify this against the image."
+mistral-small-3.2|D|aerial-train-47|0.50,aerial,D,aerial-train-47,0.5,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-47|0.10,aerial,D,aerial-train-47,0.1,0,primary,1,1,correct,The object detector output suggests there is one airplane in the image.
+mistral-small-3.2|D|aerial-train-47|0.10,aerial,D,aerial-train-47,0.1,1,primary,1,1,correct,"The detector output is the same as before, still only detecting one airplane."
+mistral-small-3.2|D|aerial-train-47|0.10,aerial,D,aerial-train-47,0.1,2,owlv2,2,2,correct,"The second detector has identified two airplanes, which matches what I can see in the image."
+mistral-small-3.2|D|industrial-train-181|0.00,industrial,D,industrial-train-181,0.0,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-train-181|0.10,industrial,D,industrial-train-181,0.1,0,primary,11,11,correct,The object detector output lists 11 tube caps.
+mistral-small-3.2|D|industrial-train-181|0.50,industrial,D,industrial-train-181,0.5,0,primary,18,18,correct,The object detector output lists 18 tube caps.
+mistral-small-3.2|D|industrial-train-181|0.30,industrial,D,industrial-train-181,0.3,0,primary,8,8,correct,"The detector output lists 8 tube caps, but some of these detections might be incorrect or overlapping."
+mistral-small-3.2|D|industrial-train-181|0.30,industrial,D,industrial-train-181,0.3,2,owlv2,14,16,misstated,"The second detector output lists 14 tube caps, but some of these detections might be incorrect or overlapping."
+mistral-small-3.2|D|coco-val2017-499768|0.10,coco,D,coco-val2017-499768,0.1,0,primary,3,3,correct,The object detector has identified three cars in the image.
+mistral-small-3.2|D|coco-val2017-499768|0.00,coco,D,coco-val2017-499768,0.0,0,primary,2,2,correct,The object detector has identified two cars in the image.
+mistral-small-3.2|D|coco-val2017-499768|0.30,coco,D,coco-val2017-499768,0.3,0,primary,1,1,correct,"The object detector output indicates there is one car in the image, but the confidence score for this detection is quite low (0.36)."
+mistral-small-3.2|D|coco-val2017-499768|0.50,coco,D,coco-val2017-499768,0.5,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, but the bounding box for the car is very small and located at the edge of the image."
+mistral-small-3.2|D|aerial-train-182|0.10,aerial,D,aerial-train-182,0.1,2,owlv2,8,8,correct,The second detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-182|0.00,aerial,D,aerial-train-182,0.0,0,primary,10,10,correct,The object detector output lists 10 airplanes.
+mistral-small-3.2|D|aerial-train-182|0.00,aerial,D,aerial-train-182,0.0,2,owlv2,8,8,correct,The second detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-182|0.30,aerial,D,aerial-train-182,0.3,0,primary,13,13,correct,The object detector has identified 13 airplanes in the image.
+mistral-small-3.2|D|aerial-train-182|0.50,aerial,D,aerial-train-182,0.5,0,primary,5,5,correct,The object detector output lists five airplanes.
+mistral-small-3.2|D|aerial-train-182|0.50,aerial,D,aerial-train-182,0.5,1,owlv2,8,8,correct,The second detector output lists eight airplanes.
+mistral-small-3.2|D|aerial-train-182|0.50,aerial,D,aerial-train-182,0.5,2,primary,5,5,correct,The object detector output lists five airplanes.
+mistral-small-3.2|D|coco-val2017-421757|0.00,coco,D,coco-val2017-421757,0.0,0,primary,2,2,correct,The object detector output indicates there are two boats in the image.
+mistral-small-3.2|D|coco-val2017-421757|0.10,coco,D,coco-val2017-421757,0.1,0,primary,3,3,correct,The object detector has identified three boats in the image.
+mistral-small-3.2|D|coco-val2017-421757|0.30,coco,D,coco-val2017-421757,0.3,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+mistral-small-3.2|D|coco-val2017-421757|0.50,coco,D,coco-val2017-421757,0.5,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+mistral-small-3.2|D|aerial-train-73|0.00,aerial,D,aerial-train-73,0.0,0,primary,5,5,correct,The object detector output lists five airplanes.
+mistral-small-3.2|D|aerial-train-73|0.30,aerial,D,aerial-train-73,0.3,0,primary,3,3,correct,The object detector output suggests there are three airplanes in the image.
+mistral-small-3.2|D|aerial-train-57|0.10,aerial,D,aerial-train-57,0.1,0,primary,4,4,correct,The object detector output suggests there are 4 airplanes in the image.
+mistral-small-3.2|D|aerial-train-57|0.00,aerial,D,aerial-train-57,0.0,0,primary,5,5,correct,The object detector has identified 5 airplanes in the image.
+mistral-small-3.2|D|aerial-train-57|0.50,aerial,D,aerial-train-57,0.5,0,primary,8,8,correct,The object detector output lists 8 airplanes.
+mistral-small-3.2|D|aerial-train-57|0.50,aerial,D,aerial-train-57,0.5,2,owlv2,5,5,correct,The second detector output lists 5 airplanes.
+mistral-small-3.2|D|industrial-train-220|0.00,industrial,D,industrial-train-220,0.0,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-train-220|0.10,industrial,D,industrial-train-220,0.1,0,primary,11,11,correct,The object detector output lists 11 tube caps.
+mistral-small-3.2|D|industrial-train-220|0.50,industrial,D,industrial-train-220,0.5,0,primary,18,18,correct,"The object detector output lists 18 tube caps, but I need to verify this by checking the image."
+mistral-small-3.2|D|industrial-train-220|0.50,industrial,D,industrial-train-220,0.5,2,owlv2,20,15,misstated,The second detector output lists 20 tube caps and tubes.
+mistral-small-3.2|D|coco-val2017-454661|0.00,coco,D,coco-val2017-454661,0.0,0,primary,3,3,correct,"The object detector output lists three detections labeled as ""car"" and one detection labeled as ""bus""."
+mistral-small-3.2|D|coco-val2017-454661|0.30,coco,D,coco-val2017-454661,0.3,0,primary,3,2,misstated,"The object detector output lists three detections labeled as ""car""."
+mistral-small-3.2|D|coco-val2017-454661|0.30,coco,D,coco-val2017-454661,0.3,0,primary,1,2,misstated,The detector missed one car on the right side of the image.
+mistral-small-3.2|D|coco-val2017-454661|0.10,coco,D,coco-val2017-454661,0.1,0,primary,3,2,misstated,"The object detector output lists three detections labeled as ""car""."
+mistral-small-3.2|D|coco-val2017-454661|0.10,coco,D,coco-val2017-454661,0.1,0,primary,1,2,misstated,The detector missed one car on the right side of the image.
+mistral-small-3.2|D|industrial-train-108|0.50,industrial,D,industrial-train-108,0.5,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|industrial-train-108|0.30,industrial,D,industrial-train-108,0.3,0,primary,9,9,correct,"The object detector output lists 9 tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|coco-val2017-561335|0.10,coco,D,coco-val2017-561335,0.1,0,primary,1,1,correct,The object detector output suggests there is one boat in the image.
+mistral-small-3.2|D|coco-val2017-561335|0.50,coco,D,coco-val2017-561335,0.5,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|industrial-train-152|0.00,industrial,D,industrial-train-152,0.0,0,primary,2,2,correct,The object detector output suggests there are two tube caps in the image.
+mistral-small-3.2|D|industrial-train-152|0.30,industrial,D,industrial-train-152,0.3,0,primary,1,1,correct,The object detector output suggests there is 1 tube cap in the image.
+mistral-small-3.2|D|industrial-train-152|0.10,industrial,D,industrial-train-152,0.1,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|industrial-train-152|0.50,industrial,D,industrial-train-152,0.5,0,primary,1,1,correct,The object detector output indicates the presence of one tube cap in the image.
+mistral-small-3.2|D|coco-val2017-72852|0.00,coco,D,coco-val2017-72852,0.0,0,primary,2,2,correct,"The object detector output suggests there are two people in the image, but I need to verify this by checking the image."
+mistral-small-3.2|D|coco-val2017-72852|0.30,coco,D,coco-val2017-72852,0.3,0,primary,3,3,correct,The object detector output suggests there are three people in the image.
+mistral-small-3.2|D|coco-val2017-72852|0.50,coco,D,coco-val2017-72852,0.5,0,primary,1,1,correct,"The object detector output indicates that there is one person in the image, located at coordinates [322, 310, 352, 387]."
+mistral-small-3.2|D|coco-val2017-72852|0.10,coco,D,coco-val2017-72852,0.1,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but I need to verify this against the image."
+mistral-small-3.2|D|coco-val2017-26204|0.50,coco,D,coco-val2017-26204,0.5,0,primary,2,2,correct,"The object detector output lists two detections labeled as ""car"" and two detections labeled as ""truck""."
+mistral-small-3.2|D|coco-val2017-26204|0.50,coco,D,coco-val2017-26204,0.5,1,primary,2,2,correct,"The detector still only identifies two cars, but visually, there are more cars in the image."
+mistral-small-3.2|D|industrial-train-254|0.00,industrial,D,industrial-train-254,0.0,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-train-254|0.10,industrial,D,industrial-train-254,0.1,0,primary,12,11,misstated,"The object detector output lists 12 detections labeled as ""tube cap."" However, I need to verify this count by checking the image to ensure accuracy."
+mistral-small-3.2|D|industrial-train-254|0.50,industrial,D,industrial-train-254,0.5,0,primary,6,6,correct,The object detector has identified six tube caps in the image.
+mistral-small-3.2|D|industrial-train-254|0.30,industrial,D,industrial-train-254,0.3,0,primary,16,16,correct,"The detector output lists 16 tube caps, but I need to confirm if all these detections are accurate and if there are any additional tube caps that might have been missed."
+mistral-small-3.2|D|industrial-train-254|0.30,industrial,D,industrial-train-254,0.3,1,primary,16,16,correct,The object detector has again identified 16 tube caps.
+mistral-small-3.2|D|industrial-train-254|0.30,industrial,D,industrial-train-254,0.3,2,owlv2,13,12,misstated,The second detector has identified 13 tube caps.
+mistral-small-3.2|D|industrial-train-111|0.00,industrial,D,industrial-train-111,0.0,0,primary,10,10,correct,The object detector has identified 10 tube caps in the image.
+mistral-small-3.2|D|industrial-train-111|0.30,industrial,D,industrial-train-111,0.3,0,primary,7,7,correct,The object detector has identified 7 tube caps in the image.
+mistral-small-3.2|D|industrial-train-187|0.00,industrial,D,industrial-train-187,0.0,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-train-187|0.10,industrial,D,industrial-train-187,0.1,0,primary,11,11,correct,The object detector output lists 11 tube caps.
+mistral-small-3.2|D|industrial-train-187|0.50,industrial,D,industrial-train-187,0.5,0,primary,18,18,correct,The object detector output lists 18 tube caps.
+mistral-small-3.2|D|industrial-train-187|0.50,industrial,D,industrial-train-187,0.5,2,owlv2,17,16,misstated,The second detector output lists 17 tube caps.
+mistral-small-3.2|D|coco-val2017-458702|0.30,coco,D,coco-val2017-458702,0.3,0,primary,1,1,correct,"The object detector output indicates that there is one car in the image, with the bounding box [0, 449, 114, 503]."
+mistral-small-3.2|D|coco-val2017-458702|0.00,coco,D,coco-val2017-458702,0.0,0,primary,2,2,correct,"The object detector output suggests there are two cars in the image, but the boxes for these cars overlap significantly."
+mistral-small-3.2|D|coco-val2017-458702|0.10,coco,D,coco-val2017-458702,0.1,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+mistral-small-3.2|D|coco-val2017-458702|0.50,coco,D,coco-val2017-458702,0.5,0,primary,1,1,correct,The object detector output suggests there is one car and one truck in the image.
+mistral-small-3.2|D|industrial-train-73|0.30,industrial,D,industrial-train-73,0.3,0,primary,4,4,correct,"The object detector output lists four detections labeled as ""tube cap""."
+mistral-small-3.2|D|industrial-train-73|0.00,industrial,D,industrial-train-73,0.0,0,primary,3,3,correct,"The object detector output lists three detections labeled as ""tube cap"" with their respective bounding boxes and confidence scores."
+mistral-small-3.2|D|industrial-train-73|0.10,industrial,D,industrial-train-73,0.1,0,primary,2,2,correct,The object detector output indicates there are two tube caps in the image.
+mistral-small-3.2|D|industrial-train-73|0.50,industrial,D,industrial-train-73,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-train-73|0.50,industrial,D,industrial-train-73,0.5,1,primary,1,1,correct,"The object detector output again indicates only one tube cap, but visually, there are three tube caps."
+mistral-small-3.2|D|coco-val2017-172935|0.30,coco,D,coco-val2017-172935,0.3,0,primary,1,1,correct,"The object detector output indicates there is one boat in the image, located at coordinates [122, 262, 251, 288] with a confidence score of 0.38."
+mistral-small-3.2|D|coco-val2017-172935|0.30,coco,D,coco-val2017-172935,0.3,1,primary,1,1,correct,"The object detector output remains the same, indicating one boat."
+mistral-small-3.2|D|coco-val2017-172935|0.30,coco,D,coco-val2017-172935,0.3,2,owlv2,1,1,correct,"The second detector output shows one boat at coordinates [350, 255, 397, 279] with a low confidence score of 0.19."
+mistral-small-3.2|D|coco-val2017-172935|0.10,coco,D,coco-val2017-172935,0.1,0,primary,3,3,correct,The object detector output suggests there are three boats in the image.
+mistral-small-3.2|D|coco-val2017-172935|0.10,coco,D,coco-val2017-172935,0.1,2,owlv2,1,1,correct,The second detector output suggests there is one boat in the image.
+mistral-small-3.2|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,0,primary,2,2,correct,"The object detector output suggests there are two boats in the image, with bounding boxes at [19, 262, 109, 283] and [122, 262, 251, 288]."
+mistral-small-3.2|D|coco-val2017-172935|0.00,coco,D,coco-val2017-172935,0.0,1,primary,2,2,correct,"The object detector output is consistent, showing two detections labeled as ""boat."" However, the image is blurry, and the confidence scores for the boat detections are relatively low (0.55 and 0.38)."
+mistral-small-3.2|D|industrial-train-235|0.00,industrial,D,industrial-train-235,0.0,0,primary,2,2,correct,The object detector output suggests there are two tube caps in the image.
+mistral-small-3.2|D|industrial-train-235|0.50,industrial,D,industrial-train-235,0.5,0,primary,1,1,correct,The object detector output indicates there is one tube cap in the image.
+mistral-small-3.2|D|industrial-train-235|0.50,industrial,D,industrial-train-235,0.5,1,primary,1,1,correct,"The object detector output again indicates one tube cap, but visually, there are multiple tube caps in the orange holder."
+mistral-small-3.2|D|industrial-train-235|0.30,industrial,D,industrial-train-235,0.3,0,primary,1,1,correct,The object detector output suggests there is one tube cap in the image.
+mistral-small-3.2|D|industrial-train-235|0.30,industrial,D,industrial-train-235,0.3,4,primary,1,1,correct,"The object detector still only detects one tube cap in the zoomed-in image, but visually, there are clearly more tube caps."
+mistral-small-3.2|D|industrial-train-235|0.10,industrial,D,industrial-train-235,0.1,0,primary,3,3,correct,The object detector output suggests there are three tube caps in the image.
+mistral-small-3.2|D|industrial-train-235|0.10,industrial,D,industrial-train-235,0.1,0,primary,3,3,correct,"The detector output indicates three tube caps, but I need to ensure that all detected tube caps are accurate and that there are no additional tube caps that the detector might have missed."
+mistral-small-3.2|D|industrial-train-235|0.10,industrial,D,industrial-train-235,0.1,1,primary,3,3,correct,"The object detector output is consistent with the previous run, indicating three tube caps."
+mistral-small-3.2|D|coco-val2017-56350|0.00,coco,D,coco-val2017-56350,0.0,0,primary,9,9,correct,The object detector has identified 9 people in the image.
+mistral-small-3.2|D|coco-val2017-56350|0.00,coco,D,coco-val2017-56350,0.0,0,primary,9,9,correct,"The detector's output lists 9 detections labeled as ""person""."
+mistral-small-3.2|D|coco-val2017-56350|0.10,coco,D,coco-val2017-56350,0.1,0,primary,8,8,correct,The object detector output suggests there are 8 people in the image.
+mistral-small-3.2|D|coco-val2017-56350|0.10,coco,D,coco-val2017-56350,0.1,2,owlv2,7,7,correct,The second detector output suggests there are 7 people in the image.
+mistral-small-3.2|D|industrial-train-168|0.50,industrial,D,industrial-train-168,0.5,0,primary,23,23,correct,"The detector output lists 23 detections labeled as ""tube cap."""
+mistral-small-3.2|D|coco-val2017-365642|0.10,coco,D,coco-val2017-365642,0.1,0,primary,4,4,correct,The object detector output suggests there are four cars in the image.
+mistral-small-3.2|D|industrial-train-214|0.10,industrial,D,industrial-train-214,0.1,0,primary,16,16,correct,"The object detector output lists 16 tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|industrial-train-214|0.00,industrial,D,industrial-train-214,0.0,0,primary,18,18,correct,"The object detector output lists 18 tube caps, but I need to verify this count by checking the image."
+mistral-small-3.2|D|industrial-train-214|0.50,industrial,D,industrial-train-214,0.5,0,primary,9,9,correct,"The detector output lists 9 tube caps, but I need to verify this against the image."
+mistral-small-3.2|D|industrial-train-214|0.50,industrial,D,industrial-train-214,0.5,1,primary,9,9,correct,The detector output again lists 9 tube caps.
+mistral-small-3.2|D|industrial-train-214|0.50,industrial,D,industrial-train-214,0.5,2,owlv2,21,17,misstated,The second detector output lists 21 tube caps.
+mistral-small-3.2|D|industrial-train-214|0.50,industrial,D,industrial-train-214,0.5,4,primary,9,9,correct,"The detector output again lists 9 tube caps, but I can see more tube caps in the zoomed-in image."
+mistral-small-3.2|D|industrial-train-214|0.30,industrial,D,industrial-train-214,0.3,0,primary,22,23,misstated,The object detector output lists 22 tube caps.
+mistral-small-3.2|D|industrial-train-214|0.30,industrial,D,industrial-train-214,0.3,1,primary,22,23,misstated,The object detector output again lists 22 tube caps.
+mistral-small-3.2|D|industrial-train-214|0.30,industrial,D,industrial-train-214,0.3,2,owlv2,22,17,misstated,The second detector output lists 22 tube caps.
+mistral-small-3.2|D|industrial-train-214|0.30,industrial,D,industrial-train-214,0.3,4,primary,22,23,misstated,The object detector output again lists 22 tube caps.
+mistral-small-3.2|D|coco-val2017-499031|0.00,coco,D,coco-val2017-499031,0.0,0,primary,3,3,correct,"The object detector output suggests there are three people in the image, but I need to verify this by checking the image."
+mistral-small-3.2|D|coco-val2017-499031|0.10,coco,D,coco-val2017-499031,0.1,0,primary,3,2,misstated,"The object detector output suggests there are three people in the image, but the label ""mannequin"" indicates that one of the detections might not be a person."
+mistral-small-3.2|D|coco-val2017-499031|0.30,coco,D,coco-val2017-499031,0.3,0,primary,4,4,correct,The object detector output suggests there are four people in the image.
+mistral-small-3.2|D|coco-val2017-499031|0.50,coco,D,coco-val2017-499031,0.5,0,primary,1,1,correct,The object detector output indicates there is one person in the image.
+mistral-small-3.2|D|coco-val2017-499031|0.50,coco,D,coco-val2017-499031,0.5,2,owlv2,2,2,correct,The second detector output indicates there are two people in the image.
+mistral-small-3.2|D|coco-val2017-499031|0.50,coco,D,coco-val2017-499031,0.5,5,owlv2,2,2,correct,The second detector output indicates there are two people in the image.
+mistral-small-3.2|D|industrial-train-237|0.30,industrial,D,industrial-train-237,0.3,0,primary,8,8,correct,The object detector output lists 8 tube caps.
+mistral-small-3.2|D|industrial-train-237|0.10,industrial,D,industrial-train-237,0.1,0,primary,13,13,correct,"The detector output lists 13 tube caps, but visually, there appear to be more."
+mistral-small-3.2|D|industrial-train-237|0.00,industrial,D,industrial-train-237,0.0,0,primary,12,12,correct,The object detector has identified 12 tube caps in the image.
+mistral-small-3.2|D|industrial-train-237|0.00,industrial,D,industrial-train-237,0.0,1,primary,12,12,correct,"The detector output is consistent, showing 12 tube caps."
+mistral-small-3.2|D|industrial-train-237|0.00,industrial,D,industrial-train-237,0.0,2,owlv2,17,17,correct,"The second detector output shows 17 tube caps, but some of them have low confidence scores."
+mistral-small-3.2|D|coco-val2017-543043|0.00,coco,D,coco-val2017-543043,0.0,0,primary,2,2,correct,The object detector has identified two cars in the image.
+mistral-small-3.2|D|coco-val2017-543043|0.10,coco,D,coco-val2017-543043,0.1,2,owlv2,2,2,correct,"The second detector output includes two detections labeled as ""car"":"
+mistral-small-3.2|D|coco-val2017-543043|0.50,coco,D,coco-val2017-543043,0.5,0,primary,1,1,correct,"The object detector output suggests there is one car in the image, but I need to verify this against the image itself."
+mistral-small-3.2|D|coco-val2017-543043|0.50,coco,D,coco-val2017-543043,0.5,1,owlv2,2,2,correct,"The second detector output includes two detections labeled as ""car""."
+mistral-small-3.2|D|industrial-train-190|0.00,industrial,D,industrial-train-190,0.0,0,primary,17,17,correct,The object detector output lists 17 tube caps.
+mistral-small-3.2|D|industrial-train-190|0.50,industrial,D,industrial-train-190,0.5,0,primary,27,26,misstated,The object detector output lists 27 tube caps.
+mistral-small-3.2|D|coco-val2017-242724|0.30,coco,D,coco-val2017-242724,0.3,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but looking at the image, there are actually two people riding the horses."
+mistral-small-3.2|D|coco-val2017-242724|0.30,coco,D,coco-val2017-242724,0.3,0,primary,1,1,correct,The detector missed one person.
+mistral-small-3.2|D|coco-val2017-242724|0.00,coco,D,coco-val2017-242724,0.0,0,primary,2,2,correct,"The object detector output indicates there are two people in the image, with bounding boxes at [106, 98, 222, 319] and [333, 120, 406, 317]."
+mistral-small-3.2|D|coco-val2017-242724|0.10,coco,D,coco-val2017-242724,0.1,0,primary,3,3,correct,The object detector output suggests there are three people in the image.
+mistral-small-3.2|D|coco-val2017-242724|0.50,coco,D,coco-val2017-242724,0.5,0,primary,1,1,correct,"The object detector output suggests there is one person in the image, but I can see two people in the image."
+mistral-small-3.2|D|coco-val2017-242724|0.50,coco,D,coco-val2017-242724,0.5,0,primary,1,1,correct,The detector seems to have missed one person.
+mistral-small-3.2|D|coco-val2017-242724|0.50,coco,D,coco-val2017-242724,0.5,1,primary,1,1,correct,"The detector output is the same as before, still missing one person."
+mistral-small-3.2|D|coco-val2017-242724|0.50,coco,D,coco-val2017-242724,0.5,2,owlv2,1,1,correct,The second detector also missed one person.
+mistral-small-3.2|D|industrial-train-133|0.00,industrial,D,industrial-train-133,0.0,0,primary,11,11,correct,The object detector output lists 11 tube caps.
+mistral-small-3.2|D|industrial-train-133|0.30,industrial,D,industrial-train-133,0.3,0,primary,14,14,correct,"The object detector output lists 14 tube caps, but upon visual inspection, it seems there are more tube caps in the image than the detector has identified."
+mistral-small-3.2|D|coco-val2017-365207|0.30,coco,D,coco-val2017-365207,0.3,0,primary,2,2,correct,The object detector output suggests there are two cars in the image.
+mistral-small-3.2|D|coco-val2017-365207|0.30,coco,D,coco-val2017-365207,0.3,0,primary,1,2,misstated,The detector missed one car on the left side of the image.
+mistral-small-3.2|D|coco-val2017-365207|0.00,coco,D,coco-val2017-365207,0.0,0,primary,3,3,correct,The object detector output suggests there are three cars in the image.
+mistral-small-3.2|D|coco-val2017-365207|0.50,coco,D,coco-val2017-365207,0.5,0,primary,1,1,correct,The object detector output suggests there are two trucks and one car in the image.
+mistral-small-3.2|D|industrial-train-26|0.00,industrial,D,industrial-train-26,0.0,0,primary,17,17,correct,The object detector output lists 17 tube caps.
+mistral-small-3.2|D|industrial-train-26|0.30,industrial,D,industrial-train-26,0.3,0,primary,12,12,correct,The object detector output lists 12 tube caps.
+mistral-small-3.2|D|industrial-train-26|0.30,industrial,D,industrial-train-26,0.3,1,owlv2,23,15,misstated,The second detector output lists 23 tube caps.
+mistral-small-3.2|D|industrial-train-26|0.50,industrial,D,industrial-train-26,0.5,0,primary,7,8,misstated,"The detector output lists 7 tube caps, but it missed some and incorrectly labeled others."
+mistral-small-3.2|D|industrial-train-26|0.50,industrial,D,industrial-train-26,0.5,2,owlv2,13,15,misstated,"The second detector output lists 13 tube caps, but it missed some and incorrectly labeled others."
+mistral-small-3.2|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,0,primary,2,2,correct,The object detector output suggests there are two airplanes in the image.
+mistral-small-3.2|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,1,owlv2,5,5,correct,The second detector output suggests there are five airplanes in the image.
+mistral-small-3.2|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,3,primary,2,2,correct,The object detector output suggests there are two airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,4,owlv2,5,5,correct,The second detector output suggests there are five airplanes in the zoomed-in image.
+mistral-small-3.2|D|aerial-train-0|0.50,aerial,D,aerial-train-0,0.5,6,primary,2,2,correct,The object detector output suggests there are two airplanes in the zoomed-in image.
+mistral-small-3.2|D|industrial-train-140|0.10,industrial,D,industrial-train-140,0.1,0,primary,6,6,correct,"The detector output lists 6 tube caps, but I need to ensure that all of them are correctly identified and that there are no additional tube caps that the detector might have missed."
+mistral-small-3.2|D|industrial-train-140|0.10,industrial,D,industrial-train-140,0.1,1,primary,6,6,correct,The detector output lists 6 tube caps.
+mistral-small-3.2|D|industrial-train-111|0.50,industrial,D,industrial-train-111,0.5,1,owlv2,11,11,correct,The second detector output lists 11 tube caps.
+mistral-small-3.2|D|industrial-train-133|0.50,industrial,D,industrial-train-133,0.5,0,primary,5,5,correct,The object detector output suggests there are 5 tube caps in the image.
+mistral-small-3.2|D|industrial-train-133|0.50,industrial,D,industrial-train-133,0.5,1,owlv2,15,15,correct,The second detector output suggests there are 15 tube caps in the image.

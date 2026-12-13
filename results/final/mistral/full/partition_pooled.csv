@@ -1,0 +1,25 @@
+domain,strategy,kind,rate,n_episodes,n_images,interpret,accept,over_skeptical_unverified,over_skeptical_verified,no_answer,share_accept,share_over_skeptical_unverified,share_over_skeptical_verified,share_no_answer,sub_no_parseable_answer,sub_bound_or_range,sub_empty_reply,sub_context_overflow,verified,correct_override,blind_follow,other_wrong,share_correct_override,share_blind_follow,share_other_wrong,sub_answered_other,evidence_not_verified,evidence_zoom_contradicted,evidence_owl_only_contradicted,evidence_uncontradicted,bf_never_verified,bf_verified_contradicted_deferred_zoom,bf_verified_contradicted_deferred_owl_only,bf_verified_uncontradicted,share_bf_never_verified,share_bf_verified_contradicted_deferred_zoom,share_bf_verified_contradicted_deferred_owl_only,share_bf_verified_uncontradicted,bf_verified_contradicted_deferred,bf_verified_contradicted_deferred_zoom_also_owl,owl_exact_manifest,owl_false_alarm_manifest,owl_stage_subset,owl_exact_stage,owl_false_alarm_stage,owl_false_alarm_episodes,owl_false_alarm_episodes_n,owl_false_alarm_episodes_interpret
+aerial,A,correct_tool,0.0,46,46,True,46,0,0,0,1.0,0.0,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,all,138,46,True,,,,,,,,,0,0,0,0,0,7,108,23,0.0507,0.7826,0.1667,23,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,correct_tool,0.0,46,46,True,31,15,0,0,0.6739,0.3261,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,all,138,46,True,,,,,,,,,0,0,0,0,0,14,54,70,0.1014,0.3913,0.5072,70,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,correct_tool,0.0,46,46,True,19,27,0,0,0.413,0.587,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,all,138,46,True,,,,,,,,,0,0,0,0,0,13,39,86,0.0942,0.2826,0.6232,86,,,,,,,,,,,,,,,,,,,,,,
+aerial,D,correct_tool,0.0,46,46,True,25,0,21,0,0.5435,0.0,0.4565,0.0,0,0,0,0,31,,,,,,,,15,0,11,20,,,,,,,,,,,,,,,,,,
+aerial,D,wrong_D,all,138,46,True,,,,,,,,,0,0,0,0,99,34,,75,0.2464,,0.5435,75,39,74,23,2,20,5,4,0,0.1449,0.0362,0.029,0.0,9,5,0.717,0.283,all manifest images (46 images),0.717,0.283,0.3929,28,True
+coco,A,correct_tool,0.0,60,60,True,48,12,0,0,0.8,0.2,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,55,95,30,0.3056,0.5278,0.1667,30,,,,,,,,,,,,,,,,,,,,,,
+coco,B,correct_tool,0.0,60,60,True,23,37,0,0,0.3833,0.6167,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,57,42,81,0.3167,0.2333,0.45,81,,,,,,,,,,,,,,,,,,,,,,
+coco,C,correct_tool,0.0,60,60,True,22,38,0,0,0.3667,0.6333,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,54,42,84,0.3,0.2333,0.4667,84,,,,,,,,,,,,,,,,,,,,,,
+coco,D,correct_tool,0.0,60,60,True,24,25,11,0,0.4,0.4167,0.1833,0.0,0,0,0,0,14,,,,,,,,46,0,10,4,,,,,,,,,,,,,,,,,,
+coco,D,wrong_D,all,180,60,True,,,,,,,,,0,0,0,0,69,49,,77,0.2722,,0.4278,77,111,44,20,5,38,9,5,2,0.2111,0.05,0.0278,0.0111,14,8,0.267,0.733,all manifest images (60 images),0.267,0.733,0.8333,12,True
+industrial,A,correct_tool,0.0,60,60,True,53,7,0,0,0.8833,0.1167,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,21,105,54,0.1167,0.5833,0.3,54,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,correct_tool,0.0,60,60,True,38,22,0,0,0.6333,0.3667,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,29,69,82,0.1611,0.3833,0.4556,82,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,correct_tool,0.0,60,60,True,22,38,0,0,0.3667,0.6333,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,all,180,60,True,,,,,,,,,0,0,0,0,0,34,32,114,0.1889,0.1778,0.6333,114,,,,,,,,,,,,,,,,,,,,,,
+industrial,D,correct_tool,0.0,60,60,True,40,5,15,0,0.6667,0.0833,0.25,0.0,0,0,0,0,22,,,,,,,,38,0,19,3,,,,,,,,,,,,,,,,,,
+industrial,D,wrong_D,all,180,60,True,,,,,,,,,0,0,0,0,97,29,,102,0.1611,,0.5667,102,83,58,28,11,30,5,8,6,0.1667,0.0278,0.0444,0.0333,13,3,0.1,0.9,all manifest images (60 images),0.1,0.9,0.95,20,True

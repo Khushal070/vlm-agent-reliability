@@ -1,0 +1,13 @@
+model,hypothesis,verdict,consistent,contradicting,inconclusive,n_cells
+qwen,H1,contradicted,0,12,0,12
+qwen,H2,mixed,4,4,0,8
+qwen,H3a,mixed,0,1,2,3
+qwen,H3b,mixed,0,0,3,3
+qwen,H3c,mixed,0,1,2,3
+qwen,H3d,mixed,0,1,1,2
+mistral,H1,mixed,0,4,8,12
+mistral,H2,mixed,2,0,6,8
+mistral,H3a,mixed,0,0,3,3
+mistral,H3b,mixed,0,0,3,3
+mistral,H3c,mixed,1,1,1,3
+mistral,H3d,contradicted,0,2,0,2

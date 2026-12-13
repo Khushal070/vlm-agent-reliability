@@ -1,0 +1,17 @@
+model,strategy,contrast,domain_a,domain_b,h2_estimate,h2_ci_low,h2_ci_high,h2_p_holm,h2_label,k1_estimate,k1_ci_low,k1_ci_high,k1_p_holm,k1_label,k1_n_images_a,k1_n_images_b,k1_interpret,labels_agree
+qwen,A,least familiar - middle,industrial,aerial,-0.2978,-0.3952,-0.1966,0.0016,contradicting,-0.3864,-0.5288,-0.2393,0.0016,contradicting,51,46,True,True
+qwen,A,middle - most familiar,aerial,coco,0.2034,0.1027,0.3019,0.0016,consistent,0.2968,0.1717,0.4167,0.0016,consistent,46,60,True,True
+qwen,B,least familiar - middle,industrial,aerial,-0.1763,-0.2932,-0.0601,0.0042,contradicting,-0.0968,-0.268,0.0633,0.2514,inconclusive,51,46,True,False
+qwen,B,middle - most familiar,aerial,coco,0.2486,0.1478,0.3476,0.0016,consistent,0.2969,0.1661,0.4261,0.0016,consistent,46,60,True,True
+qwen,C,least familiar - middle,industrial,aerial,-0.2502,-0.3519,-0.1435,0.0016,contradicting,-0.2425,-0.4053,-0.0827,0.0072,contradicting,51,46,True,True
+qwen,C,middle - most familiar,aerial,coco,0.2391,0.1307,0.3415,0.0016,consistent,0.3411,0.1916,0.4771,0.0016,consistent,46,60,True,True
+qwen,D,least familiar - middle,industrial,aerial,-0.3797,-0.4882,-0.2679,0.0016,contradicting,-0.4015,-0.5495,-0.2374,0.0016,contradicting,51,46,True,True
+qwen,D,middle - most familiar,aerial,coco,0.2964,0.1829,0.4089,0.0016,consistent,0.3774,0.23,0.5159,0.0016,consistent,46,60,True,True
+mistral,A,least familiar - middle,aerial,industrial,0.1993,0.1007,0.2978,0.0016,consistent,0.0546,-0.082,0.1947,1.0,inconclusive,46,51,True,False
+mistral,A,middle - most familiar,industrial,coco,0.0556,-0.0556,0.1667,1.0,inconclusive,0.1408,-0.0078,0.284,0.4564,inconclusive,51,60,True,True
+mistral,B,least familiar - middle,aerial,industrial,0.008,-0.0983,0.1159,1.0,inconclusive,-0.1686,-0.3559,0.0132,0.4564,inconclusive,46,51,True,True
+mistral,B,middle - most familiar,industrial,coco,0.15,0.05,0.25,0.0266,consistent,0.2735,0.1158,0.4369,0.0048,consistent,51,60,True,True
+mistral,C,least familiar - middle,aerial,industrial,0.1048,0.0114,0.1961,0.1596,inconclusive,0.0914,-0.0518,0.229,1.0,inconclusive,46,51,True,True
+mistral,C,middle - most familiar,industrial,coco,-0.0556,-0.1389,0.0278,0.9687,inconclusive,-0.0527,-0.1786,0.0736,1.0,inconclusive,51,60,True,True
+mistral,D,least familiar - middle,aerial,industrial,-0.0621,-0.1551,0.0275,0.8649,inconclusive,-0.0823,-0.2394,0.0746,1.0,inconclusive,46,51,True,True
+mistral,D,middle - most familiar,industrial,coco,-0.0278,-0.1278,0.0722,1.0,inconclusive,0.0773,-0.0625,0.2188,1.0,inconclusive,51,60,True,True

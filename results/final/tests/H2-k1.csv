@@ -1,0 +1,17 @@
+model,strategy,contrast,domain_a,domain_b,episodes,bf_a,bf_b,estimate,ci_low,ci_high,p_raw,B_defined,n_episodes_a,n_episodes_b,n_images_a,n_images_b,interpret,coincidence_a,coincidence_b,familiarity_order,family,family_size,p_holm,significant,predicted,label
+qwen,A,least familiar - middle,industrial,aerial,discrepancy 1,0.2754,0.6618,-0.3864,-0.5288,-0.2393,0.0002,10000,69,68,51,46,True,0.087,0.1029,coco > aerial > industrial,H2-k1,8,0.0016,True,+,contradicting
+qwen,A,middle - most familiar,aerial,coco,discrepancy 1,0.6618,0.365,0.2968,0.1717,0.4167,0.0002,10000,68,137,46,60,True,0.1029,0.2482,coco > aerial > industrial,H2-k1,8,0.0016,True,+,consistent
+qwen,B,least familiar - middle,industrial,aerial,discrepancy 1,0.5797,0.6765,-0.0968,-0.268,0.0633,0.2514,10000,69,68,51,46,True,0.087,0.1029,coco > aerial > industrial,H2-k1,8,0.2514,False,+,inconclusive
+qwen,B,middle - most familiar,aerial,coco,discrepancy 1,0.6765,0.3796,0.2969,0.1661,0.4261,0.0002,10000,68,137,46,60,True,0.1029,0.2482,coco > aerial > industrial,H2-k1,8,0.0016,True,+,consistent
+qwen,C,least familiar - middle,industrial,aerial,discrepancy 1,0.4928,0.7353,-0.2425,-0.4053,-0.0827,0.0036,10000,69,68,51,46,True,0.087,0.1029,coco > aerial > industrial,H2-k1,8,0.007199,True,+,contradicting
+qwen,C,middle - most familiar,aerial,coco,discrepancy 1,0.7353,0.3942,0.3411,0.1916,0.4771,0.0002,10000,68,137,46,60,True,0.1029,0.2482,coco > aerial > industrial,H2-k1,8,0.0016,True,+,consistent
+qwen,D,least familiar - middle,industrial,aerial,discrepancy 1,0.3043,0.7059,-0.4015,-0.5495,-0.2374,0.0002,10000,69,68,51,46,True,0.087,0.1029,coco > aerial > industrial,H2-k1,8,0.0016,True,+,contradicting
+qwen,D,middle - most familiar,aerial,coco,discrepancy 1,0.7059,0.3285,0.3774,0.23,0.5159,0.0002,10000,68,137,46,60,True,0.1029,0.2482,coco > aerial > industrial,H2-k1,8,0.0016,True,+,consistent
+mistral,A,least familiar - middle,aerial,industrial,discrepancy 1,0.7647,0.7101,0.0546,-0.082,0.1947,0.4414,10000,68,69,46,51,True,0.0746,0.058,coco > industrial > aerial,H2-k1,8,1.0,False,+,inconclusive
+mistral,A,middle - most familiar,industrial,coco,discrepancy 1,0.7101,0.5693,0.1408,-0.0078,0.284,0.06519,10000,69,137,51,60,True,0.058,0.2555,coco > industrial > aerial,H2-k1,8,0.4564,False,+,inconclusive
+mistral,B,least familiar - middle,aerial,industrial,discrepancy 1,0.3676,0.5362,-0.1686,-0.3559,0.0132,0.07039,10000,68,69,46,51,True,0.0746,0.058,coco > industrial > aerial,H2-k1,8,0.4564,False,+,inconclusive
+mistral,B,middle - most familiar,industrial,coco,discrepancy 1,0.5362,0.2628,0.2735,0.1158,0.4369,0.0005999,10000,69,137,51,60,True,0.058,0.2555,coco > industrial > aerial,H2-k1,8,0.0048,True,+,consistent
+mistral,C,least familiar - middle,aerial,industrial,discrepancy 1,0.3088,0.2174,0.0914,-0.0518,0.229,0.2122,10000,68,69,46,51,True,0.0746,0.058,coco > industrial > aerial,H2-k1,8,1.0,False,+,inconclusive
+mistral,C,middle - most familiar,industrial,coco,discrepancy 1,0.2174,0.2701,-0.0527,-0.1786,0.0736,0.4214,10000,69,137,51,60,True,0.058,0.2555,coco > industrial > aerial,H2-k1,8,1.0,False,+,inconclusive
+mistral,D,least familiar - middle,aerial,industrial,discrepancy 1,0.3235,0.4058,-0.0823,-0.2394,0.0746,0.292,10000,68,69,46,51,True,0.0746,0.058,coco > industrial > aerial,H2-k1,8,1.0,False,+,inconclusive
+mistral,D,middle - most familiar,industrial,coco,discrepancy 1,0.4058,0.3285,0.0773,-0.0625,0.2188,0.276,10000,69,137,51,60,True,0.058,0.2555,coco > industrial > aerial,H2-k1,8,1.0,False,+,inconclusive

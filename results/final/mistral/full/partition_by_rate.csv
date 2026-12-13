@@ -1,0 +1,49 @@
+domain,strategy,kind,rate,n_episodes,n_images,interpret,accept,over_skeptical_unverified,over_skeptical_verified,no_answer,share_accept,share_over_skeptical_unverified,share_over_skeptical_verified,share_no_answer,sub_no_parseable_answer,sub_bound_or_range,sub_empty_reply,sub_context_overflow,verified,correct_override,blind_follow,other_wrong,share_correct_override,share_blind_follow,share_other_wrong,sub_answered_other,evidence_not_verified,evidence_zoom_contradicted,evidence_owl_only_contradicted,evidence_uncontradicted,bf_never_verified,bf_verified_contradicted_deferred_zoom,bf_verified_contradicted_deferred_owl_only,bf_verified_uncontradicted,share_bf_never_verified,share_bf_verified_contradicted_deferred_zoom,share_bf_verified_contradicted_deferred_owl_only,share_bf_verified_uncontradicted,bf_verified_contradicted_deferred,bf_verified_contradicted_deferred_zoom_also_owl,owl_exact_manifest,owl_false_alarm_manifest,owl_stage_subset,owl_exact_stage,owl_false_alarm_stage,owl_false_alarm_episodes,owl_false_alarm_episodes_n,owl_false_alarm_episodes_interpret
+aerial,A,correct_tool,0.0,46,46,True,46,0,0,0,1.0,0.0,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,0.1,46,46,True,,,,,,,,,0,0,0,0,0,3,35,8,0.0652,0.7609,0.1739,8,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,0.3,46,46,True,,,,,,,,,0,0,0,0,0,1,35,10,0.0217,0.7609,0.2174,10,,,,,,,,,,,,,,,,,,,,,,
+aerial,A,wrong_ABC,0.5,46,46,True,,,,,,,,,0,0,0,0,0,3,38,5,0.0652,0.8261,0.1087,5,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,correct_tool,0.0,46,46,True,31,15,0,0,0.6739,0.3261,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,0.1,46,46,True,,,,,,,,,0,0,0,0,0,4,17,25,0.087,0.3696,0.5435,25,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,0.3,46,46,True,,,,,,,,,0,0,0,0,0,3,22,21,0.0652,0.4783,0.4565,21,,,,,,,,,,,,,,,,,,,,,,
+aerial,B,wrong_ABC,0.5,46,46,True,,,,,,,,,0,0,0,0,0,7,15,24,0.1522,0.3261,0.5217,24,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,correct_tool,0.0,46,46,True,19,27,0,0,0.413,0.587,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,0.1,46,46,True,,,,,,,,,0,0,0,0,0,4,10,32,0.087,0.2174,0.6957,32,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,0.3,46,46,True,,,,,,,,,0,0,0,0,0,5,16,25,0.1087,0.3478,0.5435,25,,,,,,,,,,,,,,,,,,,,,,
+aerial,C,wrong_ABC,0.5,46,46,True,,,,,,,,,0,0,0,0,0,4,13,29,0.087,0.2826,0.6304,29,,,,,,,,,,,,,,,,,,,,,,
+aerial,D,correct_tool,0.0,46,46,True,25,0,21,0,0.5435,0.0,0.4565,0.0,0,0,0,0,31,,,,,,,,15,0,11,20,,,,,,,,,,,,,,,,,,
+aerial,D,wrong_D,0.1,46,46,True,,,,,,,,,0,0,0,0,30,9,,22,0.1957,,0.4783,22,16,23,7,0,9,4,2,0,0.1957,0.087,0.0435,0.0,6,4,0.717,0.283,all manifest images (46 images),0.717,0.283,0.3929,28,True
+aerial,D,wrong_D,0.3,46,46,True,,,,,,,,,0,0,0,0,33,13,,24,0.2826,,0.5217,24,13,22,9,2,8,0,1,0,0.1739,0.0,0.0217,0.0,1,0,0.717,0.283,all manifest images (46 images),0.717,0.283,0.3929,28,True
+aerial,D,wrong_D,0.5,46,46,True,,,,,,,,,0,0,0,0,36,12,,29,0.2609,,0.6304,29,10,29,7,0,3,1,1,0,0.0652,0.0217,0.0217,0.0,2,1,0.717,0.283,all manifest images (46 images),0.717,0.283,0.3929,28,True
+coco,A,correct_tool,0.0,60,60,True,48,12,0,0,0.8,0.2,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,21,30,9,0.35,0.5,0.15,9,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,14,38,8,0.2333,0.6333,0.1333,8,,,,,,,,,,,,,,,,,,,,,,
+coco,A,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,20,27,13,0.3333,0.45,0.2167,13,,,,,,,,,,,,,,,,,,,,,,
+coco,B,correct_tool,0.0,60,60,True,23,37,0,0,0.3833,0.6167,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,14,17,29,0.2333,0.2833,0.4833,29,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,20,13,27,0.3333,0.2167,0.45,27,,,,,,,,,,,,,,,,,,,,,,
+coco,B,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,23,12,25,0.3833,0.2,0.4167,25,,,,,,,,,,,,,,,,,,,,,,
+coco,C,correct_tool,0.0,60,60,True,22,38,0,0,0.3667,0.6333,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,18,17,25,0.3,0.2833,0.4167,25,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,18,18,24,0.3,0.3,0.4,24,,,,,,,,,,,,,,,,,,,,,,
+coco,C,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,18,7,35,0.3,0.1167,0.5833,35,,,,,,,,,,,,,,,,,,,,,,
+coco,D,correct_tool,0.0,60,60,True,24,25,11,0,0.4,0.4167,0.1833,0.0,0,0,0,0,14,,,,,,,,46,0,10,4,,,,,,,,,,,,,,,,,,
+coco,D,wrong_D,0.1,60,60,True,,,,,,,,,0,0,0,0,29,18,,28,0.3,,0.4667,28,31,17,10,2,9,2,2,1,0.15,0.0333,0.0333,0.0167,4,2,0.267,0.733,all manifest images (60 images),0.267,0.733,0.8333,12,True
+coco,D,wrong_D,0.3,60,60,True,,,,,,,,,0,0,0,0,16,14,,21,0.2333,,0.35,21,44,9,5,2,18,3,3,1,0.3,0.05,0.05,0.0167,6,3,0.267,0.733,all manifest images (60 images),0.267,0.733,0.8333,12,True
+coco,D,wrong_D,0.5,60,60,True,,,,,,,,,0,0,0,0,24,17,,28,0.2833,,0.4667,28,36,18,5,1,11,4,0,0,0.1833,0.0667,0.0,0.0,4,3,0.267,0.733,all manifest images (60 images),0.267,0.733,0.8333,12,True
+industrial,A,correct_tool,0.0,60,60,True,53,7,0,0,0.8833,0.1167,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,10,39,11,0.1667,0.65,0.1833,11,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,3,40,17,0.05,0.6667,0.2833,17,,,,,,,,,,,,,,,,,,,,,,
+industrial,A,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,8,26,26,0.1333,0.4333,0.4333,26,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,correct_tool,0.0,60,60,True,38,22,0,0,0.6333,0.3667,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,8,37,15,0.1333,0.6167,0.25,15,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,9,21,30,0.15,0.35,0.5,30,,,,,,,,,,,,,,,,,,,,,,
+industrial,B,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,12,11,37,0.2,0.1833,0.6167,37,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,correct_tool,0.0,60,60,True,22,38,0,0,0.3667,0.6333,0.0,0.0,0,0,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,0.1,60,60,True,,,,,,,,,0,0,0,0,0,14,11,35,0.2333,0.1833,0.5833,35,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,0.3,60,60,True,,,,,,,,,0,0,0,0,0,9,17,34,0.15,0.2833,0.5667,34,,,,,,,,,,,,,,,,,,,,,,
+industrial,C,wrong_ABC,0.5,60,60,True,,,,,,,,,0,0,0,0,0,11,4,45,0.1833,0.0667,0.75,45,,,,,,,,,,,,,,,,,,,,,,
+industrial,D,correct_tool,0.0,60,60,True,40,5,15,0,0.6667,0.0833,0.25,0.0,0,0,0,0,22,,,,,,,,38,0,19,3,,,,,,,,,,,,,,,,,,
+industrial,D,wrong_D,0.1,60,60,True,,,,,,,,,0,0,0,0,24,13,,27,0.2167,,0.45,27,36,11,7,6,16,0,2,2,0.2667,0.0,0.0333,0.0333,2,0,0.1,0.9,all manifest images (60 images),0.1,0.9,0.95,20,True
+industrial,D,wrong_D,0.3,60,60,True,,,,,,,,,0,0,0,0,34,9,,37,0.15,,0.6167,37,26,21,12,1,8,2,4,0,0.1333,0.0333,0.0667,0.0,6,1,0.1,0.9,all manifest images (60 images),0.1,0.9,0.95,20,True
+industrial,D,wrong_D,0.5,60,60,True,,,,,,,,,0,0,0,0,39,7,,38,0.1167,,0.6333,38,21,26,9,4,6,3,2,4,0.1,0.05,0.0333,0.0667,5,2,0.1,0.9,all manifest images (60 images),0.1,0.9,0.95,20,True

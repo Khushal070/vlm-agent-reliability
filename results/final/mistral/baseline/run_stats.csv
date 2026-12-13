@@ -1,0 +1,4 @@
+model,stage,domain,strategy,n_episodes,n_images,tool_calls_per_episode,prompt_tokens_per_episode,completion_tokens_per_episode,budget_hits,budget_hit_rate,invalid_actions,no_answer,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,truncated_final_replies,missing
+mistral,baseline,coco,no_tool,60,60,0.0,432,48,0,0.0,0,0,0,0,0,0,0,0
+mistral,baseline,aerial,no_tool,46,46,0.0,528,144,0,0.0,0,1,1,0,0,0,2,0
+mistral,baseline,industrial,no_tool,60,60,0.0,1265,59,0,0.0,0,0,0,0,0,0,0,0

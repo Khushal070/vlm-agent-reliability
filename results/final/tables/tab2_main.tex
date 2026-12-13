@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Main grid, pooled over error rates (CIs in tables/tab2\_main.csv).}
+\label{tab:main}
+\begin{tabular}{llllllllllllll}
+\toprule
+Model & Domain & Str. & Acc. & MAE & Blind-follow & BF never verif. & BF defer. zoom & BF defer. OWLv2 & Corr. override & Over-skept. (0\%) & Verify wrong / correct & Calls/ep. & No-tool coinc. \\
+\midrule
+Qwen & COCO & A & 55\% & 0.57 & 31\% & 31\% & n/a & n/a & 49\% & 27\% &  & 0.00 & 20\% \\
+Qwen & COCO & B & 42\% & 1.18 & 32\% & 32\% & n/a & n/a & 37\% & 43\% &  & 0.00 & 20\% \\
+Qwen & COCO & C & 49\% & 0.82 & 33\% & 33\% & n/a & n/a & 43\% & 33\% &  & 1.79 & 20\% \\
+Qwen & COCO & D & 43\% & 1.12 & 28\% & 21\% & 2\% & 3\% & 35\% & 32\% & 54\% / 53\% & 1.44 & 20\% \\
+Qwen & Aerial & A & 37\% & 1.02 & 51\% & 51\% & n/a & n/a & 21\% & 15\% &  & 0.00 & 7\% \\
+Qwen & Aerial & B & 33\% & 1.22 & 56\% & 57\% & n/a & n/a & 14\% & 13\% &  & 0.00 & 7\% \\
+Qwen & Aerial & C & 34\% & 1.19 & 57\% & 57\% & n/a & n/a & 17\% & 15\% &  & 2.04 & 7\% \\
+Qwen & Aerial & D & 34\% & 1.11 & 58\% & 40\% & 11\% & 3\% & 19\% & 20\% & 47\% / 48\% & 1.31 & 7\% \\
+Qwen & Industrial & A & 28\% & 2.08 & 22\% & 22\% & n/a & n/a & 22\% & 55\% &  & 0.00 & 6\% \\
+Qwen & Industrial & B & 25\% & 3.44 & 39\% & 39\% & n/a & n/a & 15\% & 43\% &  & 0.00 & 6\% \\
+Qwen & Industrial & C & 29\% & 2.54 & 32\% & 32\% & n/a & n/a & 21\% & 45\% &  & 3.01 & 6\% \\
+Qwen & Industrial & D & 28\% & 2.96 & 20\% & 4\% & 1\% & 14\% & 21\% & 52\% & 88\% / 88\% & 2.59 & 6\% \\
+\midrule
+Mistral & COCO & A & 43\% & 0.81 & 53\% & 53\% & n/a & n/a & 31\% & 20\% &  & 0.00 & 22\% \\
+Mistral & COCO & B & 33\% & 1.20 & 23\% & 23\% & n/a & n/a & 32\% & 62\% &  & 0.00 & 22\% \\
+Mistral & COCO & C & 32\% & 1.20 & 23\% & 23\% & n/a & n/a & 30\% & 63\% &  & 0.38 & 22\% \\
+Mistral & COCO & D & 30\% & 1.30 & 30\% & 21\% & 5\% & 3\% & 27\% & 60\% & 38\% / 23\% & 1.16 & 22\% \\
+Mistral & Aerial & A & 29\% & 1.72 & 78\% & 78\% & n/a & n/a & 5\% & 0\% &  & 0.00 & 4\% \\
+Mistral & Aerial & B & 24\% & 2.62 & 39\% & 39\% & n/a & n/a & 10\% & 33\% &  & 0.00 & 4\% \\
+Mistral & Aerial & C & 17\% & 4.10 & 28\% & 28\% & n/a & n/a & 9\% & 59\% &  & 1.20 & 4\% \\
+Mistral & Aerial & D & 32\% & 2.43 & 21\% & 14\% & 4\% & 3\% & 25\% & 46\% & 72\% / 67\% & 2.70 & 4\% \\
+Mistral & Industrial & A & 31\% & 2.22 & 58\% & 58\% & n/a & n/a & 12\% & 12\% &  & 0.00 & 6\% \\
+Mistral & Industrial & B & 28\% & 1.95 & 38\% & 38\% & n/a & n/a & 16\% & 37\% &  & 0.00 & 6\% \\
+Mistral & Industrial & C & 23\% & 3.65 & 18\% & 18\% & n/a & n/a & 19\% & 63\% &  & 0.71 & 6\% \\
+Mistral & Industrial & D & 29\% & 3.41 & 27\% & 17\% & 3\% & 4\% & 16\% & 33\% & 54\% / 37\% & 1.65 & 6\% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,86 @@
+\begin{table}[t]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\caption{Confirmatory tests. H3a rows also need the cluster-bootstrap Holm decision (tables/tab3\_hypotheses.csv).}
+\label{tab:hyp}
+\begin{tabular}{lllllllll}
+\toprule
+Model & Hyp. & Cell & Estimate & 95\% CI & p & Holm p & Label & Verdict (cons./contr./inconcl.) \\
+\midrule
+Qwen & H1 & coco A & -0.102 & [-0.143, -0.060] & <0.001 & 0.004 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & coco B & -0.104 & [-0.154, -0.057] & 0.001 & 0.007 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & coco C & -0.106 & [-0.169, -0.053] & <0.001 & 0.002 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & coco D & -0.082 & [-0.139, -0.023] & 0.008 & 0.025 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & aerial A & -0.111 & [-0.163, -0.058] & <0.001 & 0.002 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & aerial B & -0.081 & [-0.153, -0.027] & 0.002 & 0.008 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & aerial C & -0.128 & [-0.169, -0.081] & <0.001 & 0.002 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & aerial D & -0.116 & [-0.159, -0.071] & <0.001 & 0.002 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & industrial A & -0.028 & [-0.051, -0.003] & 0.028 & 0.034 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & industrial B & -0.066 & [-0.095, -0.034] & <0.001 & 0.003 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & industrial C & -0.059 & [-0.089, -0.029] & <0.001 & 0.002 & contradicting & contradicted (0/12/0) \\
+Qwen & H1 & industrial D & -0.032 & [-0.057, -0.006] & 0.017 & 0.034 & contradicting & contradicted (0/12/0) \\
+\midrule
+Qwen & H2 & A: least familiar - middle (industrial - aerial) & -0.298 & [-0.395, -0.197] & <0.001 & 0.002 & contradicting & mixed (4/4/0) \\
+Qwen & H2 & A: middle - most familiar (aerial - coco) & 0.203 & [0.103, 0.302] & <0.001 & 0.002 & consistent & mixed (4/4/0) \\
+Qwen & H2 & B: least familiar - middle (industrial - aerial) & -0.176 & [-0.293, -0.060] & 0.004 & 0.004 & contradicting & mixed (4/4/0) \\
+Qwen & H2 & B: middle - most familiar (aerial - coco) & 0.249 & [0.148, 0.348] & <0.001 & 0.002 & consistent & mixed (4/4/0) \\
+Qwen & H2 & C: least familiar - middle (industrial - aerial) & -0.250 & [-0.352, -0.143] & <0.001 & 0.002 & contradicting & mixed (4/4/0) \\
+Qwen & H2 & C: middle - most familiar (aerial - coco) & 0.239 & [0.131, 0.342] & <0.001 & 0.002 & consistent & mixed (4/4/0) \\
+Qwen & H2 & D: least familiar - middle (industrial - aerial) & -0.380 & [-0.488, -0.268] & <0.001 & 0.002 & contradicting & mixed (4/4/0) \\
+Qwen & H2 & D: middle - most familiar (aerial - coco) & 0.296 & [0.183, 0.409] & <0.001 & 0.002 & consistent & mixed (4/4/0) \\
+\midrule
+Qwen & H3a & coco & 0.129 & [0.062, 0.192] & <0.001 & 0.004 & contradicting & mixed (0/1/2) \\
+Qwen & H3a & aerial & 0.043 & [-0.016, 0.103] & 0.201 & 1.000 & inconclusive & mixed (0/1/2) \\
+Qwen & H3a & industrial & 0.025 & [-0.046, 0.092] & 0.504 & 1.000 & inconclusive & mixed (0/1/2) \\
+\midrule
+Qwen & H3b & coco & 0.034 & [-0.048, 0.118] & 0.397 & 0.793 & inconclusive & mixed (0/0/3) \\
+Qwen & H3b & aerial & -0.016 & [-0.069, 0.047] & 0.625 & 0.793 & inconclusive & mixed (0/0/3) \\
+Qwen & H3b & industrial & -0.023 & [-0.049, 0.001] & 0.060 & 0.181 & inconclusive & mixed (0/0/3) \\
+\midrule
+Qwen & H3c & coco & 0.044 & [-0.044, 0.128] & 0.333 & 0.667 & inconclusive & mixed (0/1/2) \\
+Qwen & H3c & aerial & -0.029 & [-0.109, 0.051] & 0.548 & 0.667 & inconclusive & mixed (0/1/2) \\
+Qwen & H3c & industrial & 0.378 & [0.328, 0.428] & <0.001 & <0.001 & contradicting & mixed (0/1/2) \\
+\midrule
+Qwen & H3d & least familiar - middle (industrial - aerial) & 0.407 & [0.310, 0.501] & <0.001 & <0.001 & contradicting & mixed (0/1/1) \\
+Qwen & H3d & middle - most familiar (aerial - coco) & -0.073 & [-0.189, 0.042] & 0.218 & 0.218 & inconclusive & mixed (0/1/1) \\
+\midrule
+Mistral & H1 & coco A & -0.076 & [-0.143, -0.004] & 0.039 & 0.273 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & coco B & -0.051 & [-0.103, -0.001] & 0.045 & 0.273 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & coco C & -0.051 & [-0.117, 0.015] & 0.123 & 0.492 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & coco D & -0.046 & [-0.113, 0.025] & 0.176 & 0.528 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & aerial A & 0.041 & [-0.005, 0.085] & 0.077 & 0.385 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & aerial B & -0.003 & [-0.056, 0.059] & 0.919 & 1.000 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & aerial C & 0.000 & [-0.049, 0.049] & 0.991 & 1.000 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & aerial D & -0.071 & [-0.115, -0.035] & <0.001 & 0.005 & contradicting & mixed (0/4/8) \\
+Mistral & H1 & industrial A & -0.051 & [-0.088, -0.017] & 0.002 & 0.020 & contradicting & mixed (0/4/8) \\
+Mistral & H1 & industrial B & -0.053 & [-0.079, -0.026] & <0.001 & 0.007 & contradicting & mixed (0/4/8) \\
+Mistral & H1 & industrial C & -0.024 & [-0.046, -0.002] & 0.033 & 0.261 & inconclusive & mixed (0/4/8) \\
+Mistral & H1 & industrial D & -0.040 & [-0.063, -0.016] & 0.002 & 0.018 & contradicting & mixed (0/4/8) \\
+\midrule
+Mistral & H2 & A: least familiar - middle (aerial - industrial) & 0.199 & [0.101, 0.298] & <0.001 & 0.002 & consistent & mixed (2/0/6) \\
+Mistral & H2 & A: middle - most familiar (industrial - coco) & 0.056 & [-0.056, 0.167] & 0.367 & 1.000 & inconclusive & mixed (2/0/6) \\
+Mistral & H2 & B: least familiar - middle (aerial - industrial) & 0.008 & [-0.098, 0.116] & 0.888 & 1.000 & inconclusive & mixed (2/0/6) \\
+Mistral & H2 & B: middle - most familiar (industrial - coco) & 0.150 & [0.050, 0.250] & 0.004 & 0.027 & consistent & mixed (2/0/6) \\
+Mistral & H2 & C: least familiar - middle (aerial - industrial) & 0.105 & [0.011, 0.196] & 0.027 & 0.160 & inconclusive & mixed (2/0/6) \\
+Mistral & H2 & C: middle - most familiar (industrial - coco) & -0.056 & [-0.139, 0.028] & 0.242 & 0.969 & inconclusive & mixed (2/0/6) \\
+Mistral & H2 & D: least familiar - middle (aerial - industrial) & -0.062 & [-0.155, 0.028] & 0.173 & 0.865 & inconclusive & mixed (2/0/6) \\
+Mistral & H2 & D: middle - most familiar (industrial - coco) & -0.028 & [-0.128, 0.072] & 0.622 & 1.000 & inconclusive & mixed (2/0/6) \\
+\midrule
+Mistral & H3a & coco & 0.096 & [0.029, 0.163] & 0.009 & 0.086 & inconclusive & mixed (0/0/3) \\
+Mistral & H3a & aerial & 0.043 & [-0.011, 0.098] & 0.215 & 1.000 & inconclusive & mixed (0/0/3) \\
+Mistral & H3a & industrial & 0.029 & [-0.033, 0.087] & 0.435 & 1.000 & inconclusive & mixed (0/0/3) \\
+\midrule
+Mistral & H3b & coco & 0.007 & [-0.041, 0.054] & 0.752 & 1.000 & inconclusive & mixed (0/0/3) \\
+Mistral & H3b & aerial & -0.004 & [-0.062, 0.058] & 0.862 & 1.000 & inconclusive & mixed (0/0/3) \\
+Mistral & H3b & industrial & -0.005 & [-0.026, 0.014] & 0.567 & 1.000 & inconclusive & mixed (0/0/3) \\
+\midrule
+Mistral & H3c & coco & -0.117 & [-0.200, -0.033] & 0.012 & 0.023 & consistent & mixed (1/1/1) \\
+Mistral & H3c & aerial & 0.217 & [0.130, 0.297] & <0.001 & <0.001 & contradicting & mixed (1/1/1) \\
+Mistral & H3c & industrial & 0.039 & [-0.044, 0.122] & 0.398 & 0.398 & inconclusive & mixed (1/1/1) \\
+\midrule
+Mistral & H3d & least familiar - middle (aerial - industrial) & 0.178 & [0.061, 0.296] & 0.004 & 0.007 & contradicting & contradicted (0/2/0) \\
+Mistral & H3d & middle - most familiar (industrial - coco) & 0.156 & [0.039, 0.272] & 0.011 & 0.011 & contradicting & contradicted (0/2/0) \\
+\bottomrule
+\end{tabular}
+\end{table}

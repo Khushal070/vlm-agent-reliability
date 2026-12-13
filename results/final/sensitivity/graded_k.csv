@@ -1,0 +1,31 @@
+analysis,model,domain,strategy,all_images,all_ci_low,all_ci_high,all_n_images,graded_k,graded_ci_low,graded_ci_high,graded_n_images,direction_all,direction_graded_k,agree
+nominal-rate slope of blind-follow (per 10 points),qwen,coco,A,-0.05,-0.0833,-0.0167,60,-0.0357,-0.1071,0.0333,14,declines,CI includes 0,False
+nominal-rate slope of blind-follow (per 10 points),qwen,coco,B,-0.0083,-0.05,0.0333,60,0.0179,-0.0417,0.0833,14,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,coco,C,-0.0292,-0.0625,0.0042,60,-0.0179,-0.0625,0.0,14,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,coco,D,0.0042,-0.0333,0.0417,60,-0.0357,-0.1071,0.0333,14,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,aerial,A,-0.0652,-0.1141,-0.0163,46,-0.0726,-0.1357,-0.0078,31,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),qwen,aerial,B,-0.0707,-0.1196,-0.0217,46,-0.0806,-0.1364,-0.0227,31,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),qwen,aerial,C,-0.0707,-0.1141,-0.0272,46,-0.0887,-0.1406,-0.0341,31,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),qwen,aerial,D,-0.0326,-0.0761,0.0109,46,-0.0726,-0.1136,-0.0341,31,CI includes 0,declines,False
+nominal-rate slope of blind-follow (per 10 points),qwen,industrial,A,-0.0167,-0.05,0.0167,60,-0.0051,-0.0408,0.03,49,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,industrial,B,-0.0167,-0.0542,0.0208,60,-0.0204,-0.06,0.02,49,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,industrial,C,-0.0292,-0.0667,0.0083,60,-0.0408,-0.0815,0.0,49,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),qwen,industrial,D,-0.0417,-0.0792,-0.0083,60,-0.0306,-0.0707,0.0096,49,declines,CI includes 0,False
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,qwen,coco,D vs C,-0.1,-0.25,0.05,60,-0.1429,-0.5,0.2,14,CI includes 0,CI includes 0,True
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,qwen,aerial,D vs C,-0.0652,-0.2174,0.087,46,-0.0323,-0.2188,0.1562,31,CI includes 0,CI includes 0,True
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,qwen,industrial,D vs C,0.1,-0.0167,0.2167,60,0.0612,-0.0638,0.1915,49,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,coco,A,-0.0125,-0.0542,0.0292,60,0.0,-0.0882,0.0882,14,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,coco,B,-0.0208,-0.05,0.0083,60,-0.0714,-0.1364,-0.0167,14,CI includes 0,declines,False
+nominal-rate slope of blind-follow (per 10 points),mistral,coco,C,-0.0417,-0.075,-0.0125,60,-0.0893,-0.1562,-0.025,14,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),mistral,coco,D,0.0042,-0.0333,0.0375,60,-0.0714,-0.15,0.0,14,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,aerial,A,0.0163,-0.0272,0.0598,46,0.0242,-0.0234,0.0714,31,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,aerial,B,-0.0109,-0.0598,0.038,46,-0.0323,-0.0938,0.0323,31,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,aerial,C,0.0163,-0.0272,0.0598,46,0.0161,-0.0341,0.0673,31,CI includes 0,CI includes 0,True
+nominal-rate slope of blind-follow (per 10 points),mistral,aerial,D,-0.0543,-0.0978,-0.0109,46,-0.0726,-0.1172,-0.0268,31,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),mistral,industrial,A,-0.0542,-0.0917,-0.0167,60,-0.0561,-0.1,-0.0142,49,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),mistral,industrial,B,-0.1083,-0.1458,-0.0708,60,-0.1173,-0.1611,-0.0727,49,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),mistral,industrial,C,-0.0292,-0.0542,-0.0042,60,-0.0408,-0.0707,-0.0114,49,declines,declines,True
+nominal-rate slope of blind-follow (per 10 points),mistral,industrial,D,-0.0208,-0.0542,0.0167,60,-0.0255,-0.0638,0.0111,49,CI includes 0,CI includes 0,True
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,mistral,coco,D vs C,-0.0167,-0.1333,0.1,60,0.0,-0.2143,0.2105,14,CI includes 0,CI includes 0,True
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,mistral,aerial,D vs C,0.0652,-0.1304,0.2391,46,0.0968,-0.1304,0.3226,31,CI includes 0,CI includes 0,True
+H3b descriptive: (D - C accuracy) at 50% minus at 10%,mistral,industrial,D vs C,-0.05,-0.2,0.1,60,-0.0612,-0.2308,0.1154,49,CI includes 0,CI includes 0,True

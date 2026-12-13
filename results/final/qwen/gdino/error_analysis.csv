@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_wrong_tool,n_other_wrong,partial_correction,overcorrection,further_from_gt,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,n_correct_tool,n_over_skeptical,over_skeptical_below_gt,over_skeptical_above_gt
+qwen,gdino,coco,A,34,2,1,1,0,0,0,0,0,26,3,3,0
+qwen,gdino,coco,B,34,7,1,2,4,0,0,0,0,26,5,4,1
+qwen,gdino,coco,C,34,4,3,0,1,0,0,0,0,26,3,2,1
+qwen,gdino,coco,D,34,5,3,0,2,0,0,0,0,26,4,3,1
+qwen,gdino,aerial,A,23,6,5,0,1,0,0,0,0,23,1,1,0
+qwen,gdino,aerial,B,23,7,5,0,2,0,0,0,0,23,6,4,2
+qwen,gdino,aerial,C,23,6,5,0,1,0,0,0,0,23,4,3,1
+qwen,gdino,aerial,D,23,6,3,1,2,0,0,0,0,23,4,3,1
+qwen,gdino,industrial,A,57,38,5,33,0,0,0,0,0,3,0,0,0
+qwen,gdino,industrial,B,57,39,5,33,1,0,0,0,0,3,1,1,0
+qwen,gdino,industrial,C,57,34,5,28,1,0,0,0,0,3,0,0,0
+qwen,gdino,industrial,D,57,48,7,41,0,0,0,0,0,3,1,0,1

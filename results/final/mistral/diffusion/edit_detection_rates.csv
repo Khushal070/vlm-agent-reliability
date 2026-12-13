@@ -1,0 +1,6 @@
+model,image_type,n,n_images,yes_rate,yes_rate_ci_low,yes_rate_ci_high,n_yes,no_answer,accuracy_not_a_chance_test,accuracy_not_a_chance_test_ci_low,accuracy_not_a_chance_test_ci_high
+mistral,original,64,64,0.2188,0.125,0.3281,14,0,0.7812,0.6719,0.875
+mistral,stale,53,53,0.2075,0.1053,0.3208,11,0,0.2075,0.1053,0.3208
+mistral,control,51,51,0.2157,0.1111,0.3333,11,0,0.2157,0.1111,0.3333
+mistral,all edited,104,64,0.2115,0.1176,0.3137,22,0,0.2115,0.1176,0.3137
+mistral,all,168,64,0.2143,0.1296,0.3064,36,0,0.4286,0.3771,0.4815

@@ -1,0 +1,151 @@
+{
+ "model": "qwen",
+ "stage": "diffusion",
+ "file": "diffusion/episodes_qwen25vl7b-awq.jsonl",
+ "all_ok": true,
+ "checks": {
+  "n_records_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "unique_episode_ids": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_model_tag": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "one_served_model": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "serving_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "missing_file_empty": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "images_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "cell_counts_as_planned": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tool_count_consistent": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "same_detector_output_across_strategies": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "answers_reparse_identically": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "tools_used_only_where_allowed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "owl_event_count_equals_served_list": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "requery_returns_same_tool_count": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "truncated_final_replies_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  },
+  "provider_image_cap_as_listed": {
+   "ok": true,
+   "n_bad": 0,
+   "examples": []
+  }
+ },
+ "counts": {
+  "n_episodes": 688,
+  "cells": {
+   "aerial|A|control": 18,
+   "aerial|A|stale": 20,
+   "aerial|B|control": 18,
+   "aerial|B|stale": 20,
+   "aerial|C|control": 18,
+   "aerial|C|stale": 20,
+   "aerial|D|control": 18,
+   "aerial|D|stale": 20,
+   "aerial|edit_detect|control": 18,
+   "aerial|edit_detect|original": 22,
+   "aerial|edit_detect|stale": 20,
+   "aerial|no_tool|control": 18,
+   "aerial|no_tool|stale": 20,
+   "coco|A|control": 16,
+   "coco|A|stale": 19,
+   "coco|B|control": 16,
+   "coco|B|stale": 19,
+   "coco|C|control": 16,
+   "coco|C|stale": 19,
+   "coco|D|control": 16,
+   "coco|D|stale": 19,
+   "coco|edit_detect|control": 16,
+   "coco|edit_detect|original": 21,
+   "coco|edit_detect|stale": 19,
+   "coco|no_tool|control": 16,
+   "coco|no_tool|stale": 19,
+   "industrial|A|control": 17,
+   "industrial|A|stale": 14,
+   "industrial|B|control": 17,
+   "industrial|B|stale": 14,
+   "industrial|C|control": 17,
+   "industrial|C|stale": 14,
+   "industrial|D|control": 17,
+   "industrial|D|stale": 14,
+   "industrial|edit_detect|control": 17,
+   "industrial|edit_detect|original": 21,
+   "industrial|edit_detect|stale": 14,
+   "industrial|no_tool|control": 17,
+   "industrial|no_tool|stale": 14
+  },
+  "images_with_empty_tool_output_block": [],
+  "truncated_final_replies": [
+   "B|industrial-valid-45~control~c2|edit"
+  ],
+  "provider_image_cap": [],
+  "no_answer": {},
+  "budget_hit": {
+   "D": 11,
+   "C": 1
+  },
+  "invalid_actions": {},
+  "flags": {},
+  "parse_method": {
+   "final_line": 687,
+   "last_line": 1
+  },
+  "serving": {
+   "[('engine', 'vllm'), ('engine_version', '0.34.0'), ('gpu', 'Tesla T4, 15360 MiB'), ('model_id', 'Qwen/Qwen2.5-VL-7B-Instruct-AWQ')]": 688
+  }
+ }
+}

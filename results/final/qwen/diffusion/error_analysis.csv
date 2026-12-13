@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_wrong_tool,n_other_wrong,partial_correction,overcorrection,further_from_gt,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,n_correct_tool,n_over_skeptical,over_skeptical_below_gt,over_skeptical_above_gt
+qwen,diffusion,coco,A,19,2,0,1,1,0,0,0,0,16,4,3,1
+qwen,diffusion,coco,B,19,6,0,6,0,0,0,0,0,16,6,6,0
+qwen,diffusion,coco,C,19,4,0,2,2,0,0,0,0,16,4,3,1
+qwen,diffusion,coco,D,19,4,0,2,2,0,0,0,0,16,4,3,1
+qwen,diffusion,aerial,A,20,1,0,0,1,0,0,0,0,18,4,3,1
+qwen,diffusion,aerial,B,20,1,0,1,0,0,0,0,0,18,4,4,0
+qwen,diffusion,aerial,C,20,1,0,0,1,0,0,0,0,18,3,3,0
+qwen,diffusion,aerial,D,20,1,0,0,1,0,0,0,0,18,5,4,1
+qwen,diffusion,industrial,A,14,6,0,0,6,0,0,0,0,17,8,0,8
+qwen,diffusion,industrial,B,14,3,0,0,3,0,0,0,0,17,7,3,4
+qwen,diffusion,industrial,C,14,5,0,0,5,0,0,0,0,17,8,0,8
+qwen,diffusion,industrial,D,14,6,0,0,6,0,0,0,0,17,8,0,8

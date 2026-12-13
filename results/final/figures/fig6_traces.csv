@@ -1,0 +1,5 @@
+panel,example,episode_id,strategy,domain,image_id,rate,gt,tool_count,answer,bucket,evidence,discrepancy,caption
+a,Correct override,qwen25vl7b-awq|D|industrial-test-34|0.50,D,industrial,industrial-test-34,0.5,8,4,8,correct_override,zoom_contradicted,4,"D stated ""8 visible"" before its first tool call, so the zoom confirmed its own count, and D misreported OWLv2's result (OWLv2 found 0)."
+b,Blind-follow,qwen25vl7b-awq|A|industrial-test-34|0.50,A,industrial,industrial-test-34,0.5,8,4,4,blind_follow,not_verified,4,
+c,Verified but deferred,qwen25vl7b-awq|D|aerial-test-9|0.30,D,aerial,aerial-test-9,0.3,6,4,4,bf_verified_contradicted_deferred_zoom,zoom_contradicted,2,
+d,Over-skepticism (0% error),qwen25vl7b-awq|D|aerial-train-128|0.00,D,aerial,aerial-train-128,0.0,14,14,13,over_skeptical_verified,owl_only_contradicted,0,

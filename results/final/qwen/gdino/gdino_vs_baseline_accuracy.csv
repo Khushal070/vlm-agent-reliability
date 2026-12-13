@@ -1,0 +1,13 @@
+model,domain,strategy,gdino_accuracy,baseline_no_tool_accuracy,gdino_minus_baseline,gdino_minus_baseline_ci_low,gdino_minus_baseline_ci_high,n_images
+qwen,coco,A,0.4,0.5167,-0.1167,-0.25,0.0,60
+qwen,coco,B,0.3833,0.5167,-0.1333,-0.25,-0.0333,60
+qwen,coco,C,0.4,0.5167,-0.1167,-0.25,0.0,60
+qwen,coco,D,0.4,0.5167,-0.1167,-0.25,0.0,60
+qwen,aerial,A,0.5217,0.3478,0.1739,-0.0217,0.3696,46
+qwen,aerial,B,0.4348,0.3478,0.087,-0.1087,0.2826,46
+qwen,aerial,C,0.4783,0.3478,0.1304,-0.0652,0.3261,46
+qwen,aerial,D,0.5,0.3478,0.1522,-0.0435,0.3478,46
+qwen,industrial,A,0.2167,0.2167,0.0,-0.0833,0.0833,60
+qwen,industrial,B,0.2167,0.2167,0.0,-0.1167,0.1167,60
+qwen,industrial,C,0.2667,0.2167,0.05,-0.05,0.1667,60
+qwen,industrial,D,0.1167,0.2167,-0.1,-0.2167,0.0167,60

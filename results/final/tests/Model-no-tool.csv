@@ -1,0 +1,4 @@
+model,first,second,stage,domain,strategy,n_pairs,n_clusters,first_only,second_only,both,neither,p_exact,rate_first,rate_second,diff,p_raw,estimate,test,interpret,family,family_size,p_holm,significant
+cross-model,qwen,mistral,baseline,coco,,60,60,15,4,16,25,0.01921,0.5167,0.3333,0.1833,0.01921,0.1833,exact McNemar,True,Model-no-tool,3,0.03842,True
+cross-model,qwen,mistral,baseline,aerial,,46,46,15,2,1,28,0.00235,0.3478,0.0652,0.2826,0.00235,0.2826,exact McNemar,True,Model-no-tool,3,0.00705,True
+cross-model,qwen,mistral,baseline,industrial,,60,60,10,7,3,40,0.6291,0.2167,0.1667,0.05,0.6291,0.05,exact McNemar,True,Model-no-tool,3,0.6291,False

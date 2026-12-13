@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_episodes,n_images,tool_calls_per_episode,prompt_tokens_per_episode,completion_tokens_per_episode,budget_hits,budget_hit_rate,invalid_actions,no_answer,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,truncated_final_replies,missing
+mistral,gdino,coco,A,60,60,0.0,590,61,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,coco,B,60,60,0.0,619,113,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,coco,C,60,60,0.2,901,87,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,coco,D,60,60,0.5667,2604,130,1,0.0167,0,0,0,0,0,0,0,0
+mistral,gdino,aerial,A,46,46,0.0,844,56,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,aerial,B,46,46,0.0,873,343,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,aerial,C,46,46,0.7609,2308,155,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,aerial,D,46,46,2.6522,10221,287,5,0.1087,0,0,0,0,0,0,0,0
+mistral,gdino,industrial,A,60,60,0.0,1355,58,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,industrial,B,60,60,0.0,1384,98,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,industrial,C,60,60,1.7,4475,169,0,0.0,0,0,0,0,0,0,0,0
+mistral,gdino,industrial,D,60,60,2.2,7529,247,0,0.0,0,0,0,0,0,0,0,0

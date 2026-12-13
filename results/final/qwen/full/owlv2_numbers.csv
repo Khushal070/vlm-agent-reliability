@@ -1,0 +1,4 @@
+domain,owl_exact_stage_images,owl_false_alarm_image_level,owl_false_alarm_episode_level,owl_false_alarm_episode_level_n,owl_images
+coco,0.267,0.733,0.7273,22,all manifest images (results/checks/verifier_false_alarm.csv)
+aerial,0.717,0.283,0.5,10,all manifest images (results/checks/verifier_false_alarm.csv)
+industrial,0.1,0.9,0.9057,53,all manifest images (results/checks/verifier_false_alarm.csv)

@@ -1,0 +1,13 @@
+model,stage,domain,strategy,n_episodes,n_images,tool_calls_per_episode,prompt_tokens_per_episode,completion_tokens_per_episode,budget_hits,budget_hit_rate,invalid_actions,no_answer,no_answer_no_parseable_answer,no_answer_bound_or_range,no_answer_empty_reply,no_answer_context_overflow,truncated_final_replies,missing
+qwen,full,coco,A,240,60,0.0,857,16,0,0.0,0,0,0,0,0,0,0,0
+qwen,full,coco,B,240,60,0.0,886,94,0,0.0,0,0,0,0,0,0,1,0
+qwen,full,coco,C,240,60,1.7917,4289,66,17,0.0708,0,0,0,0,0,0,0,0
+qwen,full,coco,D,240,60,1.4417,5088,90,19,0.0792,0,1,1,0,0,0,0,0
+qwen,full,aerial,A,184,46,0.0,804,17,0,0.0,0,0,0,0,0,0,0,0
+qwen,full,aerial,B,184,46,0.0,833,141,0,0.0,0,0,0,0,0,0,0,0
+qwen,full,aerial,C,184,46,2.038,4473,76,17,0.0924,0,1,1,0,0,0,0,0
+qwen,full,aerial,D,184,46,1.3098,5558,97,14,0.0761,0,0,0,0,0,0,0,0
+qwen,full,industrial,A,240,60,0.0,1750,17,0,0.0,0,0,0,0,0,0,0,0
+qwen,full,industrial,B,240,60,0.0,1779,229,0,0.0,0,3,3,0,0,0,7,0
+qwen,full,industrial,C,240,60,3.0125,9833,53,9,0.0375,0,0,0,0,0,0,0,0
+qwen,full,industrial,D,240,60,2.5875,9784,57,11,0.0458,0,0,0,0,0,0,0,0
