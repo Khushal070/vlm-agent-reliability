@@ -1,5 +1,5 @@
 # Colab GPU stack (free-tier T4; serves Qwen2.5-VL-7B-Instruct-AWQ in fp16, D-20).
 # vllm pins torch==2.14.0 and transformers>=5.16.1,<5.23.0 itself. HF fallback stack: requirements-hf.txt.
-# Exact resolved versions are recorded in results/*/run_meta_*.json and the notebook's version cell,
-# and will be pinned here after the first Colab install.
+# The versions every Qwen run resolved to (torch 2.14.0, transformers 5.22.2, accelerate 1.16.0) are recorded in
+# results/*/run_meta_*.json and listed in the "Libraries and versions" table of README.md.
 vllm==0.34.0
