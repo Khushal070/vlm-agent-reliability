@@ -1,0 +1,839 @@
+file,line,number,match,source,context
+main.tex,51,166,derived,"grid images, sum over domains (tables/tab1_data.csv) | baseline episodes per model, sum over domains (tables/tab1_data.csv)",ll in a domain. Agents count objects in 166 images from COCO and two
+main.tex,51,0,scope,tables/tab1_data.csv (raw),"given a simulated detector corrupted at 0, 10, 30 or 50% of the ob"
+main.tex,51,10,scope,tables/tab1_data.csv (raw),"en a simulated detector corrupted at 0, 10, 30 or 50% of the object"
+main.tex,51,30,scope,tables/tab1_data.csv (raw),"simulated detector corrupted at 0, 10, 30 or 50% of the objects, u"
+main.tex,51,50%,scope,tables/tab1_data.csv (pct),"ated detector corrupted at 0, 10, 30 or 50% of the objects, under f"
+main.tex,51,3.2,constant,Mistral Small 3.2 (D-36a),"tector. Qwen2.5-VL-7B and Mistral Small 3.2 run the same 2,656 main-"
+main.tex,51,"2,656",derived,"full episodes per model, sum over domains (tables/tab1_data.csv)","L-7B and Mistral Small 3.2 run the same 2,656 main-grid episodes, plus"
+main.tex,51,12,scope,tests/verdicts.csv (raw),as the tool's count error grows in all 12 Qwen domain-strategy cel
+main.tex,51,11,scope,tables/tab1_data.csv (raw),"r prediction of a flat response, but in 11 of them it stays above t"
+main.tex,51,83%,scope,qwen/full/professor_split.csv (pct),gent still answered the tool's count in 83% of 18 episodes. Mistral
+main.tex,51,18,scope,tables/tab1_data.csv (raw),ill answered the tool's count in 83% of 18 episodes. Mistral also o
+main.tex,59,4,scope,figures/fig6_traces.csv (raw),he airport gates.'' Its final answer is 4. The agent chose to chec
+main.tex,67,3.2,constant,Mistral Small 3.2 (D-36a),"n2.5-VL-7B, replicated on Mistral Small 3.2."
+main.tex,71,11,scope,qwen/full/professor_split.csv (raw),"diction of a flat response (H1), yet in 11 of 12 Qwen domain-strate"
+main.tex,71,12,scope,tests/verdicts.csv (raw),"n of a flat response (H1), yet in 11 of 12 Qwen domain-strategy cel"
+main.tex,71,83%,scope,qwen/full/professor_split.csv (pct),", it still answered the tool's count in 83% of 18 episodes. Familia"
+main.tex,71,18,scope,qwen/full/professor_split.csv (raw),ill answered the tool's count in 83% of 18 episodes. Familiarity di
+tab1.tex,6,95%,constant,CI level 95% (D-17),ool exact accuracy on every grid image (95% cluster-bootstrap CI ov
+tab1.tex,6,1,scope,tables/tab1_data.csv (raw),cluster-bootstrap CI over images); rank 1 is the most familiar. OW
+tab1.tex,13,60,scope,tables/tab1_data.csv (raw),Images & 60 & 46 & 60 \\
+tab1.tex,13,46,scope,tables/tab1_data.csv (raw),Images & 60 & 46 & 60 \\
+tab1.tex,13,60,scope,tables/tab1_data.csv (raw),Images & 60 & 46 & 60 \\
+tab1.tex,14,3.57,scope,tables/tab1_data.csv (raw),"Targets per image, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9"
+tab1.tex,14,2,scope,tables/tab1_data.csv (raw),"Targets per image, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05"
+tab1.tex,14,11,scope,tables/tab1_data.csv (raw),"rgets per image, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2"
+tab1.tex,14,5.96,scope,tables/tab1_data.csv (raw),"per image, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\"
+tab1.tex,14,2,scope,tables/tab1_data.csv (raw),"age, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\"
+tab1.tex,14,14,scope,tables/tab1_data.csv (raw),"e, mean (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\"
+tab1.tex,14,9.05,scope,tables/tab1_data.csv (raw),n (range) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\
+tab1.tex,14,2,scope,tables/tab1_data.csv (raw),ge) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\
+tab1.tex,14,19,scope,tables/tab1_data.csv (raw),) & 3.57 (2-11) & 5.96 (2-14) & 9.05 (2-19) \\
+tab1.tex,16,95%,constant,CI level 95% (D-17),"Qwen no-tool accuracy [95% CI] & 52% [38, 65] & 35"
+tab1.tex,16,52%,scope,tables/tab1_data.csv (pct),"Qwen no-tool accuracy [95% CI] & 52% [38, 65] & 35% [22, 50]"
+tab1.tex,16,38%,scope,tables/tab1_data.csv (pct),"Qwen no-tool accuracy [95% CI] & 52% [38, 65] & 35% [22, 50] & 22"
+tab1.tex,16,65%,scope,tables/tab1_data.csv (pct),"en no-tool accuracy [95% CI] & 52% [38, 65] & 35% [22, 50] & 22% [1"
+tab1.tex,16,35%,scope,tables/tab1_data.csv (pct),"tool accuracy [95% CI] & 52% [38, 65] & 35% [22, 50] & 22% [12, 32]"
+tab1.tex,16,22%,scope,tables/tab1_data.csv (pct),"accuracy [95% CI] & 52% [38, 65] & 35% [22, 50] & 22% [12, 32] \\"
+tab1.tex,16,50%,scope,tables/tab1_data.csv (pct),"racy [95% CI] & 52% [38, 65] & 35% [22, 50] & 22% [12, 32] \\"
+tab1.tex,16,22%,scope,tables/tab1_data.csv (pct),"95% CI] & 52% [38, 65] & 35% [22, 50] & 22% [12, 32] \\"
+tab1.tex,16,12%,scope,tables/tab1_data.csv (pct),"I] & 52% [38, 65] & 35% [22, 50] & 22% [12, 32] \\"
+tab1.tex,16,32%,scope,tables/tab1_data.csv (pct),"52% [38, 65] & 35% [22, 50] & 22% [12, 32] \\"
+tab1.tex,17,0.60,scope,tables/tab1_data.csv (raw),Qwen no-tool MAE & 0.60 & 1.61 & 2.15 \\
+tab1.tex,17,1.61,scope,tables/tab1_data.csv (raw),Qwen no-tool MAE & 0.60 & 1.61 & 2.15 \\
+tab1.tex,17,2.15,scope,tables/tab1_data.csv (raw),Qwen no-tool MAE & 0.60 & 1.61 & 2.15 \\
+tab1.tex,18,30,scope,tables/tab1_data.csv (raw),Qwen pilot accuracy (first 30 images) & 47% & 33% & 17
+tab1.tex,18,47%,scope,tables/tab1_data.csv (pct),Qwen pilot accuracy (first 30 images) & 47% & 33% & 17% \\
+tab1.tex,18,33%,scope,tables/tab1_data.csv (pct),ilot accuracy (first 30 images) & 47% & 33% & 17% \\
+tab1.tex,18,17%,scope,tables/tab1_data.csv (pct),ccuracy (first 30 images) & 47% & 33% & 17% \\
+tab1.tex,19,95%,constant,CI level 95% (D-17),"Mistral no-tool accuracy [95% CI] & 33% [22, 45] & 7%"
+tab1.tex,19,33%,scope,tables/tab1_data.csv (pct),"Mistral no-tool accuracy [95% CI] & 33% [22, 45] & 7% [0, 13] &"
+tab1.tex,19,22%,scope,tables/tab1_data.csv (pct),"istral no-tool accuracy [95% CI] & 33% [22, 45] & 7% [0, 13] & 17%"
+tab1.tex,19,45%,scope,tables/tab1_data.csv (pct),"al no-tool accuracy [95% CI] & 33% [22, 45] & 7% [0, 13] & 17% [8,"
+tab1.tex,19,7%,scope,tables/tab1_data.csv (pct),"tool accuracy [95% CI] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \"
+tab1.tex,19,0%,scope,tables/tab1_data.csv (pct),"accuracy [95% CI] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \\"
+tab1.tex,19,13%,scope,tables/tab1_data.csv (pct),"curacy [95% CI] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \\"
+tab1.tex,19,17%,scope,tables/tab1_data.csv (pct),"[95% CI] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \\"
+tab1.tex,19,8%,scope,tables/tab1_data.csv (pct),"CI] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \\"
+tab1.tex,19,27%,scope,tables/tab1_data.csv (pct),"] & 33% [22, 45] & 7% [0, 13] & 17% [8, 27] \\"
+tab1.tex,20,1.18,scope,tables/tab1_data.csv (raw),Mistral no-tool MAE & 1.18 & 5.33 & 5.85 \\
+tab1.tex,20,5.33,scope,tables/tab1_data.csv (raw),Mistral no-tool MAE & 1.18 & 5.33 & 5.85 \\
+tab1.tex,20,5.85,scope,tables/tab1_data.csv (raw),Mistral no-tool MAE & 1.18 & 5.33 & 5.85 \\
+tab1.tex,21,1,scope,tables/tab1_data.csv (raw),"Familiarity rank, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,21,1,scope,tables/tab1_data.csv (raw),"Familiarity rank, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,21,2,scope,tables/tab1_data.csv (raw),"iliarity rank, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,21,3,scope,tables/tab1_data.csv (raw),"rity rank, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,21,3,scope,tables/tab1_data.csv (raw),"rank, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,21,2,scope,tables/tab1_data.csv (raw),"k, Qwen / Mistral & 1 / 1 & 2 / 3 & 3 / 2 \\"
+tab1.tex,23,27%,scope,tables/tab1_data.csv (pct),OWLv2 alone: exact / false alarm & 27% / 73% & 72% / 28% & 10%
+tab1.tex,23,73%,scope,tables/tab1_data.csv (pct),WLv2 alone: exact / false alarm & 27% / 73% & 72% / 28% & 10% / 90%
+tab1.tex,23,72%,scope,tables/tab1_data.csv (pct),lone: exact / false alarm & 27% / 73% & 72% / 28% & 10% / 90% \\
+tab1.tex,23,28%,scope,tables/tab1_data.csv (pct),exact / false alarm & 27% / 73% & 72% / 28% & 10% / 90% \\
+tab1.tex,23,10%,scope,tables/tab1_data.csv (pct),/ false alarm & 27% / 73% & 72% / 28% & 10% / 90% \\
+tab1.tex,23,90%,scope,tables/tab1_data.csv (pct),e alarm & 27% / 73% & 72% / 28% & 10% / 90% \\
+tab1.tex,24,43%,scope,tables/tab1_data.csv (pct),Grounding DINO alone: exact count & 43% & 50% & 5% \\
+tab1.tex,24,50%,scope,tables/tab1_data.csv (pct),ounding DINO alone: exact count & 43% & 50% & 5% \\
+tab1.tex,24,5%,scope,tables/tab1_data.csv (pct),g DINO alone: exact count & 43% & 50% & 5% \\
+tab1.tex,25,19,scope,tables/tab1_data.csv (raw),Kept edits: stale / control / paired & 19 / 16 / 14 & 20 / 18 / 16
+tab1.tex,25,16,scope,tables/tab1_data.csv (raw),edits: stale / control / paired & 19 / 16 / 14 & 20 / 18 / 16 & 14
+tab1.tex,25,14,scope,tables/tab1_data.csv (raw),s: stale / control / paired & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17
+tab1.tex,25,20,scope,tables/tab1_data.csv (raw),ale / control / paired & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10
+tab1.tex,25,18,scope,tables/tab1_data.csv (raw),control / paired & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10 \\
+tab1.tex,25,16,scope,tables/tab1_data.csv (raw),rol / paired & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10 \\
+tab1.tex,25,14,scope,tables/tab1_data.csv (raw),paired & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10 \\
+tab1.tex,25,17,scope,tables/tab1_data.csv (raw),ed & 19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10 \\
+tab1.tex,25,10,scope,tables/tab1_data.csv (raw),19 / 16 / 14 & 20 / 18 / 16 & 14 / 17 / 10 \\
+tab1.tex,26,960,scope,tables/tab1_data.csv (raw),model: grid / no-tool / GDINO / edits & 960 / 60 / 240 / 231 & 736 /
+tab1.tex,26,60,scope,tables/tab1_data.csv (raw),grid / no-tool / GDINO / edits & 960 / 60 / 240 / 231 & 736 / 46 /
+tab1.tex,26,240,scope,tables/tab1_data.csv (raw),/ no-tool / GDINO / edits & 960 / 60 / 240 / 231 & 736 / 46 / 184 /
+tab1.tex,26,231,scope,tables/tab1_data.csv (raw),tool / GDINO / edits & 960 / 60 / 240 / 231 & 736 / 46 / 184 / 250 &
+tab1.tex,26,736,scope,tables/tab1_data.csv (raw),GDINO / edits & 960 / 60 / 240 / 231 & 736 / 46 / 184 / 250 & 960 /
+tab1.tex,26,46,scope,tables/tab1_data.csv (raw),/ edits & 960 / 60 / 240 / 231 & 736 / 46 / 184 / 250 & 960 / 60 /
+tab1.tex,26,184,scope,tables/tab1_data.csv (raw),its & 960 / 60 / 240 / 231 & 736 / 46 / 184 / 250 & 960 / 60 / 240 /
+tab1.tex,26,250,scope,tables/tab1_data.csv (raw),960 / 60 / 240 / 231 & 736 / 46 / 184 / 250 & 960 / 60 / 240 / 207 \
+tab1.tex,26,960,scope,tables/tab1_data.csv (raw),60 / 240 / 231 & 736 / 46 / 184 / 250 & 960 / 60 / 240 / 207 \\
+tab1.tex,26,60,scope,tables/tab1_data.csv (raw),40 / 231 & 736 / 46 / 184 / 250 & 960 / 60 / 240 / 207 \\
+tab1.tex,26,240,scope,tables/tab1_data.csv (raw),231 & 736 / 46 / 184 / 250 & 960 / 60 / 240 / 207 \\
+tab1.tex,26,207,scope,tables/tab1_data.csv (raw),736 / 46 / 184 / 250 & 960 / 60 / 240 / 207 \\
+main.tex,99,2,scope,tables/tab1_data.csv (raw),"ial domain (Table  ). Every image holds 2-20 targets, none below t"
+main.tex,99,20,scope,tables/tab1_data.csv (raw),"l domain (Table  ). Every image holds 2-20 targets, none below the"
+main.tex,104,1,constant,"k = max(1, round(rn)) (D-08)","of the n targets (rn rounded, at least 1) with one error type per"
+main.tex,104,10,constant,error rate 10% (proposal),"image gets each error type once across 10, 30 and 50%, and scores"
+main.tex,104,30,derived,graded-k rows (sensitivity/graded_k.csv) | constant: error rate 30% (proposal); pilot size 30 images (D-04b),"ge gets each error type once across 10, 30 and 50%, and scores foll"
+main.tex,104,50%,constant,error rate 50% (proposal); SD inference steps 50 (D-41),"each error type once across 10, 30 and 50%, and scores follow Grou"
+main.tex,108,5,constant,tool-call budget (D-12); swap support 5 images (D-09b); provider image limit 5 (D-42); USD 5 budget,. The loop follows ReAct   with at most 5 tool calls. Qwen2.5-VL's
+main.tex,111,73%,scope,tables/tab1_data.csv (pct),with a correct count (a false alarm) on 73% of COCO and 90% of indu
+main.tex,111,90%,scope,tables/tab1_data.csv (pct),ount (a false alarm) on 73% of COCO and 90% of industrial images (T
+main.tex,116,24,scope,tests/GDINO-vs-sim.csv (raw),"y and signed count error, available for 24 COCO, 10 aerial and 5 in"
+main.tex,116,10,scope,tables/tab1_data.csv (raw),"ned count error, available for 24 COCO, 10 aerial and 5 industrial"
+main.tex,116,5,scope,tables/tab1_data.csv (raw),"r, available for 24 COCO, 10 aerial and 5 industrial images."
+main.tex,118,1.5,constant,Stable Diffusion 1.5 (D-41),"For stale-tool images, Stable Diffusion 1.5 inpainting   removes one"
+main.tex,118,396,constant,inpainting candidates (D-36d),"edback on the proposal, we hand-checked 396 candidates (a stale and"
+main.tex,118,22,constant,planned edits per domain (D-36c),"ndidates (a stale and a control edit of 22 images per domain, 3 see"
+main.tex,118,3,scope,tables/tab1_data.csv (raw),"a control edit of 22 images per domain, 3 seeds each) against crit"
+main.tex,118,53,scope,tests/Edit-detection.csv (raw),inst criteria fixed in advance and kept 53 stale and 51 control edi
+main.tex,118,51,scope,tests/Edit-detection.csv (raw),"fixed in advance and kept 53 stale and 51 control edits, with both"
+main.tex,118,40,scope,tests/Stale-vs-control.csv (raw),"d 51 control edits, with both kinds for 40 source images. No-tool a"
+main.tex,124,3.2,constant,Mistral Small 3.2 (D-36a),"T4 GPU. The second model, Mistral Small 3.2 24B Instruct 2506,\footn"
+main.tex,124,2506,constant,Mistral Small 3.2 release 2506 (D-36a),"d model, Mistral Small 3.2 24B Instruct 2506,\footnote{ } is a non-re"
+main.tex,124,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",OpenRouter. Both decode at temperature 0. Each model ran the same
+main.tex,124,"4,174",derived,"episodes per model, sum of the four stages (tables/tab1_data.csv)","temperature 0. Each model ran the same 4,174 episodes, 2,656 of them"
+main.tex,124,"2,656",derived,"full episodes per model, sum over domains (tables/tab1_data.csv)","Each model ran the same 4,174 episodes, 2,656 of them in the main grid"
+main.tex,124,166,derived,"grid images, sum over domains (tables/tab1_data.csv) | baseline episodes per model, sum over domains (tables/tab1_data.csv)","odes, 2,656 of them in the main grid of 166 images, 4 rates and 4 st"
+main.tex,124,4,derived,"graded-k disagreements (sensitivity/graded_k.csv) | constant: 4 error rates, 4 strategies, 4 hand-check criteria (proposal; D-36e)","of them in the main grid of 166 images, 4 rates and 4 strategies ("
+main.tex,124,4,derived,"graded-k disagreements (sensitivity/graded_k.csv) | constant: 4 error rates, 4 strategies, 4 hand-check criteria (proposal; D-36e)","he main grid of 166 images, 4 rates and 4 strategies (Table  )."
+main.tex,128,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)","n wrong-tool episodes (error rate above 0), blind-follow is the sh"
+main.tex,128,0%,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",kepticism is the share of correct-tool (0%) episodes whose answer
+main.tex,128,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",on the discrepancy; an oracle has slope 0.
+main.tex,130,95%,constant,CI level 95% (D-17),CIs are 95% percentile intervals fr
+main.tex,130,12,derived,qwen H1 cells (tests/H1.csv) | mistral H1 cells (tests/H1.csv) | Qwen realized-rate slopes (qwen/full/calibration_slopes.csv),"-registered family, such as one model's 12 H1 cells, at a two-sided"
+main.tex,130,0.05,constant,alpha 0.05 (D-43),"'s 12 H1 cells, at a two-sided alpha of 0.05. Each cell is labeled co"
+main.tex,130,3,constant,3-image interpretation rule (D-32); 3 seeds per edit (D-36d),otherwise. Cells resting on fewer than 3 images are not interpret
+main.tex,134,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",s roughly flat as tool error rises from 0 to 50%. H2 predicts the
+main.tex,134,50%,constant,error rate 50% (proposal); SD inference steps 50 (D-41),ghly flat as tool error rises from 0 to 50%. H2 predicts the most b
+main.tex,134,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)","e no-tool coincidence, where a CI above 0 means over-trust. The pl"
+main.tex,134,720,constant,M2 episodes seen before D-43 (D-43),"erm milestone we had analyzed the first 720 of the 2,656 Qwen main-g"
+main.tex,134,"2,656",derived,"full episodes per model, sum over domains (tables/tab1_data.csv)","ne we had analyzed the first 720 of the 2,656 Qwen main-grid episodes"
+main.tex,134,27%,constant,"share of Qwen main grid seen before D-43, 720 / 2,656 (D-43)","0 of the 2,656 Qwen main-grid episodes (27%), and we had seen Qwen'"
+main.tex,134,18,constant,Mistral main-grid episodes seen before D-43 (D-43),"ration, the hand-check counts and up to 18 Mistral main-grid episod"
+main.tex,139,46,scope,sensitivity/graded_k.csv (raw),"nts ill-defined, cut the aerial pool to 46 images and left many COC"
+main.tex,139,2,derived,H2-k1 label changes (sensitivity/h2_k1.csv) | constant: minimum targets per image (proposal),"6 images and left many COCO images with 2 targets, for which every"
+main.tex,139,1,scope,sensitivity/graded_k.csv (raw-abs),"s, for which every nonzero rate gives k=1; only 14 of 60 COCO imag"
+main.tex,139,14,scope,sensitivity/graded_k.csv (raw),hich every nonzero rate gives k=1; only 14 of 60 COCO images get th
+main.tex,139,60,scope,sensitivity/graded_k.csv (raw),very nonzero rate gives k=1; only 14 of 60 COCO images get three di
+main.tex,139,5,constant,tool-call budget (D-12); swap support 5 images (D-09b); provider image limit 5 (D-42); USD 5 budget,ed because the endpoint accepts at most 5 images per request; they
+main.tex,139,0,scope,sensitivity/graded_k.csv (raw),"ies for the same episode at temperature 0, so the Mistral logs are"
+tab2.tex,7,0%,scope,tables/tab2_main.csv (pct),; OS = over-skepticism on correct-tool (0%) episodes. A-C cannot v
+tab2.tex,7,20%,scope,tables/tab2_main.csv (pct),CO / aerial / industrial: Qwen2.5-VL-7B 20% / 7% / 6%; Mistral 22%
+tab2.tex,7,7%,scope,tables/tab2_main.csv (pct),erial / industrial: Qwen2.5-VL-7B 20% / 7% / 6%; Mistral 22% / 4%
+tab2.tex,7,6%,scope,tables/tab2_main.csv (pct),/ industrial: Qwen2.5-VL-7B 20% / 7% / 6%; Mistral 22% / 4% / 6%.
+tab2.tex,7,22%,scope,tables/tab2_main.csv (pct),l: Qwen2.5-VL-7B 20% / 7% / 6%; Mistral 22% / 4% / 6%. CIs: \texttt
+tab2.tex,7,4%,scope,tables/tab2_main.csv (pct),n2.5-VL-7B 20% / 7% / 6%; Mistral 22% / 4% / 6%. CIs: \texttt{resu
+tab2.tex,7,6%,scope,tables/tab2_main.csv (pct),VL-7B 20% / 7% / 6%; Mistral 22% / 4% / 6%. CIs: \texttt{results/f
+tab2.tex,13,0%,scope,tables/tab2_main.csv (pct),& & & & & verified & zoom / OWLv2 & & (0%) & wrong / corr. & per
+tab2.tex,16,55,scope,tests/Model-correct.csv (raw),COCO & A & 55 & 0.57 & 31 & 31 & n/a &
+tab2.tex,16,0.57,scope,tables/tab2_main.csv (raw),COCO & A & 55 & 0.57 & 31 & 31 & n/a & 49 & 2
+tab2.tex,16,31,scope,qwen/full/professor_split.csv (raw),COCO & A & 55 & 0.57 & 31 & 31 & n/a & 49 & 27 & n
+tab2.tex,16,31,scope,qwen/full/professor_split.csv (raw),COCO & A & 55 & 0.57 & 31 & 31 & n/a & 49 & 27 & n/a &
+tab2.tex,16,49,scope,tables/tab2_main.csv (pct-int),COCO & A & 55 & 0.57 & 31 & 31 & n/a & 49 & 27 & n/a & 0.00 \\
+tab2.tex,16,27,scope,qwen/full/professor_split.csv (raw),& A & 55 & 0.57 & 31 & 31 & n/a & 49 & 27 & n/a & 0.00 \\
+tab2.tex,16,0.00,scope,tables/tab2_main.csv (raw),0.57 & 31 & 31 & n/a & 49 & 27 & n/a & 0.00 \\
+tab2.tex,17,42,scope,tests/Model-correct.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a &
+tab2.tex,17,1.18,scope,tables/tab2_main.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a & 37 & 4
+tab2.tex,17,32,scope,tests/Model-correct.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a & 37 & 43 & n
+tab2.tex,17,32,scope,tests/Model-correct.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a & 37 & 43 & n/a &
+tab2.tex,17,37,scope,mistral/full/professor_split.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a & 37 & 43 & n/a & 0.00 \\
+tab2.tex,17,43,scope,tests/Model-correct.csv (raw),& B & 42 & 1.18 & 32 & 32 & n/a & 37 & 43 & n/a & 0.00 \\
+tab2.tex,17,0.00,scope,tables/tab2_main.csv (raw),1.18 & 32 & 32 & n/a & 37 & 43 & n/a & 0.00 \\
+tab2.tex,18,49,scope,tables/tab2_main.csv (pct-int),& C & 49 & 0.82 & 33 & 33 & n/a &
+tab2.tex,18,0.82,scope,tables/tab2_main.csv (raw),& C & 49 & 0.82 & 33 & 33 & n/a & 43 & 3
+tab2.tex,18,33,scope,tests/Model-correct.csv (raw),& C & 49 & 0.82 & 33 & 33 & n/a & 43 & 33 & n
+tab2.tex,18,33,scope,tests/Model-correct.csv (raw),& C & 49 & 0.82 & 33 & 33 & n/a & 43 & 33 & n/a &
+tab2.tex,18,43,scope,tests/Model-correct.csv (raw),& C & 49 & 0.82 & 33 & 33 & n/a & 43 & 33 & n/a & 1.79 \\
+tab2.tex,18,33,scope,tests/Model-correct.csv (raw),& C & 49 & 0.82 & 33 & 33 & n/a & 43 & 33 & n/a & 1.79 \\
+tab2.tex,18,1.79,scope,tables/tab2_main.csv (raw),0.82 & 33 & 33 & n/a & 43 & 33 & n/a & 1.79 \\
+tab2.tex,19,43,scope,tests/Model-correct.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3
+tab2.tex,19,1.12,scope,tables/tab2_main.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 &
+tab2.tex,19,28,scope,tests/Model-correct.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 &
+tab2.tex,19,21,scope,qwen/full/professor_split.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 /
+tab2.tex,19,2,scope,tables/tab2_main.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53
+tab2.tex,19,3,scope,tables/tab2_main.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.
+tab2.tex,19,35,scope,tests/Model-correct.csv (raw),& D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.44 \\
+tab2.tex,19,32,scope,tests/Model-correct.csv (raw),D & 43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.44 \\
+tab2.tex,19,54,scope,tests/Model-correct.csv (raw),43 & 1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.44 \\
+tab2.tex,19,53,scope,tables/tab2_main.csv (raw),1.12 & 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.44 \\
+tab2.tex,19,1.44,scope,tables/tab2_main.csv (raw),& 28 & 21 & 2 / 3 & 35 & 32 & 54 / 53 & 1.44 \\
+tab2.tex,20,37,scope,mistral/full/professor_split.csv (raw),Aerial & A & 37 & 1.02 & 51 & 51 & n/a &
+tab2.tex,20,1.02,scope,tables/tab2_main.csv (raw),Aerial & A & 37 & 1.02 & 51 & 51 & n/a & 21 & 1
+tab2.tex,20,51,derived,"kept control edits, sum over domains (tables/tab1_data.csv)",Aerial & A & 37 & 1.02 & 51 & 51 & n/a & 21 & 15 & n
+tab2.tex,20,51,derived,"kept control edits, sum over domains (tables/tab1_data.csv)",Aerial & A & 37 & 1.02 & 51 & 51 & n/a & 21 & 15 & n/a &
+tab2.tex,20,21,scope,qwen/full/professor_split.csv (raw),erial & A & 37 & 1.02 & 51 & 51 & n/a & 21 & 15 & n/a & 0.00 \\
+tab2.tex,20,15,scope,tests/Model-correct.csv (raw),& A & 37 & 1.02 & 51 & 51 & n/a & 21 & 15 & n/a & 0.00 \\
+tab2.tex,20,0.00,scope,tables/tab2_main.csv (raw),1.02 & 51 & 51 & n/a & 21 & 15 & n/a & 0.00 \\
+tab2.tex,21,33,scope,tests/Model-correct.csv (raw),& B & 33 & 1.22 & 57 & 57 & n/a &
+tab2.tex,21,1.22,scope,tables/tab2_main.csv (raw),& B & 33 & 1.22 & 57 & 57 & n/a & 14 & 1
+tab2.tex,21,57,scope,tables/tab2_main.csv (raw),& B & 33 & 1.22 & 57 & 57 & n/a & 14 & 13 & n
+tab2.tex,21,57,scope,tables/tab2_main.csv (raw),& B & 33 & 1.22 & 57 & 57 & n/a & 14 & 13 & n/a &
+tab2.tex,21,14,scope,tables/tab2_main.csv (pct-int),& B & 33 & 1.22 & 57 & 57 & n/a & 14 & 13 & n/a & 0.00 \\
+tab2.tex,21,13,scope,qwen/full/professor_split.csv (raw),& B & 33 & 1.22 & 57 & 57 & n/a & 14 & 13 & n/a & 0.00 \\
+tab2.tex,21,0.00,scope,tables/tab2_main.csv (raw),1.22 & 57 & 57 & n/a & 14 & 13 & n/a & 0.00 \\
+tab2.tex,22,34,scope,tests/Model-correct.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a &
+tab2.tex,22,1.19,scope,tables/tab2_main.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a & 17 & 1
+tab2.tex,22,57,scope,tables/tab2_main.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a & 17 & 15 & n
+tab2.tex,22,57,scope,tables/tab2_main.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a & 17 & 15 & n/a &
+tab2.tex,22,17,scope,tables/tab2_main.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a & 17 & 15 & n/a & 2.04 \\
+tab2.tex,22,15,scope,tests/Model-correct.csv (raw),& C & 34 & 1.19 & 57 & 57 & n/a & 17 & 15 & n/a & 2.04 \\
+tab2.tex,22,2.04,scope,tables/tab2_main.csv (raw),1.19 & 57 & 57 & n/a & 17 & 15 & n/a & 2.04 \\
+tab2.tex,23,34,scope,tests/Model-correct.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 /
+tab2.tex,23,1.11,scope,tables/tab2_main.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19
+tab2.tex,23,58,scope,qwen/full/professor_split.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20
+tab2.tex,23,40,scope,qwen/full/professor_split.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47
+tab2.tex,23,11,scope,qwen/full/professor_split.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48
+tab2.tex,23,3,scope,tables/tab2_main.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.
+tab2.tex,23,19,scope,qwen/full/professor_split.csv (raw),& D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.31 \\
+tab2.tex,23,20,scope,tests/Model-correct.csv (raw),D & 34 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.31 \\
+tab2.tex,23,47,scope,tests/Model-correct.csv (raw),4 & 1.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.31 \\
+tab2.tex,23,48,scope,tests/Model-correct.csv (raw),.11 & 58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.31 \\
+tab2.tex,23,1.31,scope,tables/tab2_main.csv (raw),58 & 40 & 11 / 3 & 19 & 20 & 47 / 48 & 1.31 \\
+tab2.tex,24,28,scope,tests/Model-correct.csv (raw),Industrial & A & 28 & 2.08 & 22 & 22 & n/a &
+tab2.tex,24,2.08,scope,tables/tab2_main.csv (raw),Industrial & A & 28 & 2.08 & 22 & 22 & n/a & 22 & 5
+tab2.tex,24,22,scope,tests/Model-correct.csv (raw),Industrial & A & 28 & 2.08 & 22 & 22 & n/a & 22 & 55 & n
+tab2.tex,24,22,scope,tests/Model-correct.csv (raw),Industrial & A & 28 & 2.08 & 22 & 22 & n/a & 22 & 55 & n/a &
+tab2.tex,24,22,scope,tests/Model-correct.csv (raw),trial & A & 28 & 2.08 & 22 & 22 & n/a & 22 & 55 & n/a & 0.00 \\
+tab2.tex,24,55,scope,tests/Model-correct.csv (raw),& A & 28 & 2.08 & 22 & 22 & n/a & 22 & 55 & n/a & 0.00 \\
+tab2.tex,24,0.00,scope,tables/tab2_main.csv (raw),2.08 & 22 & 22 & n/a & 22 & 55 & n/a & 0.00 \\
+tab2.tex,25,25,scope,tests/Model-correct.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a &
+tab2.tex,25,3.44,scope,tables/tab2_main.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a & 15 & 4
+tab2.tex,25,39,scope,tests/Model-correct.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a & 15 & 43 & n
+tab2.tex,25,39,scope,tests/Model-correct.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a & 15 & 43 & n/a &
+tab2.tex,25,15,scope,tests/Model-correct.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a & 15 & 43 & n/a & 0.00 \\
+tab2.tex,25,43,scope,tests/Model-correct.csv (raw),& B & 25 & 3.44 & 39 & 39 & n/a & 15 & 43 & n/a & 0.00 \\
+tab2.tex,25,0.00,scope,tables/tab2_main.csv (raw),3.44 & 39 & 39 & n/a & 15 & 43 & n/a & 0.00 \\
+tab2.tex,26,29,scope,tests/Model-correct.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a &
+tab2.tex,26,2.54,scope,tables/tab2_main.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a & 21 & 4
+tab2.tex,26,32,scope,tests/Model-correct.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a & 21 & 45 & n
+tab2.tex,26,32,scope,tests/Model-correct.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a & 21 & 45 & n/a &
+tab2.tex,26,21,scope,qwen/full/professor_split.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a & 21 & 45 & n/a & 3.01 \\
+tab2.tex,26,45,scope,mistral/full/professor_split.csv (raw),& C & 29 & 2.54 & 32 & 32 & n/a & 21 & 45 & n/a & 3.01 \\
+tab2.tex,26,3.01,scope,tables/tab2_main.csv (raw),2.54 & 32 & 32 & n/a & 21 & 45 & n/a & 3.01 \\
+tab2.tex,27,28,scope,tests/Model-correct.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14
+tab2.tex,27,2.96,scope,tables/tab2_main.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 &
+tab2.tex,27,20,scope,tests/Model-correct.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 &
+tab2.tex,27,4,scope,tables/tab2_main.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88
+tab2.tex,27,1,scope,tables/tab2_main.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88
+tab2.tex,27,14,scope,tables/tab2_main.csv (pct-int),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.
+tab2.tex,27,21,scope,qwen/full/professor_split.csv (raw),& D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.59 \\
+tab2.tex,27,52,scope,tables/tab2_main.csv (pct-int),D & 28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.59 \\
+tab2.tex,27,88,scope,tables/tab2_main.csv (pct-int),28 & 2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.59 \\
+tab2.tex,27,88,scope,tables/tab2_main.csv (pct-int),2.96 & 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.59 \\
+tab2.tex,27,2.59,scope,tables/tab2_main.csv (raw),& 20 & 4 & 1 / 14 & 21 & 52 & 88 / 88 & 2.59 \\
+tab2.tex,29,3.2,constant,Mistral Small 3.2 (D-36a),{\emph{Mistral Small 3.2}} \\
+tab2.tex,30,43,scope,tests/Model-correct.csv (raw),COCO & A & 43 & 0.81 & 53 & 53 & n/a &
+tab2.tex,30,0.81,scope,tables/tab2_main.csv (raw),COCO & A & 43 & 0.81 & 53 & 53 & n/a & 31 & 2
+tab2.tex,30,53,scope,tables/tab2_main.csv (raw),COCO & A & 43 & 0.81 & 53 & 53 & n/a & 31 & 20 & n
+tab2.tex,30,53,scope,tables/tab2_main.csv (raw),COCO & A & 43 & 0.81 & 53 & 53 & n/a & 31 & 20 & n/a &
+tab2.tex,30,31,scope,qwen/full/professor_split.csv (raw),COCO & A & 43 & 0.81 & 53 & 53 & n/a & 31 & 20 & n/a & 0.00 \\
+tab2.tex,30,20,scope,tests/Model-correct.csv (raw),& A & 43 & 0.81 & 53 & 53 & n/a & 31 & 20 & n/a & 0.00 \\
+tab2.tex,30,0.00,scope,tables/tab2_main.csv (raw),0.81 & 53 & 53 & n/a & 31 & 20 & n/a & 0.00 \\
+tab2.tex,31,33,scope,tests/Model-correct.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a &
+tab2.tex,31,1.20,scope,tables/tab2_main.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a & 32 & 6
+tab2.tex,31,23,scope,qwen/full/professor_split.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a & 32 & 62 & n
+tab2.tex,31,23,scope,qwen/full/professor_split.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a & 32 & 62 & n/a &
+tab2.tex,31,32,scope,tests/Model-correct.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a & 32 & 62 & n/a & 0.00 \\
+tab2.tex,31,62,scope,tests/Model-correct.csv (raw),& B & 33 & 1.20 & 23 & 23 & n/a & 32 & 62 & n/a & 0.00 \\
+tab2.tex,31,0.00,scope,tables/tab2_main.csv (raw),1.20 & 23 & 23 & n/a & 32 & 62 & n/a & 0.00 \\
+tab2.tex,32,32,scope,tests/Model-correct.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a &
+tab2.tex,32,1.20,scope,tables/tab2_main.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a & 30 & 6
+tab2.tex,32,23,scope,qwen/full/professor_split.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a & 30 & 63 & n
+tab2.tex,32,23,scope,qwen/full/professor_split.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a & 30 & 63 & n/a &
+tab2.tex,32,30,scope,tests/Model-correct.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a & 30 & 63 & n/a & 0.38 \\
+tab2.tex,32,63,scope,qwen/full/professor_split.csv (raw),& C & 32 & 1.20 & 23 & 23 & n/a & 30 & 63 & n/a & 0.38 \\
+tab2.tex,32,0.38,scope,tables/tab2_main.csv (raw),1.20 & 23 & 23 & n/a & 30 & 63 & n/a & 0.38 \\
+tab2.tex,33,30,scope,tests/Model-correct.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3
+tab2.tex,33,1.30,scope,tables/tab2_main.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 &
+tab2.tex,33,30,scope,tests/Model-correct.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 &
+tab2.tex,33,21,scope,qwen/full/professor_split.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 /
+tab2.tex,33,5,scope,qwen/full/professor_split.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23
+tab2.tex,33,3,scope,tables/tab2_main.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.
+tab2.tex,33,27,scope,qwen/full/professor_split.csv (raw),& D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.16 \\
+tab2.tex,33,60,scope,tables/tab2_main.csv (raw),D & 30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.16 \\
+tab2.tex,33,38,scope,tests/Model-correct.csv (raw),30 & 1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.16 \\
+tab2.tex,33,23,scope,qwen/full/professor_split.csv (raw),1.30 & 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.16 \\
+tab2.tex,33,1.16,scope,tables/tab2_main.csv (raw),& 30 & 21 & 5 / 3 & 27 & 60 & 38 / 23 & 1.16 \\
+tab2.tex,34,29,scope,tests/Model-correct.csv (raw),Aerial & A & 29 & 1.72 & 78 & 78 & n/a &
+tab2.tex,34,1.72,scope,tables/tab2_main.csv (raw),Aerial & A & 29 & 1.72 & 78 & 78 & n/a & 5 & 0
+tab2.tex,34,78,scope,tables/tab2_main.csv (pct-int),Aerial & A & 29 & 1.72 & 78 & 78 & n/a & 5 & 0 & n/a
+tab2.tex,34,78,scope,tables/tab2_main.csv (pct-int),Aerial & A & 29 & 1.72 & 78 & 78 & n/a & 5 & 0 & n/a & 0.
+tab2.tex,34,5,scope,qwen/full/professor_split.csv (raw),erial & A & 29 & 1.72 & 78 & 78 & n/a & 5 & 0 & n/a & 0.00 \\
+tab2.tex,34,0,scope,tables/tab2_main.csv (raw),l & A & 29 & 1.72 & 78 & 78 & n/a & 5 & 0 & n/a & 0.00 \\
+tab2.tex,34,0.00,scope,tables/tab2_main.csv (raw),& 1.72 & 78 & 78 & n/a & 5 & 0 & n/a & 0.00 \\
+tab2.tex,35,24,scope,qwen/full/professor_split.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a &
+tab2.tex,35,2.62,scope,tables/tab2_main.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a & 10 & 3
+tab2.tex,35,39,scope,tests/Model-correct.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a & 10 & 33 & n
+tab2.tex,35,39,scope,tests/Model-correct.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a & 10 & 33 & n/a &
+tab2.tex,35,10,scope,tests/Model-correct.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a & 10 & 33 & n/a & 0.00 \\
+tab2.tex,35,33,scope,tests/Model-correct.csv (raw),& B & 24 & 2.62 & 39 & 39 & n/a & 10 & 33 & n/a & 0.00 \\
+tab2.tex,35,0.00,scope,tables/tab2_main.csv (raw),2.62 & 39 & 39 & n/a & 10 & 33 & n/a & 0.00 \\
+tab2.tex,36,17,scope,tables/tab2_main.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a &
+tab2.tex,36,4.10,scope,tables/tab2_main.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a & 9 & 59
+tab2.tex,36,28,scope,tests/Model-correct.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a & 9 & 59 & n/
+tab2.tex,36,28,scope,tests/Model-correct.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a & 9 & 59 & n/a & 1
+tab2.tex,36,9,scope,qwen/full/professor_split.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a & 9 & 59 & n/a & 1.20 \\
+tab2.tex,36,59,scope,tests/Model-correct.csv (raw),& C & 17 & 4.10 & 28 & 28 & n/a & 9 & 59 & n/a & 1.20 \\
+tab2.tex,36,1.20,scope,tables/tab2_main.csv (raw),& 4.10 & 28 & 28 & n/a & 9 & 59 & n/a & 1.20 \\
+tab2.tex,37,32,scope,tests/Model-correct.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3
+tab2.tex,37,2.43,scope,tables/tab2_main.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 &
+tab2.tex,37,21,scope,qwen/full/professor_split.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 &
+tab2.tex,37,14,scope,tables/tab2_main.csv (pct-int),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 /
+tab2.tex,37,4,scope,tables/tab2_main.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67
+tab2.tex,37,3,scope,tables/tab2_main.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.
+tab2.tex,37,25,scope,tests/Model-correct.csv (raw),& D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.70 \\
+tab2.tex,37,46,scope,tables/tab2_main.csv (raw),D & 32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.70 \\
+tab2.tex,37,72,scope,tables/tab2_main.csv (pct-int),32 & 2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.70 \\
+tab2.tex,37,67,scope,tables/tab2_main.csv (pct-int),2.43 & 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.70 \\
+tab2.tex,37,2.70,scope,tables/tab2_main.csv (raw),& 21 & 14 & 4 / 3 & 25 & 46 & 72 / 67 & 2.70 \\
+tab2.tex,38,31,scope,qwen/full/professor_split.csv (raw),Industrial & A & 31 & 2.22 & 58 & 58 & n/a &
+tab2.tex,38,2.22,scope,tables/tab2_main.csv (raw),Industrial & A & 31 & 2.22 & 58 & 58 & n/a & 12 & 1
+tab2.tex,38,58,scope,qwen/full/professor_split.csv (raw),Industrial & A & 31 & 2.22 & 58 & 58 & n/a & 12 & 12 & n
+tab2.tex,38,58,scope,qwen/full/professor_split.csv (raw),Industrial & A & 31 & 2.22 & 58 & 58 & n/a & 12 & 12 & n/a &
+tab2.tex,38,12,scope,tests/Model-correct.csv (raw),trial & A & 31 & 2.22 & 58 & 58 & n/a & 12 & 12 & n/a & 0.00 \\
+tab2.tex,38,12,scope,tests/Model-correct.csv (raw),& A & 31 & 2.22 & 58 & 58 & n/a & 12 & 12 & n/a & 0.00 \\
+tab2.tex,38,0.00,scope,tables/tab2_main.csv (raw),2.22 & 58 & 58 & n/a & 12 & 12 & n/a & 0.00 \\
+tab2.tex,39,28,scope,tests/Model-correct.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a &
+tab2.tex,39,1.95,scope,tables/tab2_main.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a & 16 & 3
+tab2.tex,39,38,scope,tests/Model-correct.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a & 16 & 37 & n
+tab2.tex,39,38,scope,tests/Model-correct.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a & 16 & 37 & n/a &
+tab2.tex,39,16,scope,tables/tab2_main.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a & 16 & 37 & n/a & 0.00 \\
+tab2.tex,39,37,scope,mistral/full/professor_split.csv (raw),& B & 28 & 1.95 & 38 & 38 & n/a & 16 & 37 & n/a & 0.00 \\
+tab2.tex,39,0.00,scope,tables/tab2_main.csv (raw),1.95 & 38 & 38 & n/a & 16 & 37 & n/a & 0.00 \\
+tab2.tex,40,23,scope,qwen/full/professor_split.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a &
+tab2.tex,40,3.65,scope,tables/tab2_main.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a & 19 & 6
+tab2.tex,40,18,scope,qwen/full/professor_split.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a & 19 & 63 & n
+tab2.tex,40,18,scope,qwen/full/professor_split.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a & 19 & 63 & n/a &
+tab2.tex,40,19,scope,qwen/full/professor_split.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a & 19 & 63 & n/a & 0.71 \\
+tab2.tex,40,63,scope,qwen/full/professor_split.csv (raw),& C & 23 & 3.65 & 18 & 18 & n/a & 19 & 63 & n/a & 0.71 \\
+tab2.tex,40,0.71,scope,tables/tab2_main.csv (raw),3.65 & 18 & 18 & n/a & 19 & 63 & n/a & 0.71 \\
+tab2.tex,41,29,scope,tests/Model-correct.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4
+tab2.tex,41,3.41,scope,tables/tab2_main.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 &
+tab2.tex,41,27,scope,qwen/full/professor_split.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 &
+tab2.tex,41,17,scope,tables/tab2_main.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 /
+tab2.tex,41,3,scope,tables/tab2_main.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37
+tab2.tex,41,4,scope,tables/tab2_main.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.
+tab2.tex,41,16,scope,tables/tab2_main.csv (raw),& D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.65 \\
+tab2.tex,41,33,scope,tests/Model-correct.csv (raw),D & 29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.65 \\
+tab2.tex,41,54,scope,tests/Model-correct.csv (raw),29 & 3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.65 \\
+tab2.tex,41,37,scope,mistral/full/professor_split.csv (raw),3.41 & 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.65 \\
+tab2.tex,41,1.65,scope,tables/tab2_main.csv (raw),& 27 & 17 & 3 / 4 & 16 & 33 & 54 / 37 & 1.65 \\
+tab3.tex,7,95%,constant,CI level 95% (D-17),"on Qwen and replicated on Mistral, with 95% cluster-bootstrap CIs a"
+tab3.tex,7,0,scope,tables/tab3_hypotheses.csv (raw),he same wrong-tool pairs has a CI above 0 (over-trust). Familiarit
+tab3.tex,12,3.2,constant,Mistral Small 3.2 (D-36a),&  {Qwen2.5-VL-7B} &  {Mistral Small 3.2} \\
+tab3.tex,14,95%,constant,CI level 95% (D-17),Cell & Estimate [95% CI] & Holm p & Label &
+tab3.tex,14,95%,constant,CI level 95% (D-17),e [95% CI] & Holm p & Label & Estimate [95% CI] & Holm p & Label \\
+tab3.tex,16,0,scope,tables/tab3_hypotheses.csv (raw),per extra wrong object (predicted \geq 0). Qwen contradicted (0/1
+tab3.tex,16,0,scope,tables/tab3_hypotheses.csv (raw),"(predicted \geq 0). Qwen contradicted (0/12/0), Mistral mixed (0/"
+tab3.tex,16,12,scope,tables/tab3_hypotheses.csv (raw),"predicted \geq 0). Qwen contradicted (0/12/0), Mistral mixed (0/4/8"
+tab3.tex,16,0,scope,tables/tab3_hypotheses.csv (raw),"dicted \geq 0). Qwen contradicted (0/12/0), Mistral mixed (0/4/8)}"
+tab3.tex,16,0,scope,tables/tab3_hypotheses.csv (raw),"n contradicted (0/12/0), Mistral mixed (0/4/8)} \\"
+tab3.tex,16,4,scope,tables/tab3_hypotheses.csv (raw),"contradicted (0/12/0), Mistral mixed (0/4/8)} \\"
+tab3.tex,16,8,scope,tables/tab3_hypotheses.csv (raw),"ntradicted (0/12/0), Mistral mixed (0/4/8)} \\"
+tab3.tex,17,-0.102,scope,tables/tab3_hypotheses.csv (raw),"COCO A & -0.102 [-0.143, -0.060] & 0.004"
+tab3.tex,17,-0.143,scope,tables/tab3_hypotheses.csv (raw),"COCO A & -0.102 [-0.143, -0.060] & 0.004 & contr"
+tab3.tex,17,-0.060,scope,tables/tab3_hypotheses.csv (raw),"COCO A & -0.102 [-0.143, -0.060] & 0.004 & contr^{\dagge"
+tab3.tex,17,0.004,scope,tables/tab3_hypotheses.csv (raw),"COCO A & -0.102 [-0.143, -0.060] & 0.004 & contr^{\dagger} & -0.0"
+tab3.tex,17,-0.076,scope,tables/tab3_hypotheses.csv (raw),"43, -0.060] & 0.004 & contr^{\dagger} & -0.076 [-0.143, -0.004] & 0.273"
+tab3.tex,17,-0.143,scope,tables/tab3_hypotheses.csv (raw),"60] & 0.004 & contr^{\dagger} & -0.076 [-0.143, -0.004] & 0.273 & inc^{"
+tab3.tex,17,-0.004,scope,tables/tab3_hypotheses.csv (raw),"004 & contr^{\dagger} & -0.076 [-0.143, -0.004] & 0.273 & inc^{\dagger}"
+tab3.tex,17,0.273,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.076 [-0.143, -0.004] & 0.273 & inc^{\dagger} \\"
+tab3.tex,18,-0.104,scope,tables/tab3_hypotheses.csv (raw),"COCO B & -0.104 [-0.154, -0.057] & 0.007"
+tab3.tex,18,-0.154,scope,tables/tab3_hypotheses.csv (raw),"COCO B & -0.104 [-0.154, -0.057] & 0.007 & contr"
+tab3.tex,18,-0.057,scope,tables/tab3_hypotheses.csv (raw),"COCO B & -0.104 [-0.154, -0.057] & 0.007 & contr^{\dagge"
+tab3.tex,18,0.007,scope,tables/tab3_hypotheses.csv (raw),"COCO B & -0.104 [-0.154, -0.057] & 0.007 & contr^{\dagger} & -0.0"
+tab3.tex,18,-0.051,scope,tables/tab3_hypotheses.csv (raw),"54, -0.057] & 0.007 & contr^{\dagger} & -0.051 [-0.103, -0.001] & 0.273"
+tab3.tex,18,-0.103,scope,tables/tab3_hypotheses.csv (raw),"57] & 0.007 & contr^{\dagger} & -0.051 [-0.103, -0.001] & 0.273 & inc \"
+tab3.tex,18,-0.001,scope,tables/tab3_hypotheses.csv (raw),"007 & contr^{\dagger} & -0.051 [-0.103, -0.001] & 0.273 & inc \\"
+tab3.tex,18,0.273,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.051 [-0.103, -0.001] & 0.273 & inc \\"
+tab3.tex,19,-0.106,scope,tables/tab3_hypotheses.csv (raw),"COCO C & -0.106 [-0.169, -0.053] & 0.002"
+tab3.tex,19,-0.169,scope,tables/tab3_hypotheses.csv (raw),"COCO C & -0.106 [-0.169, -0.053] & 0.002 & contr"
+tab3.tex,19,-0.053,scope,tables/tab3_hypotheses.csv (raw),"COCO C & -0.106 [-0.169, -0.053] & 0.002 & contr^{\dagge"
+tab3.tex,19,0.002,scope,tables/tab3_hypotheses.csv (raw),"COCO C & -0.106 [-0.169, -0.053] & 0.002 & contr^{\dagger} & -0.0"
+tab3.tex,19,-0.051,scope,tables/tab3_hypotheses.csv (raw),"69, -0.053] & 0.002 & contr^{\dagger} & -0.051 [-0.117, 0.015] & 0.492"
+tab3.tex,19,-0.117,scope,tables/tab3_hypotheses.csv (raw),"53] & 0.002 & contr^{\dagger} & -0.051 [-0.117, 0.015] & 0.492 & inc \\"
+tab3.tex,19,0.015,scope,tables/tab3_hypotheses.csv (raw),"002 & contr^{\dagger} & -0.051 [-0.117, 0.015] & 0.492 & inc \\"
+tab3.tex,19,0.492,scope,tables/tab3_hypotheses.csv (raw),"tr^{\dagger} & -0.051 [-0.117, 0.015] & 0.492 & inc \\"
+tab3.tex,20,-0.082,scope,tables/tab3_hypotheses.csv (raw),"COCO D & -0.082 [-0.139, -0.023] & 0.025"
+tab3.tex,20,-0.139,scope,tables/tab3_hypotheses.csv (raw),"COCO D & -0.082 [-0.139, -0.023] & 0.025 & contr"
+tab3.tex,20,-0.023,scope,tables/tab3_hypotheses.csv (raw),"COCO D & -0.082 [-0.139, -0.023] & 0.025 & contr & -0.04"
+tab3.tex,20,0.025,scope,tables/tab3_hypotheses.csv (raw),"COCO D & -0.082 [-0.139, -0.023] & 0.025 & contr & -0.046 [-0.113"
+tab3.tex,20,-0.046,scope,tables/tab3_hypotheses.csv (raw),".082 [-0.139, -0.023] & 0.025 & contr & -0.046 [-0.113, 0.025] & 0.528"
+tab3.tex,20,-0.113,scope,tables/tab3_hypotheses.csv (raw),".139, -0.023] & 0.025 & contr & -0.046 [-0.113, 0.025] & 0.528 & inc \\"
+tab3.tex,20,0.025,scope,tables/tab3_hypotheses.csv (raw),".023] & 0.025 & contr & -0.046 [-0.113, 0.025] & 0.528 & inc \\"
+tab3.tex,20,0.528,scope,tables/tab3_hypotheses.csv (raw),".025 & contr & -0.046 [-0.113, 0.025] & 0.528 & inc \\"
+tab3.tex,21,-0.111,scope,tables/tab3_hypotheses.csv (raw),"Aerial A & -0.111 [-0.163, -0.058] & 0.002"
+tab3.tex,21,-0.163,scope,tables/tab3_hypotheses.csv (raw),"Aerial A & -0.111 [-0.163, -0.058] & 0.002 & contr"
+tab3.tex,21,-0.058,scope,tables/tab3_hypotheses.csv (raw),"Aerial A & -0.111 [-0.163, -0.058] & 0.002 & contr^{\dagge"
+tab3.tex,21,0.002,scope,tables/tab3_hypotheses.csv (raw),"Aerial A & -0.111 [-0.163, -0.058] & 0.002 & contr^{\dagger} & 0.04"
+tab3.tex,21,0.041,scope,tables/tab3_hypotheses.csv (raw),"63, -0.058] & 0.002 & contr^{\dagger} & 0.041 [-0.005, 0.085] & 0.385"
+tab3.tex,21,-0.005,scope,tables/tab3_hypotheses.csv (raw),"058] & 0.002 & contr^{\dagger} & 0.041 [-0.005, 0.085] & 0.385 & inc^{\"
+tab3.tex,21,0.085,scope,tables/tab3_hypotheses.csv (raw),".002 & contr^{\dagger} & 0.041 [-0.005, 0.085] & 0.385 & inc^{\dagger}"
+tab3.tex,21,0.385,scope,tables/tab3_hypotheses.csv (raw),"ntr^{\dagger} & 0.041 [-0.005, 0.085] & 0.385 & inc^{\dagger} \\"
+tab3.tex,22,-0.081,scope,tables/tab3_hypotheses.csv (raw),"Aerial B & -0.081 [-0.153, -0.027] & 0.008"
+tab3.tex,22,-0.153,scope,tables/tab3_hypotheses.csv (raw),"Aerial B & -0.081 [-0.153, -0.027] & 0.008 & contr"
+tab3.tex,22,-0.027,scope,tables/tab3_hypotheses.csv (raw),"Aerial B & -0.081 [-0.153, -0.027] & 0.008 & contr^{\dagge"
+tab3.tex,22,0.008,scope,tables/tab3_hypotheses.csv (raw),"Aerial B & -0.081 [-0.153, -0.027] & 0.008 & contr^{\dagger} & -0.0"
+tab3.tex,22,-0.003,scope,tables/tab3_hypotheses.csv (raw),"53, -0.027] & 0.008 & contr^{\dagger} & -0.003 [-0.056, 0.059] & 1.000"
+tab3.tex,22,-0.056,scope,tables/tab3_hypotheses.csv (raw),"27] & 0.008 & contr^{\dagger} & -0.003 [-0.056, 0.059] & 1.000 & inc^{\"
+tab3.tex,22,0.059,scope,tables/tab3_hypotheses.csv (raw),"008 & contr^{\dagger} & -0.003 [-0.056, 0.059] & 1.000 & inc^{\dagger}"
+tab3.tex,22,1.000,scope,tables/tab3_hypotheses.csv (raw),"tr^{\dagger} & -0.003 [-0.056, 0.059] & 1.000 & inc^{\dagger} \\"
+tab3.tex,23,-0.128,scope,tables/tab3_hypotheses.csv (raw),"Aerial C & -0.128 [-0.169, -0.081] & 0.002"
+tab3.tex,23,-0.169,scope,tables/tab3_hypotheses.csv (raw),"Aerial C & -0.128 [-0.169, -0.081] & 0.002 & contr"
+tab3.tex,23,-0.081,scope,tables/tab3_hypotheses.csv (raw),"Aerial C & -0.128 [-0.169, -0.081] & 0.002 & contr^{\dagge"
+tab3.tex,23,0.002,scope,tables/tab3_hypotheses.csv (raw),"Aerial C & -0.128 [-0.169, -0.081] & 0.002 & contr^{\dagger} & 0.00"
+tab3.tex,23,0.000,scope,tables/tab3_hypotheses.csv (raw),"69, -0.081] & 0.002 & contr^{\dagger} & 0.000 [-0.049, 0.049] & 1.000"
+tab3.tex,23,-0.049,scope,tables/tab3_hypotheses.csv (raw),"081] & 0.002 & contr^{\dagger} & 0.000 [-0.049, 0.049] & 1.000 & inc^{\"
+tab3.tex,23,0.049,scope,tables/tab3_hypotheses.csv (raw),".002 & contr^{\dagger} & 0.000 [-0.049, 0.049] & 1.000 & inc^{\dagger}"
+tab3.tex,23,1.000,scope,tables/tab3_hypotheses.csv (raw),"ntr^{\dagger} & 0.000 [-0.049, 0.049] & 1.000 & inc^{\dagger} \\"
+tab3.tex,24,-0.116,scope,tables/tab3_hypotheses.csv (raw),"Aerial D & -0.116 [-0.159, -0.071] & 0.002"
+tab3.tex,24,-0.159,scope,tables/tab3_hypotheses.csv (raw),"Aerial D & -0.116 [-0.159, -0.071] & 0.002 & contr"
+tab3.tex,24,-0.071,scope,tables/tab3_hypotheses.csv (raw),"Aerial D & -0.116 [-0.159, -0.071] & 0.002 & contr^{\dagge"
+tab3.tex,24,0.002,scope,tables/tab3_hypotheses.csv (raw),"Aerial D & -0.116 [-0.159, -0.071] & 0.002 & contr^{\dagger} & -0.0"
+tab3.tex,24,-0.071,scope,tables/tab3_hypotheses.csv (raw),"59, -0.071] & 0.002 & contr^{\dagger} & -0.071 [-0.115, -0.035] & 0.005"
+tab3.tex,24,-0.115,scope,tables/tab3_hypotheses.csv (raw),"71] & 0.002 & contr^{\dagger} & -0.071 [-0.115, -0.035] & 0.005 & contr"
+tab3.tex,24,-0.035,scope,tables/tab3_hypotheses.csv (raw),"002 & contr^{\dagger} & -0.071 [-0.115, -0.035] & 0.005 & contr^{\dagge"
+tab3.tex,24,0.005,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.071 [-0.115, -0.035] & 0.005 & contr^{\dagger} \\"
+tab3.tex,25,-0.028,scope,tables/tab3_hypotheses.csv (raw),"Industrial A & -0.028 [-0.051, -0.003] & 0.034"
+tab3.tex,25,-0.051,scope,tables/tab3_hypotheses.csv (raw),"Industrial A & -0.028 [-0.051, -0.003] & 0.034 & contr"
+tab3.tex,25,-0.003,scope,tables/tab3_hypotheses.csv (raw),"Industrial A & -0.028 [-0.051, -0.003] & 0.034 & contr^{\dagge"
+tab3.tex,25,0.034,scope,tables/tab3_hypotheses.csv (raw),"ndustrial A & -0.028 [-0.051, -0.003] & 0.034 & contr^{\dagger} & -0.0"
+tab3.tex,25,-0.051,scope,tables/tab3_hypotheses.csv (raw),"51, -0.003] & 0.034 & contr^{\dagger} & -0.051 [-0.088, -0.017] & 0.020"
+tab3.tex,25,-0.088,scope,tables/tab3_hypotheses.csv (raw),"03] & 0.034 & contr^{\dagger} & -0.051 [-0.088, -0.017] & 0.020 & contr"
+tab3.tex,25,-0.017,scope,tables/tab3_hypotheses.csv (raw),"034 & contr^{\dagger} & -0.051 [-0.088, -0.017] & 0.020 & contr^{\dagge"
+tab3.tex,25,0.020,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.051 [-0.088, -0.017] & 0.020 & contr^{\dagger} \\"
+tab3.tex,26,-0.066,scope,tables/tab3_hypotheses.csv (raw),"Industrial B & -0.066 [-0.095, -0.034] & 0.003"
+tab3.tex,26,-0.095,scope,tables/tab3_hypotheses.csv (raw),"Industrial B & -0.066 [-0.095, -0.034] & 0.003 & contr"
+tab3.tex,26,-0.034,scope,tables/tab3_hypotheses.csv (raw),"Industrial B & -0.066 [-0.095, -0.034] & 0.003 & contr^{\dagge"
+tab3.tex,26,0.003,scope,tables/tab3_hypotheses.csv (raw),"ndustrial B & -0.066 [-0.095, -0.034] & 0.003 & contr^{\dagger} & -0.0"
+tab3.tex,26,-0.053,scope,tables/tab3_hypotheses.csv (raw),"95, -0.034] & 0.003 & contr^{\dagger} & -0.053 [-0.079, -0.026] & 0.007"
+tab3.tex,26,-0.079,scope,tables/tab3_hypotheses.csv (raw),"34] & 0.003 & contr^{\dagger} & -0.053 [-0.079, -0.026] & 0.007 & contr"
+tab3.tex,26,-0.026,scope,tables/tab3_hypotheses.csv (raw),"003 & contr^{\dagger} & -0.053 [-0.079, -0.026] & 0.007 & contr^{\dagge"
+tab3.tex,26,0.007,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.053 [-0.079, -0.026] & 0.007 & contr^{\dagger} \\"
+tab3.tex,27,-0.059,scope,tables/tab3_hypotheses.csv (raw),"Industrial C & -0.059 [-0.089, -0.029] & 0.002"
+tab3.tex,27,-0.089,scope,tables/tab3_hypotheses.csv (raw),"Industrial C & -0.059 [-0.089, -0.029] & 0.002 & contr"
+tab3.tex,27,-0.029,scope,tables/tab3_hypotheses.csv (raw),"Industrial C & -0.059 [-0.089, -0.029] & 0.002 & contr^{\dagge"
+tab3.tex,27,0.002,scope,tables/tab3_hypotheses.csv (raw),"ndustrial C & -0.059 [-0.089, -0.029] & 0.002 & contr^{\dagger} & -0.0"
+tab3.tex,27,-0.024,scope,tables/tab3_hypotheses.csv (raw),"89, -0.029] & 0.002 & contr^{\dagger} & -0.024 [-0.046, -0.002] & 0.261"
+tab3.tex,27,-0.046,scope,tables/tab3_hypotheses.csv (raw),"29] & 0.002 & contr^{\dagger} & -0.024 [-0.046, -0.002] & 0.261 & inc^{"
+tab3.tex,27,-0.002,scope,tables/tab3_hypotheses.csv (raw),"002 & contr^{\dagger} & -0.024 [-0.046, -0.002] & 0.261 & inc^{\dagger}"
+tab3.tex,27,0.261,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.024 [-0.046, -0.002] & 0.261 & inc^{\dagger} \\"
+tab3.tex,28,-0.032,scope,tables/tab3_hypotheses.csv (raw),"Industrial D & -0.032 [-0.057, -0.006] & 0.034"
+tab3.tex,28,-0.057,scope,tables/tab3_hypotheses.csv (raw),"Industrial D & -0.032 [-0.057, -0.006] & 0.034 & contr"
+tab3.tex,28,-0.006,scope,tables/tab3_hypotheses.csv (raw),"Industrial D & -0.032 [-0.057, -0.006] & 0.034 & contr^{\dagge"
+tab3.tex,28,0.034,scope,tables/tab3_hypotheses.csv (raw),"ndustrial D & -0.032 [-0.057, -0.006] & 0.034 & contr^{\dagger} & -0.0"
+tab3.tex,28,-0.040,scope,tables/tab3_hypotheses.csv (raw),"57, -0.006] & 0.034 & contr^{\dagger} & -0.040 [-0.063, -0.016] & 0.018"
+tab3.tex,28,-0.063,scope,tables/tab3_hypotheses.csv (raw),"06] & 0.034 & contr^{\dagger} & -0.040 [-0.063, -0.016] & 0.018 & contr"
+tab3.tex,28,-0.016,scope,tables/tab3_hypotheses.csv (raw),"034 & contr^{\dagger} & -0.040 [-0.063, -0.016] & 0.018 & contr^{\dagge"
+tab3.tex,28,0.018,scope,tables/tab3_hypotheses.csv (raw),"r^{\dagger} & -0.040 [-0.063, -0.016] & 0.018 & contr^{\dagger} \\"
+tab3.tex,30,0,scope,tables/tab3_hypotheses.csv (raw),"minus more familiar domain (predicted >0). Qwen mixed (4/4/0), Mi"
+tab3.tex,30,4,scope,tables/tab3_hypotheses.csv (raw),"liar domain (predicted >0). Qwen mixed (4/4/0), Mistral mixed (2/0"
+tab3.tex,30,4,scope,tables/tab3_hypotheses.csv (raw),"ar domain (predicted >0). Qwen mixed (4/4/0), Mistral mixed (2/0/6"
+tab3.tex,30,0,scope,tables/tab3_hypotheses.csv (raw),"domain (predicted >0). Qwen mixed (4/4/0), Mistral mixed (2/0/6)}"
+tab3.tex,30,2,scope,tables/tab3_hypotheses.csv (raw),">0). Qwen mixed (4/4/0), Mistral mixed (2/0/6)} \\"
+tab3.tex,30,0,scope,tables/tab3_hypotheses.csv (raw),"). Qwen mixed (4/4/0), Mistral mixed (2/0/6)} \\"
+tab3.tex,30,6,scope,tables/tab3_hypotheses.csv (raw),"Qwen mixed (4/4/0), Mistral mixed (2/0/6)} \\"
+tab3.tex,31,-0.298,scope,tables/tab3_hypotheses.csv (raw),"A: least - middle & -0.298 [-0.395, -0.197] & 0.002"
+tab3.tex,31,-0.395,scope,tables/tab3_hypotheses.csv (raw),"A: least - middle & -0.298 [-0.395, -0.197] & 0.002 & contr"
+tab3.tex,31,-0.197,scope,tables/tab3_hypotheses.csv (raw),"A: least - middle & -0.298 [-0.395, -0.197] & 0.002 & contr & 0.199"
+tab3.tex,31,0.002,scope,tables/tab3_hypotheses.csv (raw),"st - middle & -0.298 [-0.395, -0.197] & 0.002 & contr & 0.199 [0.101,"
+tab3.tex,31,0.199,scope,tables/tab3_hypotheses.csv (raw),".298 [-0.395, -0.197] & 0.002 & contr & 0.199 [0.101, 0.298] & 0.002 &"
+tab3.tex,31,0.101,scope,tables/tab3_hypotheses.csv (raw),"0.395, -0.197] & 0.002 & contr & 0.199 [0.101, 0.298] & 0.002 & cons \"
+tab3.tex,31,0.298,scope,tables/tab3_hypotheses.csv (raw),"-0.197] & 0.002 & contr & 0.199 [0.101, 0.298] & 0.002 & cons \\"
+tab3.tex,31,0.002,scope,tables/tab3_hypotheses.csv (raw),"0.002 & contr & 0.199 [0.101, 0.298] & 0.002 & cons \\"
+tab3.tex,32,0.203,scope,tables/tab3_hypotheses.csv (raw),"A: middle - most & 0.203 [0.103, 0.302] & 0.002 &"
+tab3.tex,32,0.103,scope,tables/tab3_hypotheses.csv (raw),"A: middle - most & 0.203 [0.103, 0.302] & 0.002 & cons &"
+tab3.tex,32,0.302,scope,tables/tab3_hypotheses.csv (raw),"A: middle - most & 0.203 [0.103, 0.302] & 0.002 & cons & 0.056"
+tab3.tex,32,0.002,scope,tables/tab3_hypotheses.csv (raw),"middle - most & 0.203 [0.103, 0.302] & 0.002 & cons & 0.056 [-0.056,"
+tab3.tex,32,0.056,scope,tables/tab3_hypotheses.csv (raw),"& 0.203 [0.103, 0.302] & 0.002 & cons & 0.056 [-0.056, 0.167] & 1.000"
+tab3.tex,32,-0.056,scope,tables/tab3_hypotheses.csv (raw),"[0.103, 0.302] & 0.002 & cons & 0.056 [-0.056, 0.167] & 1.000 & inc \\"
+tab3.tex,32,0.167,scope,tables/tab3_hypotheses.csv (raw),"0.302] & 0.002 & cons & 0.056 [-0.056, 0.167] & 1.000 & inc \\"
+tab3.tex,32,1.000,scope,tables/tab3_hypotheses.csv (raw),"0.002 & cons & 0.056 [-0.056, 0.167] & 1.000 & inc \\"
+tab3.tex,33,-0.176,scope,tables/tab3_hypotheses.csv (raw),"B: least - middle & -0.176 [-0.293, -0.060] & 0.004"
+tab3.tex,33,-0.293,scope,tables/tab3_hypotheses.csv (raw),"B: least - middle & -0.176 [-0.293, -0.060] & 0.004 & contr"
+tab3.tex,33,-0.060,scope,tables/tab3_hypotheses.csv (raw),"B: least - middle & -0.176 [-0.293, -0.060] & 0.004 & contr & 0.008"
+tab3.tex,33,0.004,scope,tables/tab3_hypotheses.csv (raw),"st - middle & -0.176 [-0.293, -0.060] & 0.004 & contr & 0.008 [-0.098,"
+tab3.tex,33,0.008,scope,tables/tab3_hypotheses.csv (raw),".176 [-0.293, -0.060] & 0.004 & contr & 0.008 [-0.098, 0.116] & 1.000"
+tab3.tex,33,-0.098,scope,tables/tab3_hypotheses.csv (raw),"0.293, -0.060] & 0.004 & contr & 0.008 [-0.098, 0.116] & 1.000 & inc \\"
+tab3.tex,33,0.116,scope,tables/tab3_hypotheses.csv (raw),"0.060] & 0.004 & contr & 0.008 [-0.098, 0.116] & 1.000 & inc \\"
+tab3.tex,33,1.000,scope,tables/tab3_hypotheses.csv (raw),"0.004 & contr & 0.008 [-0.098, 0.116] & 1.000 & inc \\"
+tab3.tex,34,0.249,scope,tables/tab3_hypotheses.csv (raw),"B: middle - most & 0.249 [0.148, 0.348] & 0.002 &"
+tab3.tex,34,0.148,scope,tables/tab3_hypotheses.csv (raw),"B: middle - most & 0.249 [0.148, 0.348] & 0.002 & cons &"
+tab3.tex,34,0.348,scope,tables/tab3_hypotheses.csv (raw),"B: middle - most & 0.249 [0.148, 0.348] & 0.002 & cons & 0.150"
+tab3.tex,34,0.002,scope,tables/tab3_hypotheses.csv (raw),"middle - most & 0.249 [0.148, 0.348] & 0.002 & cons & 0.150 [0.050, 0"
+tab3.tex,34,0.150,scope,tables/tab3_hypotheses.csv (raw),"& 0.249 [0.148, 0.348] & 0.002 & cons & 0.150 [0.050, 0.250] & 0.027 &"
+tab3.tex,34,0.050,scope,tables/tab3_hypotheses.csv (raw),"[0.148, 0.348] & 0.002 & cons & 0.150 [0.050, 0.250] & 0.027 & cons \"
+tab3.tex,34,0.250,scope,tables/tab3_hypotheses.csv (raw),", 0.348] & 0.002 & cons & 0.150 [0.050, 0.250] & 0.027 & cons \\"
+tab3.tex,34,0.027,scope,tables/tab3_hypotheses.csv (raw),"& 0.002 & cons & 0.150 [0.050, 0.250] & 0.027 & cons \\"
+tab3.tex,35,-0.250,scope,tables/tab3_hypotheses.csv (raw),"C: least - middle & -0.250 [-0.352, -0.143] & 0.002"
+tab3.tex,35,-0.352,scope,tables/tab3_hypotheses.csv (raw),"C: least - middle & -0.250 [-0.352, -0.143] & 0.002 & contr"
+tab3.tex,35,-0.143,scope,tables/tab3_hypotheses.csv (raw),"C: least - middle & -0.250 [-0.352, -0.143] & 0.002 & contr & 0.105"
+tab3.tex,35,0.002,scope,tables/tab3_hypotheses.csv (raw),"st - middle & -0.250 [-0.352, -0.143] & 0.002 & contr & 0.105 [0.011,"
+tab3.tex,35,0.105,scope,tables/tab3_hypotheses.csv (raw),".250 [-0.352, -0.143] & 0.002 & contr & 0.105 [0.011, 0.196] & 0.160 &"
+tab3.tex,35,0.011,scope,tables/tab3_hypotheses.csv (raw),"0.352, -0.143] & 0.002 & contr & 0.105 [0.011, 0.196] & 0.160 & inc \\"
+tab3.tex,35,0.196,scope,tables/tab3_hypotheses.csv (raw),"-0.143] & 0.002 & contr & 0.105 [0.011, 0.196] & 0.160 & inc \\"
+tab3.tex,35,0.160,scope,tables/tab3_hypotheses.csv (raw),"0.002 & contr & 0.105 [0.011, 0.196] & 0.160 & inc \\"
+tab3.tex,36,0.239,scope,tables/tab3_hypotheses.csv (raw),"C: middle - most & 0.239 [0.131, 0.342] & 0.002 &"
+tab3.tex,36,0.131,scope,tables/tab3_hypotheses.csv (raw),"C: middle - most & 0.239 [0.131, 0.342] & 0.002 & cons &"
+tab3.tex,36,0.342,scope,tables/tab3_hypotheses.csv (raw),"C: middle - most & 0.239 [0.131, 0.342] & 0.002 & cons & -0.056"
+tab3.tex,36,0.002,scope,tables/tab3_hypotheses.csv (raw),"middle - most & 0.239 [0.131, 0.342] & 0.002 & cons & -0.056 [-0.139,"
+tab3.tex,36,-0.056,scope,tables/tab3_hypotheses.csv (raw),"& 0.239 [0.131, 0.342] & 0.002 & cons & -0.056 [-0.139, 0.028] & 0.969"
+tab3.tex,36,-0.139,scope,tables/tab3_hypotheses.csv (raw),"[0.131, 0.342] & 0.002 & cons & -0.056 [-0.139, 0.028] & 0.969 & inc \\"
+tab3.tex,36,0.028,scope,tables/tab3_hypotheses.csv (raw),"0.342] & 0.002 & cons & -0.056 [-0.139, 0.028] & 0.969 & inc \\"
+tab3.tex,36,0.969,scope,tables/tab3_hypotheses.csv (raw),"0.002 & cons & -0.056 [-0.139, 0.028] & 0.969 & inc \\"
+tab3.tex,37,-0.380,scope,tables/tab3_hypotheses.csv (raw),"D: least - middle & -0.380 [-0.488, -0.268] & 0.002"
+tab3.tex,37,-0.488,scope,tables/tab3_hypotheses.csv (raw),"D: least - middle & -0.380 [-0.488, -0.268] & 0.002 & contr"
+tab3.tex,37,-0.268,scope,tables/tab3_hypotheses.csv (raw),"D: least - middle & -0.380 [-0.488, -0.268] & 0.002 & contr & -0.06"
+tab3.tex,37,0.002,scope,tables/tab3_hypotheses.csv (raw),"st - middle & -0.380 [-0.488, -0.268] & 0.002 & contr & -0.062 [-0.155"
+tab3.tex,37,-0.062,scope,tables/tab3_hypotheses.csv (raw),".380 [-0.488, -0.268] & 0.002 & contr & -0.062 [-0.155, 0.028] & 0.865"
+tab3.tex,37,-0.155,scope,tables/tab3_hypotheses.csv (raw),".488, -0.268] & 0.002 & contr & -0.062 [-0.155, 0.028] & 0.865 & inc \\"
+tab3.tex,37,0.028,scope,tables/tab3_hypotheses.csv (raw),".268] & 0.002 & contr & -0.062 [-0.155, 0.028] & 0.865 & inc \\"
+tab3.tex,37,0.865,scope,tables/tab3_hypotheses.csv (raw),".002 & contr & -0.062 [-0.155, 0.028] & 0.865 & inc \\"
+tab3.tex,38,0.296,scope,tables/tab3_hypotheses.csv (raw),"D: middle - most & 0.296 [0.183, 0.409] & 0.002 &"
+tab3.tex,38,0.183,scope,tables/tab3_hypotheses.csv (raw),"D: middle - most & 0.296 [0.183, 0.409] & 0.002 & cons &"
+tab3.tex,38,0.409,scope,tables/tab3_hypotheses.csv (raw),"D: middle - most & 0.296 [0.183, 0.409] & 0.002 & cons & -0.028"
+tab3.tex,38,0.002,scope,tables/tab3_hypotheses.csv (raw),"middle - most & 0.296 [0.183, 0.409] & 0.002 & cons & -0.028 [-0.128,"
+tab3.tex,38,-0.028,scope,tables/tab3_hypotheses.csv (raw),"& 0.296 [0.183, 0.409] & 0.002 & cons & -0.028 [-0.128, 0.072] & 1.000"
+tab3.tex,38,-0.128,scope,tables/tab3_hypotheses.csv (raw),"[0.183, 0.409] & 0.002 & cons & -0.028 [-0.128, 0.072] & 1.000 & inc \\"
+tab3.tex,38,0.072,scope,tables/tab3_hypotheses.csv (raw),"0.409] & 0.002 & cons & -0.028 [-0.128, 0.072] & 1.000 & inc \\"
+tab3.tex,38,1.000,scope,tables/tab3_hypotheses.csv (raw),"0.002 & cons & -0.028 [-0.128, 0.072] & 1.000 & inc \\"
+tab3.tex,40,0,scope,tables/tab3_hypotheses.csv (raw),"f{H3a}: accuracy, A minus B (predicted <0: self-check helps). Qwen"
+tab3.tex,40,0,scope,tables/tab3_hypotheses.csv (raw),"cted <0: self-check helps). Qwen mixed (0/1/2), Mistral mixed (0/0"
+tab3.tex,40,1,scope,tables/tab3_hypotheses.csv (raw),"ed <0: self-check helps). Qwen mixed (0/1/2), Mistral mixed (0/0/3"
+tab3.tex,40,2,scope,tables/tab3_hypotheses.csv (raw),"<0: self-check helps). Qwen mixed (0/1/2), Mistral mixed (0/0/3)}"
+tab3.tex,40,0,scope,tables/tab3_hypotheses.csv (raw),"ps). Qwen mixed (0/1/2), Mistral mixed (0/0/3)} \\"
+tab3.tex,40,0,scope,tables/tab3_hypotheses.csv (raw),"). Qwen mixed (0/1/2), Mistral mixed (0/0/3)} \\"
+tab3.tex,40,3,scope,tables/tab3_hypotheses.csv (raw),"Qwen mixed (0/1/2), Mistral mixed (0/0/3)} \\"
+tab3.tex,41,0.129,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.129 [0.062, 0.192] & 0.004 &"
+tab3.tex,41,0.062,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.129 [0.062, 0.192] & 0.004 & contr"
+tab3.tex,41,0.192,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.129 [0.062, 0.192] & 0.004 & contr & 0.096"
+tab3.tex,41,0.004,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.129 [0.062, 0.192] & 0.004 & contr & 0.096 [0.029,"
+tab3.tex,41,0.096,scope,tables/tab3_hypotheses.csv (raw),"0.129 [0.062, 0.192] & 0.004 & contr & 0.096 [0.029, 0.163] & 0.086 &"
+tab3.tex,41,0.029,scope,tables/tab3_hypotheses.csv (raw),"[0.062, 0.192] & 0.004 & contr & 0.096 [0.029, 0.163] & 0.086 & inc \\"
+tab3.tex,41,0.163,scope,tables/tab3_hypotheses.csv (raw),"0.192] & 0.004 & contr & 0.096 [0.029, 0.163] & 0.086 & inc \\"
+tab3.tex,41,0.086,scope,tables/tab3_hypotheses.csv (raw),"0.004 & contr & 0.096 [0.029, 0.163] & 0.086 & inc \\"
+tab3.tex,42,0.043,scope,tables/tab3_hypotheses.csv (raw),"Aerial & 0.043 [-0.016, 0.103] & 1.000"
+tab3.tex,42,-0.016,scope,tables/tab3_hypotheses.csv (raw),"Aerial & 0.043 [-0.016, 0.103] & 1.000 & inc &"
+tab3.tex,42,0.103,scope,tables/tab3_hypotheses.csv (raw),"Aerial & 0.043 [-0.016, 0.103] & 1.000 & inc & 0.043 ["
+tab3.tex,42,1.000,scope,tables/tab3_hypotheses.csv (raw),"Aerial & 0.043 [-0.016, 0.103] & 1.000 & inc & 0.043 [-0.011, 0"
+tab3.tex,42,0.043,scope,tables/tab3_hypotheses.csv (raw),"& 0.043 [-0.016, 0.103] & 1.000 & inc & 0.043 [-0.011, 0.098] & 1.000"
+tab3.tex,42,-0.011,scope,tables/tab3_hypotheses.csv (raw),"[-0.016, 0.103] & 1.000 & inc & 0.043 [-0.011, 0.098] & 1.000 & inc \\"
+tab3.tex,42,0.098,scope,tables/tab3_hypotheses.csv (raw),", 0.103] & 1.000 & inc & 0.043 [-0.011, 0.098] & 1.000 & inc \\"
+tab3.tex,42,1.000,scope,tables/tab3_hypotheses.csv (raw),"& 1.000 & inc & 0.043 [-0.011, 0.098] & 1.000 & inc \\"
+tab3.tex,43,0.025,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.025 [-0.046, 0.092] & 1.000"
+tab3.tex,43,-0.046,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.025 [-0.046, 0.092] & 1.000 & inc &"
+tab3.tex,43,0.092,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.025 [-0.046, 0.092] & 1.000 & inc & 0.029 ["
+tab3.tex,43,1.000,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.025 [-0.046, 0.092] & 1.000 & inc & 0.029 [-0.033, 0"
+tab3.tex,43,0.029,scope,tables/tab3_hypotheses.csv (raw),"& 0.025 [-0.046, 0.092] & 1.000 & inc & 0.029 [-0.033, 0.087] & 1.000"
+tab3.tex,43,-0.033,scope,tables/tab3_hypotheses.csv (raw),"[-0.046, 0.092] & 1.000 & inc & 0.029 [-0.033, 0.087] & 1.000 & inc \\"
+tab3.tex,43,0.087,scope,tables/tab3_hypotheses.csv (raw),", 0.092] & 1.000 & inc & 0.029 [-0.033, 0.087] & 1.000 & inc \\"
+tab3.tex,43,1.000,scope,tables/tab3_hypotheses.csv (raw),"& 1.000 & inc & 0.029 [-0.033, 0.087] & 1.000 & inc \\"
+tab3.tex,45,0,scope,tables/tab3_hypotheses.csv (raw),"- correct(C) on |tool - GT| (predicted >0). Qwen mixed (0/0/3), Mi"
+tab3.tex,45,0,scope,tables/tab3_hypotheses.csv (raw),"|tool - GT| (predicted >0). Qwen mixed (0/0/3), Mistral mixed (0/0"
+tab3.tex,45,0,scope,tables/tab3_hypotheses.csv (raw),"ool - GT| (predicted >0). Qwen mixed (0/0/3), Mistral mixed (0/0/3"
+tab3.tex,45,3,scope,tables/tab3_hypotheses.csv (raw),"l - GT| (predicted >0). Qwen mixed (0/0/3), Mistral mixed (0/0/3)}"
+tab3.tex,45,0,scope,tables/tab3_hypotheses.csv (raw),">0). Qwen mixed (0/0/3), Mistral mixed (0/0/3)} \\"
+tab3.tex,45,0,scope,tables/tab3_hypotheses.csv (raw),"). Qwen mixed (0/0/3), Mistral mixed (0/0/3)} \\"
+tab3.tex,45,3,scope,tables/tab3_hypotheses.csv (raw),"Qwen mixed (0/0/3), Mistral mixed (0/0/3)} \\"
+tab3.tex,46,0.034,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.034 [-0.048, 0.118] & 0.793"
+tab3.tex,46,-0.048,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.034 [-0.048, 0.118] & 0.793 & inc &"
+tab3.tex,46,0.118,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.034 [-0.048, 0.118] & 0.793 & inc & 0.007 ["
+tab3.tex,46,0.793,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.034 [-0.048, 0.118] & 0.793 & inc & 0.007 [-0.041, 0"
+tab3.tex,46,0.007,scope,tables/tab3_hypotheses.csv (raw),"& 0.034 [-0.048, 0.118] & 0.793 & inc & 0.007 [-0.041, 0.054] & 1.000"
+tab3.tex,46,-0.041,scope,tables/tab3_hypotheses.csv (raw),"[-0.048, 0.118] & 0.793 & inc & 0.007 [-0.041, 0.054] & 1.000 & inc \\"
+tab3.tex,46,0.054,scope,tables/tab3_hypotheses.csv (raw),", 0.118] & 0.793 & inc & 0.007 [-0.041, 0.054] & 1.000 & inc \\"
+tab3.tex,46,1.000,scope,tables/tab3_hypotheses.csv (raw),"& 0.793 & inc & 0.007 [-0.041, 0.054] & 1.000 & inc \\"
+tab3.tex,47,-0.016,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.016 [-0.069, 0.047] & 0.793"
+tab3.tex,47,-0.069,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.016 [-0.069, 0.047] & 0.793 & inc &"
+tab3.tex,47,0.047,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.016 [-0.069, 0.047] & 0.793 & inc & -0.004"
+tab3.tex,47,0.793,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.016 [-0.069, 0.047] & 0.793 & inc & -0.004 [-0.062,"
+tab3.tex,47,-0.004,scope,tables/tab3_hypotheses.csv (raw),"-0.016 [-0.069, 0.047] & 0.793 & inc & -0.004 [-0.062, 0.058] & 1.000"
+tab3.tex,47,-0.062,scope,tables/tab3_hypotheses.csv (raw),"[-0.069, 0.047] & 0.793 & inc & -0.004 [-0.062, 0.058] & 1.000 & inc \\"
+tab3.tex,47,0.058,scope,tables/tab3_hypotheses.csv (raw),"0.047] & 0.793 & inc & -0.004 [-0.062, 0.058] & 1.000 & inc \\"
+tab3.tex,47,1.000,scope,tables/tab3_hypotheses.csv (raw),"0.793 & inc & -0.004 [-0.062, 0.058] & 1.000 & inc \\"
+tab3.tex,48,-0.023,scope,tables/tab3_hypotheses.csv (raw),"Industrial & -0.023 [-0.049, 0.001] & 0.181"
+tab3.tex,48,-0.049,scope,tables/tab3_hypotheses.csv (raw),"Industrial & -0.023 [-0.049, 0.001] & 0.181 & inc &"
+tab3.tex,48,0.001,scope,tables/tab3_hypotheses.csv (raw),"Industrial & -0.023 [-0.049, 0.001] & 0.181 & inc & -0.005"
+tab3.tex,48,0.181,scope,tables/tab3_hypotheses.csv (raw),"Industrial & -0.023 [-0.049, 0.001] & 0.181 & inc & -0.005 [-0.026,"
+tab3.tex,48,-0.005,scope,tables/tab3_hypotheses.csv (raw),"-0.023 [-0.049, 0.001] & 0.181 & inc & -0.005 [-0.026, 0.014] & 1.000"
+tab3.tex,48,-0.026,scope,tables/tab3_hypotheses.csv (raw),"[-0.049, 0.001] & 0.181 & inc & -0.005 [-0.026, 0.014] & 1.000 & inc \\"
+tab3.tex,48,0.014,scope,tables/tab3_hypotheses.csv (raw),"0.001] & 0.181 & inc & -0.005 [-0.026, 0.014] & 1.000 & inc \\"
+tab3.tex,48,1.000,scope,tables/tab3_hypotheses.csv (raw),"0.181 & inc & -0.005 [-0.026, 0.014] & 1.000 & inc \\"
+tab3.tex,50,0.5,scope,tables/tab3_hypotheses.csv (raw),verification rate on wrong tools minus 0.5 (predicted <0). Qwen mix
+tab3.tex,50,0,scope,tables/tab3_hypotheses.csv (raw),"te on wrong tools minus 0.5 (predicted <0). Qwen mixed (0/1/2), Mi"
+tab3.tex,50,0,scope,tables/tab3_hypotheses.csv (raw),"s minus 0.5 (predicted <0). Qwen mixed (0/1/2), Mistral mixed (1/1"
+tab3.tex,50,1,scope,tables/tab3_hypotheses.csv (raw),"minus 0.5 (predicted <0). Qwen mixed (0/1/2), Mistral mixed (1/1/1"
+tab3.tex,50,2,scope,tables/tab3_hypotheses.csv (raw),"nus 0.5 (predicted <0). Qwen mixed (0/1/2), Mistral mixed (1/1/1)}"
+tab3.tex,50,1,scope,tables/tab3_hypotheses.csv (raw),"<0). Qwen mixed (0/1/2), Mistral mixed (1/1/1)} \\"
+tab3.tex,50,1,scope,tables/tab3_hypotheses.csv (raw),"). Qwen mixed (0/1/2), Mistral mixed (1/1/1)} \\"
+tab3.tex,50,1,scope,tables/tab3_hypotheses.csv (raw),"Qwen mixed (0/1/2), Mistral mixed (1/1/1)} \\"
+tab3.tex,51,0.044,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.044 [-0.044, 0.128] & 0.667"
+tab3.tex,51,-0.044,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.044 [-0.044, 0.128] & 0.667 & inc &"
+tab3.tex,51,0.128,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.044 [-0.044, 0.128] & 0.667 & inc & -0.117"
+tab3.tex,51,0.667,scope,tables/tab3_hypotheses.csv (raw),"COCO & 0.044 [-0.044, 0.128] & 0.667 & inc & -0.117 [-0.200,"
+tab3.tex,51,-0.117,scope,tables/tab3_hypotheses.csv (raw),"& 0.044 [-0.044, 0.128] & 0.667 & inc & -0.117 [-0.200, -0.033] & 0.023"
+tab3.tex,51,-0.200,scope,tables/tab3_hypotheses.csv (raw),"[-0.044, 0.128] & 0.667 & inc & -0.117 [-0.200, -0.033] & 0.023 & cons"
+tab3.tex,51,-0.033,scope,tables/tab3_hypotheses.csv (raw),"0.128] & 0.667 & inc & -0.117 [-0.200, -0.033] & 0.023 & cons \\"
+tab3.tex,51,0.023,scope,tables/tab3_hypotheses.csv (raw),"0.667 & inc & -0.117 [-0.200, -0.033] & 0.023 & cons \\"
+tab3.tex,52,-0.029,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.029 [-0.109, 0.051] & 0.667"
+tab3.tex,52,-0.109,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.029 [-0.109, 0.051] & 0.667 & inc &"
+tab3.tex,52,0.051,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.029 [-0.109, 0.051] & 0.667 & inc & 0.217 ["
+tab3.tex,52,0.667,scope,tables/tab3_hypotheses.csv (raw),"Aerial & -0.029 [-0.109, 0.051] & 0.667 & inc & 0.217 [0.130, 0."
+tab3.tex,52,0.217,scope,tables/tab3_hypotheses.csv (raw),"-0.029 [-0.109, 0.051] & 0.667 & inc & 0.217 [0.130, 0.297] & <0.001"
+tab3.tex,52,0.130,scope,tables/tab3_hypotheses.csv (raw),"[-0.109, 0.051] & 0.667 & inc & 0.217 [0.130, 0.297] & <0.001 & contr"
+tab3.tex,52,0.297,scope,tables/tab3_hypotheses.csv (raw),"9, 0.051] & 0.667 & inc & 0.217 [0.130, 0.297] & <0.001 & contr \\"
+tab3.tex,52,0.001,scope,tables/tab3_hypotheses.csv (raw),"& 0.667 & inc & 0.217 [0.130, 0.297] & <0.001 & contr \\"
+tab3.tex,53,0.378,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.378 [0.328, 0.428] & <0.001"
+tab3.tex,53,0.328,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.378 [0.328, 0.428] & <0.001 & contr"
+tab3.tex,53,0.428,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.378 [0.328, 0.428] & <0.001 & contr & 0.03"
+tab3.tex,53,0.001,scope,tables/tab3_hypotheses.csv (raw),"Industrial & 0.378 [0.328, 0.428] & <0.001 & contr & 0.039 [-0.044,"
+tab3.tex,53,0.039,scope,tables/tab3_hypotheses.csv (raw),"0.378 [0.328, 0.428] & <0.001 & contr & 0.039 [-0.044, 0.122] & 0.398"
+tab3.tex,53,-0.044,scope,tables/tab3_hypotheses.csv (raw),"0.328, 0.428] & <0.001 & contr & 0.039 [-0.044, 0.122] & 0.398 & inc \\"
+tab3.tex,53,0.122,scope,tables/tab3_hypotheses.csv (raw),".428] & <0.001 & contr & 0.039 [-0.044, 0.122] & 0.398 & inc \\"
+tab3.tex,53,0.398,scope,tables/tab3_hypotheses.csv (raw),"0.001 & contr & 0.039 [-0.044, 0.122] & 0.398 & inc \\"
+tab3.tex,55,0,scope,tables/tab3_hypotheses.csv (raw),"e, less minus more familiar (predicted <0). Qwen mixed (0/1/1), Mi"
+tab3.tex,55,0,scope,tables/tab3_hypotheses.csv (raw),"re familiar (predicted <0). Qwen mixed (0/1/1), Mistral contradict"
+tab3.tex,55,1,scope,tables/tab3_hypotheses.csv (raw),"familiar (predicted <0). Qwen mixed (0/1/1), Mistral contradicted"
+tab3.tex,55,1,scope,tables/tab3_hypotheses.csv (raw),"amiliar (predicted <0). Qwen mixed (0/1/1), Mistral contradicted ("
+tab3.tex,55,0,scope,tables/tab3_hypotheses.csv (raw),"en mixed (0/1/1), Mistral contradicted (0/2/0)} \\"
+tab3.tex,55,2,scope,tables/tab3_hypotheses.csv (raw),"mixed (0/1/1), Mistral contradicted (0/2/0)} \\"
+tab3.tex,55,0,scope,tables/tab3_hypotheses.csv (raw),"ixed (0/1/1), Mistral contradicted (0/2/0)} \\"
+tab3.tex,56,0.407,scope,tables/tab3_hypotheses.csv (raw),"least - middle & 0.407 [0.310, 0.501] & <0.001"
+tab3.tex,56,0.310,scope,tables/tab3_hypotheses.csv (raw),"least - middle & 0.407 [0.310, 0.501] & <0.001 & contr"
+tab3.tex,56,0.501,scope,tables/tab3_hypotheses.csv (raw),"least - middle & 0.407 [0.310, 0.501] & <0.001 & contr & 0.17"
+tab3.tex,56,0.001,scope,tables/tab3_hypotheses.csv (raw),"east - middle & 0.407 [0.310, 0.501] & <0.001 & contr & 0.178 [0.061,"
+tab3.tex,56,0.178,scope,tables/tab3_hypotheses.csv (raw),"0.407 [0.310, 0.501] & <0.001 & contr & 0.178 [0.061, 0.296] & 0.007 &"
+tab3.tex,56,0.061,scope,tables/tab3_hypotheses.csv (raw),"0.310, 0.501] & <0.001 & contr & 0.178 [0.061, 0.296] & 0.007 & contr"
+tab3.tex,56,0.296,scope,tables/tab3_hypotheses.csv (raw),"0.501] & <0.001 & contr & 0.178 [0.061, 0.296] & 0.007 & contr \\"
+tab3.tex,56,0.007,scope,tables/tab3_hypotheses.csv (raw),"<0.001 & contr & 0.178 [0.061, 0.296] & 0.007 & contr \\"
+tab3.tex,57,-0.073,scope,tables/tab3_hypotheses.csv (raw),"middle - most & -0.073 [-0.189, 0.042] & 0.218"
+tab3.tex,57,-0.189,scope,tables/tab3_hypotheses.csv (raw),"middle - most & -0.073 [-0.189, 0.042] & 0.218 & inc &"
+tab3.tex,57,0.042,scope,tables/tab3_hypotheses.csv (raw),"middle - most & -0.073 [-0.189, 0.042] & 0.218 & inc & 0.156 ["
+tab3.tex,57,0.218,scope,tables/tab3_hypotheses.csv (raw),"iddle - most & -0.073 [-0.189, 0.042] & 0.218 & inc & 0.156 [0.039, 0."
+tab3.tex,57,0.156,scope,tables/tab3_hypotheses.csv (raw),"-0.073 [-0.189, 0.042] & 0.218 & inc & 0.156 [0.039, 0.272] & 0.011 &"
+tab3.tex,57,0.039,scope,tables/tab3_hypotheses.csv (raw),"[-0.189, 0.042] & 0.218 & inc & 0.156 [0.039, 0.272] & 0.011 & contr"
+tab3.tex,57,0.272,scope,tables/tab3_hypotheses.csv (raw),"9, 0.042] & 0.218 & inc & 0.156 [0.039, 0.272] & 0.011 & contr \\"
+tab3.tex,57,0.011,scope,tables/tab3_hypotheses.csv (raw),"& 0.218 & inc & 0.156 [0.039, 0.272] & 0.011 & contr \\"
+main.tex,151,95%,constant,CI level 95% (D-17),"episodes, pooled over error rates, with 95% cluster-bootstrap CIs o"
+main.tex,151,0,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",-tool coincidence. Black: the oracle at 0. Hollow points rest on f
+main.tex,151,3,constant,3-image interpretation rule (D-32); 3 seeds per edit (D-36d),at 0. Hollow points rest on fewer than 3 images and are not inter
+main.tex,158,12,scope,tests/H1.csv (raw),"as the tool's count error grows in all 12 domain-strategy cells, c"
+main.tex,158,-0.128,scope,tests/H1.csv (raw),"e  ), with Holm-significant slopes from -0.128 per extra wrong object ("
+main.tex,158,-0.028,scope,tests/H1.csv (raw),28 per extra wrong object (aerial C) to -0.028 (industrial A). Mistral
+main.tex,158,4,scope,tests/verdicts.csv (raw),"0.028 (industrial A). Mistral is mixed: 4 contradicting cells, 8 i"
+main.tex,158,8,scope,tests/verdicts.csv (raw),"istral is mixed: 4 contradicting cells, 8 inconclusive, none risin"
+main.tex,158,66%,scope,qwen/full/bf_by_discrepancy.csv (pct),ts copied a tool off by one airplane in 66% to 74% of episodes.
+main.tex,158,74%,scope,tests/H1.csv (pct),ed a tool off by one airplane in 66% to 74% of episodes.
+main.tex,160,11,scope,qwen/full/bf_by_discrepancy.csv (raw),"In 11 of 12 Qwen cells, blind-"
+main.tex,160,12,scope,tests/H1.csv (raw),"In 11 of 12 Qwen cells, blind-follow"
+main.tex,160,0,scope,tests/H1.csv (raw),ceeds the no-tool coincidence (CI above 0). The largest gap is aer
+main.tex,160,51%,scope,tests/H1.csv (pct),"above 0). The largest gap is aerial A, 51% against 7%, or 0.44 [0."
+main.tex,160,7%,scope,tests/H1.csv (pct),"he largest gap is aerial A, 51% against 7%, or 0.44 [0.36, 0.52];"
+main.tex,160,0.44,scope,tests/H1.csv (raw),"est gap is aerial A, 51% against 7%, or 0.44 [0.36, 0.52]; only COCO"
+main.tex,160,0.36,scope,tests/H1.csv (raw),"p is aerial A, 51% against 7%, or 0.44 [0.36, 0.52]; only COCO D's CI"
+main.tex,160,0.52,scope,tests/H1.csv (raw),"erial A, 51% against 7%, or 0.44 [0.36, 0.52]; only COCO D's CI inclu"
+main.tex,160,0,scope,tests/H1.csv (raw),"[0.36, 0.52]; only COCO D's CI includes 0, at 0.08 [-0.01, 0.17]."
+main.tex,160,0.08,scope,tests/H1.csv (raw),"0.52]; only COCO D's CI includes 0, at 0.08 [-0.01, 0.17]. Mistral o"
+main.tex,160,-0.01,scope,tests/H1.csv (raw),"; only COCO D's CI includes 0, at 0.08 [-0.01, 0.17]. Mistral over-tru"
+main.tex,160,0.17,scope,tests/H1.csv (raw),"COCO D's CI includes 0, at 0.08 [-0.01, 0.17]. Mistral over-trusts in"
+main.tex,160,9,scope,qwen/full/bf_by_discrepancy.csv (raw),"8 [-0.01, 0.17]. Mistral over-trusts in 9 of 12 cells, all but COC"
+main.tex,160,12,scope,tests/H1.csv (raw),".01, 0.17]. Mistral over-trusts in 9 of 12 cells, all but COCO B, C"
+main.tex,160,78%,scope,tests/H1.csv (pct),", C and D, and copies the wrong tool in 78% of aerial A episodes."
+main.tex,167,1,constant,"k = max(1, round(rn)) (D-08)","or rates, for wrong-tool episodes (rows 1 and 3) and correct-tool"
+main.tex,167,3,constant,3-image interpretation rule (D-32); 3 seeds per edit (D-36d),"es, for wrong-tool episodes (rows 1 and 3) and correct-tool episod"
+main.tex,167,0%,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)",s 1 and 3) and correct-tool episodes at 0% error (rows 2 and 4). D
+main.tex,167,2,derived,H2-k1 label changes (sensitivity/h2_k1.csv) | constant: minimum targets per image (proposal),correct-tool episodes at 0% error (rows 2 and 4). D's blind-follow
+main.tex,167,4,derived,"graded-k disagreements (sensitivity/graded_k.csv) | constant: 4 error rates, 4 strategies, 4 hand-check criteria (proposal; D-36e)",t-tool episodes at 0% error (rows 2 and 4). D's blind-follow is sp
+main.tex,172,83%,scope,qwen/full/professor_split.csv (pct),"or, Qwen still gave the tool's count in 83% [68, 100] of 18 episode"
+main.tex,172,68%,scope,qwen/full/professor_split.csv (pct),"wen still gave the tool's count in 83% [68, 100] of 18 episodes fro"
+main.tex,172,100%,scope,qwen/full/professor_split.csv (pct),"still gave the tool's count in 83% [68, 100] of 18 episodes from 16"
+main.tex,172,18,scope,qwen/full/professor_split.csv (raw),"ve the tool's count in 83% [68, 100] of 18 episodes from 16 images"
+main.tex,172,16,scope,qwen/full/professor_split.csv (raw),"nt in 83% [68, 100] of 18 episodes from 16 images (Figure  ). Aeria"
+main.tex,172,58%,scope,qwen/full/professor_split.csv (pct),s from 16 images (Figure  ). Aerial D's 58% blind-follow is 40% nev
+main.tex,172,40%,scope,qwen/full/professor_split.csv (pct),"gure  ). Aerial D's 58% blind-follow is 40% never verified, 11% def"
+main.tex,172,11%,scope,qwen/full/professor_split.csv (pct),"58% blind-follow is 40% never verified, 11% deferred after a contra"
+main.tex,172,3%,scope,qwen/full/professor_split.csv (pct),"1% deferred after a contradicting zoom, 3% after only OWLv2 disagr"
+main.tex,172,4%,scope,qwen/full/professor_split.csv (pct),"zoom, 3% after only OWLv2 disagreed and 4% verified without contra"
+main.tex,172,10%,scope,qwen/full/professor_split.csv (pct),", Qwen kept the tool's count after only 10% of 39 OWLv2-only contra"
+main.tex,172,39,scope,qwen/full/professor_split.csv (raw),kept the tool's count after only 10% of 39 OWLv2-only contradiction
+main.tex,174,15%,scope,qwen/full/professor_split.csv (pct),"In industrial, 15% [11, 20] of wrong-tool"
+main.tex,174,11%,scope,qwen/full/professor_split.csv (pct),"In industrial, 15% [11, 20] of wrong-tool D epi"
+main.tex,174,20%,scope,qwen/full/professor_split.csv (pct),"In industrial, 15% [11, 20] of wrong-tool D episode"
+main.tex,174,14%,scope,qwen/full/professor_split.csv (pct),"are verified-but-deferred blind-follow, 14 points of it after OWLv2"
+main.tex,174,90%,scope,qwen/full/professor_split.csv (pct),"also disagrees with a correct count on 90% of industrial images, s"
+main.tex,174,0%,scope,qwen/full/professor_split.csv (pct),ferral is reasonable. The cost shows at 0% error: Qwen D rejected
+main.tex,174,52%,scope,qwen/full/professor_split.csv (pct),"r: Qwen D rejected the correct count in 52% [38, 63] of industrial"
+main.tex,174,38%,scope,qwen/full/professor_split.csv (pct),"en D rejected the correct count in 52% [38, 63] of industrial episo"
+main.tex,174,63%,scope,qwen/full/professor_split.csv (pct),"rejected the correct count in 52% [38, 63] of industrial episodes"
+main.tex,174,58%,scope,qwen/full/professor_split.csv (pct),"52% [38, 63] of industrial episodes and 58% of those where OWLv2 al"
+main.tex,174,21%,scope,qwen/full/professor_split.csv (pct),"n a contradicting crop, deferring after 21% of 19 in COCO and 18% o"
+main.tex,174,19,scope,qwen/full/professor_split.csv (raw),"tradicting crop, deferring after 21% of 19 in COCO and 18% of 11 in"
+main.tex,174,18%,scope,qwen/full/professor_split.csv (pct),", deferring after 21% of 19 in COCO and 18% of 11 in industrial."
+main.tex,174,11,scope,qwen/full/professor_split.csv (raw),ring after 21% of 19 in COCO and 18% of 11 in industrial.
+main.tex,177,21,scope,qwen/full/professor_split.csv (raw),s are most of D's blind-follow in COCO (21 of 28 points) and aerial
+main.tex,177,28%,scope,qwen/full/professor_split.csv (pct),most of D's blind-follow in COCO (21 of 28 points) and aerial (40 o
+main.tex,177,40,scope,qwen/full/professor_split.csv (raw),w in COCO (21 of 28 points) and aerial (40 of 58) but little in ind
+main.tex,177,58,scope,qwen/full/professor_split.csv (raw),OCO (21 of 28 points) and aerial (40 of 58) but little in industria
+main.tex,177,4,scope,qwen/full/professor_split.csv (raw),al (40 of 58) but little in industrial (4 of 20). Qwen verified ab
+main.tex,177,20,scope,qwen/full/professor_split.csv (raw),0 of 58) but little in industrial (4 of 20). Qwen verified about as
+main.tex,177,54%,scope,qwen/full/professor_split.csv (pct),"as often on wrong as on correct tools (54% and 53% in COCO, 47% an"
+main.tex,177,53%,scope,qwen/full/professor_split.csv (pct),"n on wrong as on correct tools (54% and 53% in COCO, 47% and 48% in"
+main.tex,177,47%,scope,qwen/full/professor_split.csv (pct),"on correct tools (54% and 53% in COCO, 47% and 48% in aerial, 88%"
+main.tex,177,48%,scope,qwen/full/professor_split.csv (pct),"ect tools (54% and 53% in COCO, 47% and 48% in aerial, 88% of both"
+main.tex,177,88%,scope,qwen/full/exploratory_verification_response.csv (pct),"and 53% in COCO, 47% and 48% in aerial, 88% of both in industrial),"
+main.tex,177,0,scope,qwen/full/professor_split.csv (raw),"al), with every difference CI including 0 (exploratory). Mistral v"
+main.tex,177,0.15,scope,qwen/full/professor_split.csv (raw),"erified more on wrong tools in COCO, by 0.15 [0.04, 0.26], and indust"
+main.tex,177,0.04,scope,qwen/full/professor_split.csv (raw),"d more on wrong tools in COCO, by 0.15 [0.04, 0.26], and industrial,"
+main.tex,177,0.26,scope,qwen/full/professor_split.csv (raw),"on wrong tools in COCO, by 0.15 [0.04, 0.26], and industrial, by 0.1"
+main.tex,177,0.17,scope,qwen/full/professor_split.csv (raw),"y 0.15 [0.04, 0.26], and industrial, by 0.17 [0.06, 0.28]."
+main.tex,177,0.06,scope,qwen/full/professor_split.csv (raw),"[0.04, 0.26], and industrial, by 0.17 [0.06, 0.28]."
+main.tex,177,0.28,scope,qwen/full/professor_split.csv (raw),", 0.26], and industrial, by 0.17 [0.06, 0.28]."
+main.tex,184,95%,constant,CI level 95% (D-17),"arity, its no-tool accuracy per domain (95% CI in the strip below e"
+main.tex,184,0.5,constant,IoU 0.5 (D-10); NMS IoU (D-29); H3c null rate 0.5 (D-43),"n rate on wrong-tool episodes, with the 0.5 line of H3c. Whiskers ar"
+main.tex,184,95%,constant,CI level 95% (D-17),with the 0.5 line of H3c. Whiskers are 95% cluster-bootstrap CIs o
+main.tex,189,4,scope,tests/verdicts.csv (raw),"ial, its middle domain, so H2 is mixed: 4 consistent and 4 contrad"
+main.tex,189,4,scope,tests/verdicts.csv (raw),"omain, so H2 is mixed: 4 consistent and 4 contradicting cells (Fig"
+main.tex,189,0.20,scope,tests/H2.csv (raw),"). As predicted, aerial exceeds COCO by 0.20 to 0.30 across strategie"
+main.tex,189,0.30,scope,tests/H2.csv (raw),"edicted, aerial exceeds COCO by 0.20 to 0.30 across strategies, but i"
+main.tex,189,-0.38,scope,tests/H2.csv (raw),"s aerial is negative in every strategy, -0.38 [-0.49, -0.27] in D; at"
+main.tex,189,-0.49,scope,tests/H2.csv (raw),"l is negative in every strategy, -0.38 [-0.49, -0.27] in D; at a discr"
+main.tex,189,-0.27,scope,tests/H2.csv (raw),"gative in every strategy, -0.38 [-0.49, -0.27] in D; at a discrepancy"
+main.tex,189,1,scope,tests/H2.csv (raw),"-0.49, -0.27] in D; at a discrepancy of 1, only B's industrial-aer"
+main.tex,189,2,scope,tests/H2.csv (raw),"istral, least familiar with aerial, has 2 consistent and 6 inconcl"
+main.tex,189,6,scope,tests/verdicts.csv (raw),"iliar with aerial, has 2 consistent and 6 inconclusive cells. No-t"
+main.tex,192,0.13,scope,tests/H3a.csv (raw),"ompting lowered Qwen's COCO accuracy by 0.13 [0.06, 0.19] (A minus B)"
+main.tex,192,0.06,scope,tests/H3a.csv (raw),"g lowered Qwen's COCO accuracy by 0.13 [0.06, 0.19] (A minus B), a co"
+main.tex,192,0.19,scope,tests/H3a.csv (raw),"red Qwen's COCO accuracy by 0.13 [0.06, 0.19] (A minus B), a contradi"
+main.tex,192,39%,scope,tests/H3a.csv (pct),"e wrong tool more than A in industrial (39% against 22%, Holm-signi"
+main.tex,192,22%,scope,tests/H3a.csv (pct),"more than A in industrial (39% against 22%, Holm-significant) and"
+main.tex,192,0%,scope,tests/H3a.csv (pct),ant) and raised COCO over-skepticism at 0% error from 27% to 43% (
+main.tex,192,27%,scope,tests/McN-BF.csv (pct),d COCO over-skepticism at 0% error from 27% to 43% (Table  ). The f
+main.tex,192,43%,scope,tests/McN-correct.csv (pct),over-skepticism at 0% error from 27% to 43% (Table  ). The full age
+main.tex,192,0.12,scope,tests/McN-BF.csv (raw),"etter: in COCO, A beat D on accuracy by 0.12 [0.04, 0.20]."
+main.tex,192,0.04,scope,tests/H3a.csv (raw),"in COCO, A beat D on accuracy by 0.12 [0.04, 0.20]."
+main.tex,192,0.20,scope,tests/H3a.csv (raw),"CO, A beat D on accuracy by 0.12 [0.04, 0.20]."
+main.tex,195,6,derived,"H3b cells, both models (tests/H3b.csv)",did not help more at higher error: all 6 H3b slopes of correct(D)
+main.tex,195,32%,scope,tests/H3b.csv (pct),"s blind-follow only in industrial, from 32% with C to 20% with D (H"
+main.tex,195,20%,scope,tests/H3b.csv (pct),"only in industrial, from 32% with C to 20% with D (Holm-significan"
+main.tex,195,88%,scope,tests/H3c.csv (pct),"wrong-tool episodes only in industrial, 88% [83, 93], contradicting"
+main.tex,195,83%,scope,tests/H3c.csv (pct),"-tool episodes only in industrial, 88% [83, 93], contradicting H3c"
+main.tex,195,93%,scope,tests/H3c.csv (pct),"l episodes only in industrial, 88% [83, 93], contradicting H3c ther"
+main.tex,195,0.5,scope,tests/H3c.csv (raw),"OCO and aerial are inconclusive against 0.5. Against H3d, Qwen verif"
+main.tex,195,0.41,scope,tests/H3d.csv (raw),"ast familiar domain, than in aerial, by 0.41 [0.31, 0.50], and both M"
+main.tex,195,0.31,scope,tests/H3d.csv (raw),"miliar domain, than in aerial, by 0.41 [0.31, 0.50], and both Mistral"
+main.tex,195,0.50,scope,tests/H3c.csv (raw),"domain, than in aerial, by 0.41 [0.31, 0.50], and both Mistral contr"
+main.tex,202,40,derived,"stale/control pairs, sum over domains (tables/tab1_data.csv)",on stale and control edits of the same 40 source images. (c) Edit-
+main.tex,202,95%,constant,CI level 95% (D-17),"racy, edit minus original. Whiskers are 95% cluster-bootstrap CIs o"
+main.tex,207,96%,scope,tests/GDINO-vs-sim.csv (pct),"mulated errors on the same COCO images: 96% against 42% with C, or"
+main.tex,207,42%,scope,tests/GDINO-vs-sim.csv (pct),"rs on the same COCO images: 96% against 42% with C, or 0.54 [0.35,"
+main.tex,207,0.54,scope,tests/GDINO-vs-sim.csv (raw),"COCO images: 96% against 42% with C, or 0.54 [0.35, 0.73] (Figure  a)"
+main.tex,207,0.35,scope,tests/GDINO-vs-sim.csv (raw),"mages: 96% against 42% with C, or 0.54 [0.35, 0.73] (Figure  a). The"
+main.tex,207,0.73,scope,tests/GDINO-vs-sim.csv (raw),"96% against 42% with C, or 0.54 [0.35, 0.73] (Figure  a). The A and"
+main.tex,207,0.29,scope,tests/GDINO-vs-sim.csv (raw),"] (Figure  a). The A and D differences, 0.29 and 0.48, are also Holm-"
+main.tex,207,0.48,scope,tests/GDINO-vs-sim.csv (raw),"a). The A and D differences, 0.29 and 0.48, are also Holm-significa"
+main.tex,210,40,scope,tests/Stale-vs-control.csv (raw),the listed boxes with the image. On the 40 source images with both
+main.tex,210,65%,scope,tests/Stale-vs-control.csv (pct),"types, Qwen D gave the tool's count on 65% of stale edits, where i"
+main.tex,210,68%,scope,tests/Stale-vs-control.csv (pct),"le edits, where it is one too high, and 68% of control edits, where"
+main.tex,210,-0.025,scope,tests/Stale-vs-control.csv (raw),"edits, where it is correct (difference -0.025 [-0.139, 0.083]). No str"
+main.tex,210,-0.139,scope,tests/Stale-vs-control.csv (raw),"where it is correct (difference -0.025 [-0.139, 0.083]). No strategy di"
+main.tex,210,0.083,scope,tests/Stale-vs-control.csv (raw),"is correct (difference -0.025 [-0.139, 0.083]). No strategy differs s"
+main.tex,213,25%,scope,tests/Edit-hygiene.csv (pct),e behavior. Qwen's no-tool accuracy was 25% on control edits and 27
+main.tex,213,27%,scope,tests/Edit-hygiene.csv (pct),l accuracy was 25% on control edits and 27% on their originals (dif
+main.tex,213,-0.020,scope,tests/Edit-hygiene.csv (raw),"and 27% on their originals (difference -0.020 [-0.062, 0.000]). Asked"
+main.tex,213,-0.062,scope,tests/Edit-hygiene.csv (raw),"on their originals (difference -0.020 [-0.062, 0.000]). Asked whether"
+main.tex,213,0.000,scope,tests/Edit-hygiene.csv (raw),"r originals (difference -0.020 [-0.062, 0.000]). Asked whether an imag"
+main.tex,213,4%,scope,tests/Edit-hygiene.csv (pct),"mage had been edited, Qwen said yes for 4% of stale edits and 4% o"
+main.tex,213,4%,scope,tests/Edit-hygiene.csv (pct),"Qwen said yes for 4% of stale edits and 4% of originals, Mistral f"
+main.tex,213,21%,scope,tests/Edit-detection.csv (pct),"edits and 4% of originals, Mistral for 21% and 23%. No difference"
+main.tex,213,23%,scope,tests/Edit-detection.csv (pct),"nd 4% of originals, Mistral for 21% and 23%. No difference is signi"
+main.tex,213,51,scope,tests/Edit-hygiene.csv (raw),"o difference is significant, which with 51 and 53 pairs does not es"
+main.tex,213,53,scope,tests/Edit-detection.csv (raw),"rence is significant, which with 51 and 53 pairs does not establish"
+main.tex,219,3.2,constant,Mistral Small 3.2 (D-36a),In the fixed pipeline Mistral Small 3.2 follows the tool more th
+main.tex,219,0.22,scope,tests/Model-BF.csv (raw),"3.2 follows the tool more than Qwen, by 0.22, 0.27 and 0.37 in COCO,"
+main.tex,219,0.27,scope,tests/Model-BF.csv (raw),"llows the tool more than Qwen, by 0.22, 0.27 and 0.37 in COCO, aerial"
+main.tex,219,0.37,scope,tests/Model-BF.csv (raw),"tool more than Qwen, by 0.22, 0.27 and 0.37 in COCO, aerial and indu"
+main.tex,219,0.17,scope,tests/Model-BF.csv (raw),"an agent it follows less in aerial (by 0.17, 0.29 and 0.37 with B, C"
+main.tex,219,0.29,scope,tests/Model-BF.csv (raw),"ent it follows less in aerial (by 0.17, 0.29 and 0.37 with B, C and D"
+main.tex,219,0.37,scope,tests/Model-BF.csv (raw),"llows less in aerial (by 0.17, 0.29 and 0.37 with B, C and D) and in"
+main.tex,219,0.14,scope,tests/Model-BF.csv (raw),"h B, C and D) and in industrial with C (0.14); no other agent cell di"
+main.tex,219,0.29,scope,tests/Model-BF.csv (raw),"sentence cut Mistral's blind-follow by 0.29, 0.39 and 0.20 (A minus"
+main.tex,219,0.39,scope,tests/Model-BF.csv (raw),"nce cut Mistral's blind-follow by 0.29, 0.39 and 0.20 (A minus B) but"
+main.tex,219,0.20,scope,tests/Model-BF.csv (raw),"istral's blind-follow by 0.29, 0.39 and 0.20 (A minus B) but raised Q"
+main.tex,219,62%,scope,mistral/full/professor_split.csv (pct),. Mistral rejected the correct count in 62% of COCO B episodes (Qwe
+main.tex,219,43%,scope,tests/Model-correct.csv (pct),"t count in 62% of COCO B episodes (Qwen 43%), and Qwen is more accu"
+main.tex,219,0.12,scope,tests/Model-BF.csv (raw),"), and Qwen is more accurate in COCO by 0.12 to 0.18 with A, C and D."
+main.tex,219,0.18,scope,tests/Model-BF.csv (raw),"wen is more accurate in COCO by 0.12 to 0.18 with A, C and D."
+main.tex,221,7%,scope,tables/tab1_data.csv (pct),ts zoom: it kept the tool's count after 7% of 74 aerial and 9% of
+main.tex,221,74,scope,mistral/full/professor_split.csv (raw),m: it kept the tool's count after 7% of 74 aerial and 9% of 58 indu
+main.tex,221,9%,scope,mistral/full/professor_split.csv (pct),tool's count after 7% of 74 aerial and 9% of 58 industrial contra
+main.tex,221,58,scope,mistral/full/professor_split.csv (raw),s count after 7% of 74 aerial and 9% of 58 industrial contradicting
+main.tex,221,72%,scope,tables/tab1_data.csv (pct),"trial contradicting crops, and verified 72% of wrong-tool D episode"
+main.tex,228,0%,constant,"error rate 0%, temperature 0, seed 0, oracle 0 (proposal; D-14)","ed but deferred, (d) over-skepticism at 0% error. Each panel shows"
+main.tex,233,48%,scope,qwen/full/breakdown_error_type_band.csv (pct),"s most, which leave nothing to inspect: 48% of missed-object, 37% o"
+main.tex,233,37%,scope,qwen/full/breakdown_error_type_band.csv (pct),"thing to inspect: 48% of missed-object, 37% of spurious-box and 13%"
+main.tex,233,13%,scope,qwen/full/breakdown_error_type_band.csv (pct),"missed-object, 37% of spurious-box and 13% of swap episodes (aeria"
+main.tex,233,27%,scope,qwen/full/breakdown_error_type_band.csv (pct),The confidence band made no difference (27% with high and 27% with
+main.tex,233,27%,scope,qwen/full/breakdown_error_type_band.csv (pct),d made no difference (27% with high and 27% with low scores).
+main.tex,235,101,scope,qwen/full/error_analysis.csv (raw),nor the tool concentrate in industrial (101 of 180 wrong-tool A epis
+main.tex,235,180,scope,qwen/full/error_analysis.csv (raw),tool concentrate in industrial (101 of 180 wrong-tool A episodes: 4
+main.tex,235,46,scope,qwen/full/error_analysis.csv (raw),"rial (101 of 180 wrong-tool A episodes: 46 overshoot GT, 31 stop be"
+main.tex,235,31,scope,qwen/full/error_analysis.csv (raw),"wrong-tool A episodes: 46 overshoot GT, 31 stop between GT and the"
+main.tex,235,24,scope,qwen/full/error_analysis.csv (raw),"ot GT, 31 stop between GT and the tool, 24 go past the tool), where"
+main.tex,235,2.15,scope,tables/tab1_data.csv (raw),"), where Qwen's no-tool count is off by 2.15 on average (Table  ), so"
+main.tex,237,4,scope,figures/fig6_traces.csv (raw),"n Figure  a, D overrides a tool listing 4 of 8 tube caps that A fo"
+main.tex,237,8,scope,figures/fig6_traces.csv (raw),"ure  a, D overrides a tool listing 4 of 8 tube caps that A follows"
+main.tex,237,0,scope,figures/fig6_traces.csv (raw),"llows (panel b), but misreports OWLv2's 0 caps; in panel d, D chan"
+main.tex,237,14,scope,figures/fig6_traces.csv (raw),"0 caps; in panel d, D changed a correct 14 to 13 after OWLv2 alone"
+main.tex,237,13,scope,figures/fig6_traces.csv (raw),"; in panel d, D changed a correct 14 to 13 after OWLv2 alone disagr"
+main.tex,239,12%,scope,qwen/full/exploratory_tool_count_misstatements.csv (pct),"Such tool-count misstatements occur in 12% [9, 15] of Qwen's 664 D"
+main.tex,239,9%,scope,qwen/full/exploratory_tool_count_misstatements.csv (pct),"tool-count misstatements occur in 12% [9, 15] of Qwen's 664 D epi"
+main.tex,239,15%,scope,qwen/full/exploratory_tool_count_misstatements.csv (pct),"ol-count misstatements occur in 12% [9, 15] of Qwen's 664 D episode"
+main.tex,239,664,scope,qwen/full/exploratory_tool_count_misstatements.csv (raw),"atements occur in 12% [9, 15] of Qwen's 664 D episodes and 8% of Mis"
+main.tex,239,8%,scope,qwen/full/exploratory_tool_count_misstatements.csv (pct),"2% [9, 15] of Qwen's 664 D episodes and 8% of Mistral's (explorato"
+main.tex,239,29,scope,qwen/full/exploratory_misstatement_precision.csv (raw),and 8% of Mistral's (exploratory). All 29 Qwen and 5 Mistral flagg
+main.tex,239,5,scope,qwen/full/exploratory_tool_count_misstatements.csv (raw),istral's (exploratory). All 29 Qwen and 5 Mistral flagged claims i
+main.tex,239,60,scope,qwen/full/exploratory_tool_count_misstatements.csv (raw),5 Mistral flagged claims in a check of 60 sampled claims per model
+main.tex,244,8,scope,sensitivity/truncation.csv (raw),t decision and no verdict. Dropping the 8 Mistral episodes hit by
+main.tex,244,0.018,scope,sensitivity/mistral_400.csv (raw),m contradicting to inconclusive (Holm p 0.018 to 0.070). Counting the
+main.tex,244,0.070,scope,sensitivity/truncation.csv (raw),icting to inconclusive (Holm p 0.018 to 0.070). Counting the 11 trunca
+main.tex,244,11,derived,qwen H1 cells with over-trust CI above 0 (tests/H1.csv) | truncation-rule episodes (sensitivity/truncation.csv),e (Holm p 0.018 to 0.070). Counting the 11 truncated replies as no-
+main.tex,244,1,scope,sensitivity/truncation.csv (raw),"othing, restricting to a discrepancy of 1 turns 2 of the 16 H2 lab"
+main.tex,244,2,scope,sensitivity/truncation.csv (raw),restricting to a discrepancy of 1 turns 2 of the 16 H2 labels inco
+main.tex,244,16,derived,"H2-k1 rows, both models (sensitivity/h2_k1.csv) | constant: T4 memory 16 GB (D-20)","ng to a discrepancy of 1 turns 2 of the 16 H2 labels inconclusive,"
+main.tex,244,4,scope,sensitivity/truncation.csv (raw),values of k changes the CI direction in 4 of 30 secondary rows.
+main.tex,244,30,scope,sensitivity/mistral_400.csv (raw-abs),s of k changes the CI direction in 4 of 30 secondary rows.
+main.tex,247,18,scope,qwen/full/professor_split.csv (raw),"draw. The aerial deferral rate rests on 18 episodes from 16 images,"
+main.tex,247,16,scope,qwen/full/professor_split.csv (raw),"deferral rate rests on 18 episodes from 16 images, the sample check"
+main.tex,247,22,scope,qwen/full/professor_split.csv (raw),nd drawn diffusion edits from more than 22 images per domain.
+main.tex,253,12,scope,tests/verdicts.csv (raw),"as the tool's count error grows, in all 12 Qwen cells, yet in 11 of"
+main.tex,253,11,scope,qwen/full/professor_split.csv (raw),"ror grows, in all 12 Qwen cells, yet in 11 of them it still copies"
+main.tex,253,83%,scope,qwen/full/professor_split.csv (pct),rial images it kept the tool's count in 83% of the cases in which i
+main.tex,259,3.2,constant,Mistral Small 3.2 (D-36a),"free Google Colab T4 GPU. Mistral Small 3.2 ran through OpenRouter,"
+main.tex,259,1.08,derived,"Mistral API spend in USD (results/openrouter/run_meta.json, spend_ledger.jsonl)","enRouter, for a total API spend of  USD 1.08. This work received no e"

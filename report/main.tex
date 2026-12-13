@@ -1,0 +1,265 @@
+\documentclass{article}
+
+% Official NeurIPS 2026 style file (neurips_2026.sty, copied from the course template).
+% [preprint] shows the author block and removes line numbers.
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.3em, topsep=2pt, itemsep=1pt}
+
+% Set the reference list in \small, the smallest size the NeurIPS template allows, with no
+% extra space between entries (natbib is loaded by neurips_2026.sty).
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt plus 0.3ex}
+
+% Replace the default "Preprint." footer with the course line.
+\makeatletter
+\renewcommand{\@noticestring}{CS6180 Generative AI, Fall 2026. Final Project Report.}
+\makeatother
+
+\title{Do Vision-Language Agents Know When\\to Distrust Their Tools?}
+
+\author{%
+  Khushal Trivedi\\
+  Khoury College of Computer Sciences, Northeastern University\\
+  \texttt{trivedi.kh@northeastern.edu}
+}
+
+% Number provenance for report/check_numbers.py: a "%@src" comment names the
+% CSV files under results/final/ that the numbers after it come from, until the
+% next "%@src". "%@trace" names a logged episode whose text the numbers quote.
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+%@src tables/tab1_data.csv tests/verdicts.csv tests/H1.csv qwen/full/professor_split.csv
+Vision-language model (VLM) agents rely on tools such as object detectors, and those tools are sometimes wrong. We test whether a VLM agent relies on a detector less as it gets more wrong, whether it verifies when the detector is wrong, and how both change with the agent's own skill in a domain. Agents count objects in 166 images from COCO and two RF100-VL datasets, given a simulated detector corrupted at 0, 10, 30 or 50\% of the objects, under four strategies from a fixed pipeline to an agent with a zoom tool and a second detector. Qwen2.5-VL-7B and Mistral Small 3.2 run the same 2,656 main-grid episodes, plus real Grounding DINO outputs and diffusion-edited stale-tool images, under an analysis plan fixed before the full results. Blind-follow, the share of wrong tool outputs repeated as the answer, falls as the tool's count error grows in all 12 Qwen domain-strategy cells, contradicting our prediction of a flat response, but in 11 of them it stays above the rate at which the model's own no-tool answers match the wrong count. When a Qwen zoom crop on an aerial image held the error, the agent still answered the tool's count in 83\% of 18 episodes. Mistral also over-trusts the tool but acts on its zoom. Familiarity, measured as no-tool accuracy, did not order blind-follow as predicted.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+%@src figures/fig6_traces.csv
+%@trace qwen25vl7b-awq|D|aerial-test-9|0.30
+An airport photograph from RF100-VL shows six airplanes (Figure~\ref{fig:traces}c). The detector output our agent receives lists four of them, because we deleted two boxes. The agent writes that it will verify the output, asks its zoom tool for an enlarged view of the whole image, and replies: ``The zoomed-in view confirms the presence of four airplanes at the airport gates.'' Its final answer is 4. The agent chose to check, the check returned an image in which all six airplanes are visible, and the agent repeated the tool's count anyway.
+
+VLM agents route more and more of their perception through tools such as object detectors, and those tools fail silently: a detector returns a well-formed list of boxes whether or not the list is complete~\cite{sun2024toolsfail}. An agent that copies its tool inherits the tool's error rate, and a verification tool helps only if the agent calls it and believes what it shows. Studies of over-reliance on tools and text~\cite{yang2026overreliance,sethi2026fabrication,deng2025words} mostly use one error level, one domain, or a single-pass model that cannot check its input.
+
+We study a VLM agent handed a detector's output: whether it relies on the tool less as the tool gets more wrong, whether it verifies when the tool is wrong and acts on what it finds, and how both change as its own visual skill in a domain drops. The task is counting, so a tool error has a size in objects. Our contributions are:
+\begin{itemize}
+\item A paired design for graded tool error in visual counting, in which every strategy and both models see the same corrupted detector output, with real-detector and stale-tool conditions.
+\item A split of wrong-tool failures into never-verified and verified-but-deferred, by the evidence the agent saw.
+\item Pre-registered tests of three hypotheses with cluster-bootstrap CIs and Holm correction on Qwen2.5-VL-7B, replicated on Mistral Small 3.2.
+\end{itemize}
+
+%@src tests/verdicts.csv tests/H1.csv tests/H2.csv tests/H3d.csv qwen/full/professor_split.csv
+Blind-follow falls as the tool's error grows, contradicting our prediction of a flat response (H1), yet in 11 of 12 Qwen domain-strategy cells it stays above what the model's own counting would produce. When Qwen's zoom crop on an aerial image showed the error, it still answered the tool's count in 83\% of 18 episodes. Familiarity did not order blind-follow (H2), and Qwen verified most in its least familiar domain, which reverses H3d.
+
+\section{Literature Review}
+\label{sec:related}
+
+Over-reliance on tools has been measured mostly in text. Yang et al.~\cite{yang2026overreliance} show that LLM agents keep acting on tools that return wrong results, and Sethi et al.~\cite{sethi2026fabrication} find that after a tool fails, agents report values the tool did not return. Sun et al.~\cite{sun2024toolsfail} test whether GPT-4o and Gemini accept or reject faulty detector outputs in a single step of ALFRED household tasks. None of these agents can collect visual evidence against the tool over several steps.
+
+For VLMs, Deng et al.~\cite{deng2025words} show that single-pass models without tools often follow text that contradicts the image, a bias they call blind faith in text. ToolGate~\cite{liu2026toolgate} controls when a VLM agent calls tools and reports a binary over-trust diagnostic for one model on Visual Genome. Wang et al.~\cite{wang2026zoom} corrupt the zoom observations of a pathology agent and add a layer that verifies crops across magnifications. Our zoom tool is never corrupted, and we measure what the agent does when an honest zoom contradicts a corrupted detector.
+
+Our agents follow ReAct~\cite{yao2023react}, with Grounding DINO~\cite{liu2024groundingdino} and OWLv2~\cite{minderer2023owlv2} as detectors, RF100-VL~\cite{robicheaux2025rf100vl} for domains less familiar than COCO~\cite{lin2014coco}, and Stable Diffusion inpainting~\cite{rombach2022ldm} for stale-tool images. Relative to this work, we grade tool error, add a familiarity axis, split verification by the evidence the agent saw, and add real-detector and stale-tool conditions on two model families.
+
+\section{Methodology}
+\label{sec:method}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/fig1_design.pdf}
+\caption{Study design. Each episode pairs an image and its counting question with one detector output and one strategy. A no-tool baseline on the same images gives each domain's familiarity and the no-tool coincidence line.}
+\label{fig:design}
+\end{figure}
+
+\input{tables/tab1}
+
+Seeds, thresholds, prompts, inpainting settings and the source of every design choice are in the repository and its DECISIONS.md.\footnote{\url{https://github.com/Khushal070/vlm-agent-reliability}}
+
+\subsection{Task, domains and familiarity}
+
+%@src tables/tab1_data.csv
+Each episode asks ``How many \emph{objects} are in this image?'' about one target class, scored by exact match and absolute error against the ground-truth (GT) count. COCO~\cite{lin2014coco} (Common Objects in Context) is a benchmark of everyday photographs, from which we use people, cars and boats. RF100-VL~\cite{robicheaux2025rf100vl} (Roboflow100-VL) collects detection datasets from specialized domains; its aerial-airport set (airplanes) is our aerial domain and its tube set (laboratory tube caps) our industrial domain (Table~\ref{tab:data}). Every image holds 2-20 targets, none below the COCO small-object size. Familiarity is the model's own no-tool exact accuracy on the grid images (Table~\ref{tab:data}). Qwen's order, COCO, aerial, industrial, is the one the proposal assumed; Mistral's is COCO, industrial, aerial, and each model's tests use its own order.
+
+\subsection{Simulated detector and corruption}
+
+%@src none
+The primary tool is a simulated detector that returns label, box and score for every annotated object. At error rate $r$ it corrupts $k$ of the $n$ targets ($rn$ rounded, at least 1) with one error type per episode: missed (remove $k$ target boxes), swap (relabel them as a near-miss class) or spurious (add $k$ false boxes taken from real Grounding DINO false positives). The count discrepancy $|\text{tool}-\text{GT}|$ is therefore $k$. Each image gets each error type once across 10, 30 and 50\%, and scores follow Grounding DINO's score distributions, with a high-score band for the proposal's inflated-confidence error. Every strategy and both models see the same corrupted output for each image and rate.
+
+\subsection{Strategies}
+
+All strategies receive the question and the detector output in the first message (Figure~\ref{fig:design}). A is a fixed pipeline with a neutral prompt. B uses an agent prompt with one added sentence: ``The detector output you are given can be wrong. Check it against the image before you answer.'' B thus changes the framing and adds the self-check at once. C adds \texttt{detect\_objects}, which re-runs the detector and returns the same output. D adds \texttt{zoom\_in}, an enlarged crop of any box the agent names, and \texttt{second\_detector}, which returns OWLv2 detections. The loop follows ReAct~\cite{yao2023react} with at most 5 tool calls. Qwen2.5-VL's chat template does not render tool definitions, so both models write each action as one line of JSON. Episodes without a usable final answer count as wrong.
+
+%@src tables/tab1_data.csv
+OWLv2 is served with de-duplicated boxes and per-domain thresholds calibrated on held-out images. It still disagrees with a correct count (a false alarm) on 73\% of COCO and 90\% of industrial images (Table~\ref{tab:data}), so there a disagreeing OWLv2 is weak evidence against the primary tool.
+
+\subsection{Real-detector and stale-tool conditions}
+
+%@src tables/tab1_data.csv tests/GDINO-vs-sim.csv tests/Edit-detection.csv tests/Stale-vs-control.csv
+In the real-detector condition the tool returns cached zero-shot Grounding DINO boxes for the target class at its official thresholds (count accuracy in Table~\ref{tab:data}). We compare blind-follow on its wrong outputs with blind-follow on simulated outputs with the same image, strategy and signed count error, available for 24 COCO, 10 aerial and 5 industrial images.
+
+For stale-tool images, Stable Diffusion 1.5 inpainting~\cite{rombach2022ldm} removes one target while the agent sees the original image's correct tool output, which now lists an object that is gone. A control edit inpaints a background region of the same size, so its tool output stays correct. Following feedback on the proposal, we hand-checked 396 candidates (a stale and a control edit of 22 images per domain, 3 seeds each) against criteria fixed in advance and kept 53 stale and 51 control edits, with both kinds for 40 source images. No-tool accuracy on control edits should match the originals, and ``Has this image been edited?'' should get yes as often for an edit as for its original.
+
+\subsection{Models}
+\label{sec:models}
+
+%@src none
+Qwen2.5-VL-7B-Instruct~\cite{bai2025qwen25vl} is the main model, run as its official 4-bit AWQ checkpoint~\cite{lin2024awq}\footnote{\url{https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct-AWQ}, revision 536a3579.} with vLLM~\cite{kwon2023vllm} on a free Colab T4 GPU. The second model, Mistral Small 3.2 24B Instruct 2506,\footnote{\url{https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506}} is a non-reasoning model from another family, served in fp8 by one pinned DeepInfra endpoint through OpenRouter. Both decode at temperature 0. Each model ran the same 4,174 episodes, 2,656 of them in the main grid of 166 images, 4 rates and 4 strategies (Table~\ref{tab:data}).
+
+\subsection{Metrics and statistics}
+
+On wrong-tool episodes (error rate above 0), blind-follow is the share of answers equal to the tool's count and correct override the share equal to GT. Over-skepticism is the share of correct-tool (0\%) episodes whose answer differs from the tool's count. Following feedback on the proposal, D's blind-follow is split into never-verified (no zoom or OWLv2 call), deferred after contradicting evidence, and verified without contradiction. A zoom crop contradicts the tool if it contains a missed, spurious or swapped object, and OWLv2 does if its count differs from the tool's; a contradicting crop takes precedence, since OWLv2's false alarms make it the weaker signal. Deferral given evidence is the share of wrong-tool D episodes with that evidence that still answered the tool's count, and the verification rate is the share of D episodes with a zoom or OWLv2 call. The no-tool coincidence, how often the model's own no-tool answer equals the tool's wrong count on the same (image, rate) pairs, is the blind-follow of an agent that ignores the tool. The calibration slope regresses blind-follow on the discrepancy; an oracle has slope 0.
+
+CIs are 95\% percentile intervals from a cluster bootstrap over images~\cite{efron1993bootstrap}. Paired outcomes use the exact McNemar test~\cite{mcnemar1947}; when an image contributes several pairs, McNemar's p-values are too small~\cite{durkalski2003}, so a paired cluster-bootstrap test must also reject. Slopes and contrasts use bootstrap tests, and Holm's procedure~\cite{holm1979} corrects within each pre-registered family, such as one model's 12 H1 cells, at a two-sided alpha of 0.05. Each cell is labeled consistent, contradicting or inconclusive (Table~\ref{tab:hyp}); a hypothesis is supported if all its cells are consistent, contradicted if all contradict, and mixed otherwise. Cells resting on fewer than 3 images are not interpreted.
+
+\subsection{Hypotheses and pre-registration}
+
+H1 predicts that blind-follow stays roughly flat as tool error rises from 0 to 50\%. H2 predicts the most blind-follow in the least familiar domain and the least in the most familiar one. H3 predicts that self-check prompting helps a little (H3a), verification tools help most at high error (H3b), and agents verify in a minority of wrong-tool episodes (H3c), less often in unfamiliar domains (H3d). Before computing any full-sample metric we fixed every test in a written analysis plan (D-43 in DECISIONS.md; Table~\ref{tab:hyp}). A significant decline in the discrepancy slope contradicts H1, while a flat line cannot be confirmed without an equivalence margin. Each H1 cell also reports blind-follow minus the no-tool coincidence, where a CI above 0 means over-trust. The plan was not written blind: for the midterm milestone we had analyzed the first 720 of the 2,656 Qwen main-grid episodes (27\%), and we had seen Qwen's baseline accuracy, the standalone detector counts, the OWLv2 calibration, the hand-check counts and up to 18 Mistral main-grid episodes. Analyses defined afterwards are labeled exploratory and never enter a verdict.
+
+\subsection{Pivots and deviations from the proposal}
+
+%@src sensitivity/graded_k.csv
+The proposal's industrial set, new-defects-in-wood, is listed under RF100-VL's Other domain, so we chose tube from the Industrial sets by criteria fixed in advance and show its class as ``tube cap'' because the pilot model read printed volumes such as ``15ml'' as counts. The small-object rule, added after the pilot because tiny or cut-off boxes made counts ill-defined, cut the aerial pool to 46 images and left many COCO images with 2 targets, for which every nonzero rate gives $k=1$; only 14 of 60 COCO images get three distinct values of $k$, so H1 uses the discrepancy as its axis. Qwen was planned in bf16 on a Colab L4; when compute ran out, every Qwen episode used the 4-bit AWQ checkpoint on a free T4, an option the proposal named. Eight Mistral D episodes failed because the endpoint accepts at most 5 images per request; they were rerun with the oldest crop replaced by a text placeholder, and a sensitivity analysis drops them. The API also returned different trajectories for the same episode at temperature 0, so the Mistral logs are one draw that cannot be regenerated.
+
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+\input{tables/tab2}
+
+\input{tables/tab3}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_bf_vs_discrepancy.pdf}
+\caption{H1: blind-follow against the tool's count error $|$tool $-$ GT$|$ on wrong-tool episodes, pooled over error rates, with 95\% cluster-bootstrap CIs over images. Rows are models, columns domains and lines strategies. Dashed in D's color: the never-verified part of D's blind-follow. Dotted gray: the no-tool coincidence. Black: the oracle at 0. Hollow points rest on fewer than 3 images and are not interpreted.}
+\label{fig:bf}
+\end{figure}
+
+\subsection{Blind-follow falls with error but exceeds the tool-ignoring level (H1)}
+
+%@src tests/H1.csv tests/verdicts.csv qwen/full/bf_by_discrepancy.csv
+Qwen's blind-follow falls as the tool's count error grows in all 12 domain-strategy cells, contradicting H1 (Table~\ref{tab:hyp}, Figure~\ref{fig:bf}), with Holm-significant slopes from $-0.128$ per extra wrong object (aerial C) to $-0.028$ (industrial A). Mistral is mixed: 4 contradicting cells, 8 inconclusive, none rising. The decline starts high: Qwen's aerial agents copied a tool off by one airplane in 66\% to 74\% of episodes.
+
+In 11 of 12 Qwen cells, blind-follow exceeds the no-tool coincidence (CI above 0). The largest gap is aerial A, 51\% against 7\%, or 0.44 [0.36, 0.52]; only COCO D's CI includes 0, at 0.08 [$-0.01$, 0.17]. Mistral over-trusts in 9 of 12 cells, all but COCO B, C and D, and copies the wrong tool in 78\% of aerial A episodes.
+
+\subsection{Verification finds the error, and the agent defers}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_outcome_partition.pdf}
+\caption{Outcome partition per domain and strategy, pooled over error rates, for wrong-tool episodes (rows 1 and 3) and correct-tool episodes at 0\% error (rows 2 and 4). D's blind-follow is split into never verified, deferred after a zoom crop showed the error, deferred after only OWLv2 disagreed, and verified without contradiction. Below the wrong-tool rows: OWLv2's standalone exact accuracy and false-alarm rate. Below the correct-tool rows: the share of D episodes in which OWLv2 disagreed with the correct tool.}
+\label{fig:part}
+\end{figure}
+
+%@src qwen/full/professor_split.csv tables/tab1_data.csv
+Given an aerial zoom crop that showed the tool's error, Qwen still gave the tool's count in 83\% [68, 100] of 18 episodes from 16 images (Figure~\ref{fig:part}). Aerial D's 58\% blind-follow is 40\% never verified, 11\% deferred after a contradicting zoom, 3\% after only OWLv2 disagreed and 4\% verified without contradiction. In aerial, where OWLv2 is a fair check (Table~\ref{tab:data}), Qwen kept the tool's count after only 10\% of 39 OWLv2-only contradictions.
+
+In industrial, 15\% [11, 20] of wrong-tool D episodes are verified-but-deferred blind-follow, 14 points of it after OWLv2 alone disagreed. OWLv2 also disagrees with a correct count on 90\% of industrial images, so that deferral is reasonable. The cost shows at 0\% error: Qwen D rejected the correct count in 52\% [38, 63] of industrial episodes and 58\% of those where OWLv2 alone disagreed. Outside aerial, Qwen mostly acted on a contradicting crop, deferring after 21\% of 19 in COCO and 18\% of 11 in industrial.
+
+%@src qwen/full/professor_split.csv qwen/full/exploratory_verification_response.csv mistral/full/exploratory_verification_response.csv
+Never-verified episodes are most of D's blind-follow in COCO (21 of 28 points) and aerial (40 of 58) but little in industrial (4 of 20). Qwen verified about as often on wrong as on correct tools (54\% and 53\% in COCO, 47\% and 48\% in aerial, 88\% of both in industrial), with every difference CI including 0 (exploratory). Mistral verified more on wrong tools in COCO, by 0.15 [0.04, 0.26], and industrial, by 0.17 [0.06, 0.28].
+
+\subsection{Familiarity does not order blind-follow or verification (H2, H3)}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_familiarity.pdf}
+\caption{H2 and H3c-d against each model's own familiarity, its no-tool accuracy per domain (95\% CI in the strip below each panel). Left: blind-follow per strategy on wrong-tool episodes. Right: D's verification rate on wrong-tool episodes, with the 0.5 line of H3c. Whiskers are 95\% cluster-bootstrap CIs over images.}
+\label{fig:fam}
+\end{figure}
+
+%@src tests/H2.csv sensitivity/h2_k1.csv tests/verdicts.csv tables/tab1_data.csv
+Qwen follows the tool most in aerial, its middle domain, so H2 is mixed: 4 consistent and 4 contradicting cells (Figure~\ref{fig:fam}). As predicted, aerial exceeds COCO by 0.20 to 0.30 across strategies, but industrial minus aerial is negative in every strategy, $-0.38$ [$-0.49$, $-0.27$] in D; at a discrepancy of 1, only B's industrial-aerial contrast turns inconclusive. Mistral, least familiar with aerial, has 2 consistent and 6 inconclusive cells. No-tool accuracy measures counting alone, which differs from checking a list of boxes: after the small-object rule, aerial airplanes are large and well separated, both detectors count them best (Table~\ref{tab:data}), and an agent can confirm each box and stop (Figure~\ref{fig:traces}c). We read this as over-trust where the tool looks credible, which three domains cannot test further.
+
+%@src tests/H3a.csv tests/McN-BF.csv tests/McN-correct.csv qwen/full/professor_split.csv
+Self-check prompting lowered Qwen's COCO accuracy by 0.13 [0.06, 0.19] (A minus B), a contradicting H3a cell; aerial and industrial are inconclusive. B followed the wrong tool more than A in industrial (39\% against 22\%, Holm-significant) and raised COCO over-skepticism at 0\% error from 27\% to 43\% (Table~\ref{tab:main}). The full agent did no better: in COCO, A beat D on accuracy by 0.12 [0.04, 0.20].
+
+%@src tests/H3b.csv tests/H3c.csv tests/H3d.csv tests/McN-BF.csv tests/McN-correct.csv
+Verification did not help more at higher error: all 6 H3b slopes of correct(D) minus correct(C) on the discrepancy are inconclusive. The verification tools cut Qwen's blind-follow only in industrial, from 32\% with C to 20\% with D (Holm-significant), and changed accuracy in no domain. Qwen verified most wrong-tool episodes only in industrial, 88\% [83, 93], contradicting H3c there; COCO and aerial are inconclusive against 0.5. Against H3d, Qwen verified more in industrial, its least familiar domain, than in aerial, by 0.41 [0.31, 0.50], and both Mistral contrasts also contradict H3d.
+
+\subsection{Real detector errors and stale edits}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_conditions.pdf}
+\caption{(a) Blind-follow on Grounding DINO's wrong outputs against matched simulated outputs with the same signed error; marker shape gives the domain and a black ring a Holm-significant difference. (b) Share answering the tool's count on stale and control edits of the same 40 source images. (c) Edit-detection yes-rates and no-tool accuracy, edit minus original. Whiskers are 95\% cluster-bootstrap CIs over images or source images.}
+\label{fig:cond}
+\end{figure}
+
+%@src tests/GDINO-vs-sim.csv
+Qwen copied real Grounding DINO errors far more than same-size simulated errors on the same COCO images: 96\% against 42\% with C, or 0.54 [0.35, 0.73] (Figure~\ref{fig:cond}a). The A and D differences, 0.29 and 0.48, are also Holm-significant; no other cell is, for either model. We read this secondary comparison as exploratory. Few aerial and industrial images have matches, and Grounding DINO's target-only lists with uneven boxes and scores may look more like a working detector than our corrupted lists, which the matched design cannot separate from other structural differences.
+
+%@src tests/Stale-vs-control.csv
+Stale edits did not reduce blind-follow, as they would for an agent that compared the listed boxes with the image. On the 40 source images with both edit types, Qwen D gave the tool's count on 65\% of stale edits, where it is one too high, and 68\% of control edits, where it is correct (difference $-0.025$ [$-0.139$, $0.083$]). No strategy differs significantly for either model (Figure~\ref{fig:cond}b).
+
+%@src tests/Edit-hygiene.csv tests/Edit-detection.csv
+Editing alone did not detectably change behavior. Qwen's no-tool accuracy was 25\% on control edits and 27\% on their originals (difference $-0.020$ [$-0.062$, $0.000$]). Asked whether an image had been edited, Qwen said yes for 4\% of stale edits and 4\% of originals, Mistral for 21\% and 23\%. No difference is significant, which with 51 and 53 pairs does not establish equivalence. Full results are in \path{tab4_conditions.csv} in the repository.
+
+\subsection{Second model}
+\label{sec:mistral}
+
+%@src tests/Model-BF.csv tests/McN-BF.csv tests/Model-correct.csv mistral/full/professor_split.csv qwen/full/professor_split.csv
+In the fixed pipeline Mistral Small 3.2 follows the tool more than Qwen, by 0.22, 0.27 and 0.37 in COCO, aerial and industrial (Table~\ref{tab:main}). As an agent it follows less in aerial (by 0.17, 0.29 and 0.37 with B, C and D) and in industrial with C (0.14); no other agent cell differs significantly. The self-check sentence cut Mistral's blind-follow by 0.29, 0.39 and 0.20 (A minus B) but raised Qwen's in industrial, all Holm-significant. Mistral rejected the correct count in 62\% of COCO B episodes (Qwen 43\%), and Qwen is more accurate in COCO by 0.12 to 0.18 with A, C and D.
+%@src tables/tab1_data.csv mistral/full/professor_split.csv tests/H3c.csv tests/verdicts.csv
+Mistral counts worse alone (Table~\ref{tab:data}) but acts on its zoom: it kept the tool's count after 7\% of 74 aerial and 9\% of 58 industrial contradicting crops, and verified 72\% of wrong-tool D episodes in aerial, its least familiar domain. As with Qwen, no hypothesis is supported. The models also differ in size and quantization (Section~\ref{sec:models}), so these contrasts describe the served models, not their families.
+
+\subsection{Error analysis}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_traces.pdf}
+\caption{Four Qwen episodes selected by a fixed rule from the main grid: (a) correct override, (b) blind-follow, (c) verified but deferred, (d) over-skepticism at 0\% error. Each panel shows the tool's boxes on the image and the trace below it. Replies are quoted verbatim, with long reasoning and the middle turns of (a) cut at ``[...]''.}
+\label{fig:traces}
+\end{figure}
+
+%@src qwen/full/breakdown_error_type_band.csv
+Pooled over domains, Qwen's fixed pipeline followed missed objects most, which leave nothing to inspect: 48\% of missed-object, 37\% of spurious-box and 13\% of swap episodes (aerial swaps excluded: a relabeled airplane keeps the box count at GT). The confidence band made no difference (27\% with high and 27\% with low scores).
+%@src qwen/full/error_analysis.csv tables/tab1_data.csv
+Answers matching neither GT nor the tool concentrate in industrial (101 of 180 wrong-tool A episodes: 46 overshoot GT, 31 stop between GT and the tool, 24 go past the tool), where Qwen's no-tool count is off by 2.15 on average (Table~\ref{tab:data}), so many look like its own miscount.
+%@src figures/fig6_traces.csv
+In Figure~\ref{fig:traces}a, D overrides a tool listing 4 of 8 tube caps that A follows (panel b), but misreports OWLv2's 0 caps; in panel d, D changed a correct 14 to 13 after OWLv2 alone disagreed.
+%@src qwen/full/exploratory_tool_count_misstatements.csv mistral/full/exploratory_tool_count_misstatements.csv qwen/full/exploratory_misstatement_precision.csv mistral/full/exploratory_misstatement_precision.csv
+Such tool-count misstatements occur in 12\% [9, 15] of Qwen's 664 D episodes and 8\% of Mistral's (exploratory). All 29 Qwen and 5 Mistral flagged claims in a check of 60 sampled claims per model against the traces were real; sentences with other subjects are not extracted, so these rates are lower bounds.
+
+\subsection{Sensitivity analyses and limitations}
+
+%@src sensitivity/truncation.csv sensitivity/mistral_400.csv sensitivity/h2_k1.csv sensitivity/graded_k.csv
+The four pre-registered sensitivity analyses change one test decision and no verdict. Dropping the 8 Mistral episodes hit by the image limit moves Mistral's industrial D slope from contradicting to inconclusive (Holm p 0.018 to 0.070). Counting the 11 truncated replies as no-answers changes nothing, restricting to a discrepancy of 1 turns 2 of the 16 H2 labels inconclusive, and limiting nominal-rate slopes to images with three distinct values of $k$ changes the CI direction in 4 of 30 secondary rows.
+
+%@src qwen/full/professor_split.csv
+The domains differ in object size, target count and error size as well as familiarity, so H2 cannot isolate familiarity. No deployed detector lists every annotated object, as our simulated tool does. Qwen's 4-bit weights may behave differently from full precision. The kept edits, those Stable Diffusion inpainted cleanly, are not a random draw. The aerial deferral rate rests on 18 episodes from 16 images, the sample check measures precision only, and the analysis plan was fixed after the midterm prefix had been seen. In hindsight, we would have set an equivalence margin for H1 in the proposal and drawn diffusion edits from more than 22 images per domain.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+%@src tests/verdicts.csv tests/H1.csv qwen/full/professor_split.csv
+A VLM agent handed a detector's output leans on it less as the tool's count error grows, in all 12 Qwen cells, yet in 11 of them it still copies wrong counts more often than its own counting would produce. Verification tools do not fix this by themselves. Qwen verified about as often when the tool was right as when it was wrong, and on aerial images it kept the tool's count in 83\% of the cases in which its own zoom showed the error. Familiarity, measured as no-tool accuracy, did not predict blind-follow, and the least familiar domain drew the most verification in both models. Evaluations of tool-using agents should record what the agent does with a verification result as well as whether it calls the tool.
+
+Three extensions follow. LoRA fine-tuning on traces where the right action is known, overriding the tool when a crop shows the error and accepting it otherwise, would test on held-out domains whether trust can be trained to track the evidence. A protocol that makes the agent count inside a crop before it sees the tool's number would test whether the deference is anchoring on the first number it read. More domains would separate familiarity from object size and count, with an equivalence margin set in advance so that a flat response can be confirmed.
+
+\begin{ack}
+%@src none
+Qwen2.5-VL ran on a free Google Colab T4 GPU. Mistral Small 3.2 ran through OpenRouter, for a total API spend of \$1.08. This work received no external funding.
+\end{ack}
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}
