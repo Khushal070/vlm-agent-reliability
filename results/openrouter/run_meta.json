@@ -79,6 +79,54 @@
     }
    },
    "spent_usd": 0.7787085124999988
+  },
+  {
+   "cmd": "run",
+   "at": "2026-12-12T23:18:53-0500",
+   "through_tier": 1,
+   "spent_before_usd": 0.7806673625,
+   "key_status_before": {
+    "label": "sk-or-v1-c16...04e",
+    "limit": 4.5,
+    "limit_remaining": 3.719332639,
+    "limit_reset": null,
+    "usage": 0.780667361,
+    "usage_daily": 0.780667361
+   }
+  },
+  {
+   "cmd": "tier 1",
+   "at": "2026-12-12T23:19:59-0500",
+   "result": {
+    "ok": 20,
+    "err": 0,
+    "not_started": 0,
+    "stop_reason": null,
+    "wall_s": 54.5,
+    "n_todo": 20
+   },
+   "spent_usd": 0.8040628624999999
+  },
+  {
+   "cmd": "accounting",
+   "at": "2026-12-12T23:20:01-0500",
+   "accounting": {
+    "baseline": {
+     "planned": 166,
+     "logged": 166,
+     "missing": 0,
+     "no_answer": {
+      "no_parseable_answer": 1
+     }
+    },
+    "full": {
+     "planned": 2656,
+     "logged": 2656,
+     "missing": 0,
+     "no_answer": {}
+    }
+   },
+   "spent_usd": 0.8040628624999999
   }
  ]
 }
