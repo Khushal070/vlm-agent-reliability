@@ -721,3 +721,201 @@ Made before any Phase 4 episode, edit or API call. The numbers each choice rests
   - A strategy-D episode with 5 zooms through the frozen `run_episode`: its requests carry 1, 2, 3, 4, 5 and 5 images, the flag is set, and the trace keeps all 6 images.
 - **Source:** (3) DeepInfra's error message, measured in our replay (the diagnostics file above); user decision on the omission rule and the flag; (4) the placeholder wording.
 - **Affects:** Mistral D episodes in every stage (the 8 reruns, tiers 2 and 3), the second-model results, methodology and limitations. Qwen episodes are unaffected.
+
+## D-43 Final analysis plan (Dec 13, fixed before any final metric is computed)
+Pins every metric, test, Holm family, sensitivity analysis, figure and table of the final analysis. The analysis code is written after this entry and follows it. A rule changed after the numbers are seen becomes a new entry labeled post hoc, and both versions are reported.
+- **What had been seen when this was written:** the M2 analysis of the first 720 Qwen main-grid episodes (D-32 to D-35) and the operational counts in D-37 to D-42 (episodes, errors, images, cost). Also seen before this entry: the Qwen baseline no-tool accuracy per domain (COCO 0.517, aerial 0.348, industrial 0.217), reported during bundle verification on Dec 12; the GDINO standalone count accuracy (26/60, 23/46, 3/60, D-39), the OWLv2 calibration numbers (D-29) and the diffusion hand-check counts (D-41); the Mistral dry-run table (10 episodes, answers vs GT, tool calls vs Qwen) and the rerun table of the 8 former-400 episodes (answers vs GT). No other metric has been computed from the eight files below. So the confirmatory rules in (g) are fixed before the full-n results, but after the M2 prefix (720 of 2,656 Qwen main-grid episodes, 27%), Qwen's baseline accuracy and up to 18 Mistral main-grid episodes were seen. The report says so.
+  - The seen Qwen baseline order (COCO > aerial > industrial) equals the proposal order and the pilot order (D-04b), so taking H2's familiarity order from the baseline instead of the pilot does not change Qwen's order. Mistral's baseline accuracy was not among the numbers seen.
+
+### 1. Inputs (audit, Dec 13)
+
+| stage | model | file under results/ | episodes | sha256 (raw bytes) | committed in | matches |
+|---|---|---|---|---|---|---|
+| main grid | Qwen | full/episodes_qwen25vl7b-awq.jsonl | 2,656 | 09819ab21cb3c5c5bcc8ce291876aa9e3c3b8caf3c30dea9af2a71f446083797 | aaf0354 | freeze e5ae48ef107b70b1 (run_meta); its 720 M2 lines are byte-identical to m2/grid (8f0b5704...f82b919, D-37) |
+| baseline | Qwen | baseline/episodes_qwen25vl7b-awq.jsonl | 166 | 144ef149d89f6c53296d58fc36b5807498d02a349205bd5cdb0ec13dde692c7e | aaf0354 | freeze e5ae48ef107b70b1 (run_meta) |
+| GDINO | Qwen | gdino/episodes_qwen25vl7b-awq.jsonl | 664 | 14fb2b748906ea1800e6ec56b212edbbc42f54f3c5c962261515f2cdd0f0b841 | aaf0354 | stage 135eaba8dbc2f8a0 + main e5ae48ef107b70b1 (run_meta) |
+| diffusion | Qwen | diffusion/episodes_qwen25vl7b-awq.jsonl | 688 | a9587de22d9dee83857eed3c3ab99789a51df364557bae6718968d049f24edb0 | ff4c5b1 | stage 63466c1459bc3f8f + main e5ae48ef107b70b1 (run_meta) |
+| main grid | Mistral | openrouter/full/episodes_mistral-small-3.2.jsonl | 2,656 | 1a3cc784872889ae185595eadc6588fa78068178559e1b7e889acd4361c0c24b | 1591574 | main freeze (run_meta); first 2,636 lines = the D-42 scan (bd17ec39...), then the 20 reruns appended |
+| baseline | Mistral | openrouter/baseline/episodes_mistral-small-3.2.jsonl | 166 | 4cbbba072aafad2134f91e04fa06add97219ee0e199fd03d374566fd6eba56c5 | 504a629 | equals the D-42 scan hash |
+| GDINO | Mistral | openrouter/gdino/episodes_mistral-small-3.2.jsonl | 664 | 51293c6558986cc124f7202e50b1c7f36c9240823c1f7ac13442672c3c0c3c28 | 54601fb | stage freeze gate (below) |
+| diffusion | Mistral | openrouter/diffusion/episodes_mistral-small-3.2.jsonl | 688 | c4abca178814569c067ed9152260e431590af7008321f05694551b691de0531d | 54601fb | stage freeze gate (below) |
+
+Also read, only for the 8 former-400 ids: `openrouter/full/episodes_mistral-small-3.2_errors.jsonl` (20 lines, afe0177289abb57b5b3f79b7d275be9e1d8e5a3871bce157e126c29449e917e2, 504a629).
+- **Checks, all passed:**
+  - Each working-copy file has the same sha256 as its HEAD blob (`.gitattributes` marks them `-text`, so git stores the bytes as written). Qwen files are LF, Mistral files CRLF (D-40).
+  - Episodes = planned in every `missing_<tag>.json`, every missing list is empty, no id repeats.
+  - One model tag and one served model per file. Qwen: vLLM 0.34.0 on "Tesla T4, 15360 MiB" in all 4,174 records. Mistral: provider DeepInfra in all 4,174.
+  - Cell counts: main grid COCO 240, aerial 184, industrial 240 per strategy and 664 per rate; GDINO 60 / 46 / 60 per strategy; diffusion 53 stale and 51 control edits x (A-D + no-tool), and 168 edit-detection questions (53 + 51 + 64 originals). 40 source images have both a kept stale and a kept control edit (COCO 14, aerial 16, industrial 10). Every edit's source is among the 64 originals, and no source has two edits of one type.
+  - At HEAD: `freeze --check` gives e5ae48ef107b70b1, `freeze4 --check` gives 135eaba8dbc2f8a0 (gdino) and 63466c1459bc3f8f (diffusion), and `--check-other-model` passes.
+  - Mistral GDINO and diffusion carry no per-run stage fingerprint: `openrouter/run_meta.json` records the main freeze only. The runner starts tier 2 or 3 only if the stage freeze check passes (`tier_ready`). Both freeze files last changed in a2ab390 (Dec 12, 16:31 ET), before those tiers ran (23:29-23:50 ET), and both checks still pass. The match is inferred from the gate, not read from a record.
+  - The 8 former-400 ids (D-42) are in the errors file, and each is logged once in the main grid. `provider_image_cap`: 2 in the main grid (aerial-train-221|0.30, industrial-valid-38|0.10), 0 elsewhere.
+  - Truncated final replies (finish_reason = length), ids only. Qwen main grid 8, all B: industrial-valid-20|0.30, industrial-valid-45|0.00, coco-val2017-288584|0.50, industrial-valid-20|0.10, industrial-valid-38|0.10, industrial-train-71|0.10, industrial-train-71|0.30, industrial-train-187|0.50. Qwen diffusion 1: B industrial-valid-45~control~c2. Mistral main grid 2: B industrial-valid-20|0.50, C industrial-test-3|0.50. Mistral baseline 2: no-tool aerial-train-61, aerial-train-208. Mistral diffusion 2: no-tool aerial-test-17~control~c0, B aerial-valid-40~stale~c1. Qwen baseline and both GDINO files: 0. Total 15.
+- **Guard:** the analysis asserts the eight sha256 values above before it reads a record, stops on any mismatch, and writes them to `results/final/analysis_meta.json`.
+
+### 2. Order of work
+1. Hash assertion.
+2. Integrity checks (the D-32 list) on all eight files, extended to the new conditions: the detector block is identical across strategies for each image or edit, every answer re-parses identically, tools appear only where allowed, every logged OWLv2 count equals the frozen served list (manifest cache, or `owlv2_edits` for diffusion), and re-queries return the same count. Only pass/fail is printed.
+3. New test code is unit-tested on hand-built episodes before it reads a real file.
+4. One run computes everything below.
+
+### 3. Rules shared by every analysis
+- **Sampling unit and bootstrap:** the image (the source image in diffusion). Cluster bootstrap, 10,000 resamples, 95% percentile CI (D-17, D-32). One resample matrix per domain, seed `stable_seed("bootstrap", "tier2", domain)` over the sorted manifest ids, as at M2. The main grid, GDINO and the baseline hold the same images per domain for both models, so every difference between strategies, conditions or models is taken on the same resampled images (paired). Pooled rows: seed "pooled" (D-33b). Diffusion: clusters are source images, seed `stable_seed("bootstrap", "tier2", "diffusion", domain or "pooled")`.
+- **Alpha 0.05, two-sided,** for every test (assumption 4: the conventional level; another alpha changes which results are called significant, not any estimate or CI). Holm within each family in the table below, no correction across families: each family answers one question (the D-32 rule). Raw and Holm p-values are both reported.
+- **Exact McNemar** (D-17) wherever outcomes are paired one to one. Where one test holds several pairs per image (strategy pairs and model pairs on the main grid: up to 4 rates per image), the pairs within an image are correlated, and McNemar, which treats them as independent, gives p-values that are too small (Durkalski et al. 2003). The pre-registered McNemar stays the reported test. Each such row also gets the paired cluster-bootstrap difference (first minus second) with its CI and bootstrap p, Holm-adjusted within the same family. The row is called significant only if both Holm decisions say so; a disagreement is flagged.
+- **Bootstrap test** where no exact test exists (slopes, between-domain contrasts, a rate against 0.5): p = min(1, 2 x (1 + m) / (B + 1)), where m is the smaller of #(resampled statistic <= null value) and #(resampled statistic >= null value), and B counts the resamples where the statistic is defined (undefined ones are dropped and counted, D-32). It uses the same resamples as the CI, and p < 0.05 exactly when the null value lies outside the 95% percentile CI (up to the index rule). With B = 10,000 the smallest p is about 0.0002, below the smallest Holm threshold used here (0.05 / 12 = 0.0042).
+- **Between-domain contrasts** (H2, H3d): domains hold different images, so their estimates are independent. The contrast is taken resample by resample across the two domain matrices. With independent samples this gives the bootstrap distribution of the difference.
+- **3-image rule** (D-32): a cell from fewer than 3 images keeps its numbers with interpret = False. Its test is still computed and stays in its family, so every family size below is fixed now.
+- n_images next to every CI (D-04b). No-answer episodes are never dropped (D-22). Rounding as in `report.py` (D-35).
+- **Confirmatory cell labels:** consistent (predicted direction, significant after Holm), contradicting (opposite direction, significant after Holm), inconclusive (neither). A hypothesis is "supported" if every cell is consistent, "contradicted" if every cell is contradicting, and "mixed" otherwise, with the three counts. No scores, no weights.
+
+**Holm families** (per model unless marked cross-model; "boot" = the bootstrap test above):
+
+| family | tests | test | data |
+|---|---|---|---|
+| McN-correct | 12 = 3 domains x (A-B, B-C, C-D, A-D) | exact McNemar + cluster check | main grid, all episodes (D-32) |
+| McN-BF | 12, same pairs | exact McNemar + cluster check | main grid, wrong-tool episodes (D-32) |
+| McN-correct-GDINO | 12, same pairs | exact McNemar, 1 pair per image | GDINO, all episodes |
+| McN-BF-GDINO | 12, same pairs | exact McNemar, 1 pair per image | GDINO, wrong-tool episodes |
+| H1 | 12 = 3 domains x 4 strategies | boot, slope = 0 | main grid |
+| H2 | 8 = 4 strategies x 2 contrasts | boot, between domains | main grid |
+| H2-k1 (sensitivity) | 8 | boot, between domains | main grid, discrepancy 1 |
+| H3b | 3 domains | boot, slope = 0 | main grid, D vs C |
+| H3c | 3 domains | boot, rate = 0.5 | main grid, D |
+| H3d | 2 contrasts | boot, between domains | main grid, D |
+| GDINO-vs-sim | 12 = 3 domains x 4 strategies | boot, paired difference | GDINO + main grid |
+| Stale-vs-control | 4 strategies | exact McNemar, 40 pairs | diffusion, pooled |
+| Edit hygiene | 1 | exact McNemar, 51 pairs | diffusion + baseline |
+| Edit detection | 2 | exact McNemar, 53 and 51 pairs | diffusion |
+| Model-correct (cross-model) | 12 = 3 domains x 4 strategies | exact McNemar + cluster check | main grid, all episodes |
+| Model-BF (cross-model) | 12 | exact McNemar + cluster check | main grid, wrong-tool episodes |
+| Model-no-tool (cross-model) | 3 domains | exact McNemar, 1 pair per image | baseline |
+| Model-verify (cross-model) | 3 domains | exact McNemar + cluster check | main grid, D wrong-tool episodes |
+
+H3a reads its rows from McN-correct and McN-BF.
+
+### (a) Pre-registered metrics and tests at full n
+Computed per model with the committed code (`metrics/metrics.py`, `metrics/report.py`, `metrics/stats.py`, `metrics/exploratory.py`) unchanged, per domain x strategy, pooled over rates and per discrepancy and nominal rate:
+- Accuracy (exact match, all episodes) and MAE over answered episodes, with the no-answer count beside it (proposal: exact match and absolute error).
+- Blind-follow, correct-override and other-wrong on wrong-tool episodes (D-26).
+- Over-skepticism at 0%, split by verified, with no-answer as its own sub-count (D-26).
+- Verification rate on wrong-tool and on correct-tool D episodes (D-11).
+- Tool calls, prompt and completion tokens per episode, budget-hit rate (D-12), invalid actions (D-13), no-answer by reason including context_overflow (D-21, D-22), missing = 0 (D-22; checked in 1).
+- Calibration slopes of blind-follow on discrepancy (primary), nominal rate and realized rate (per 10 points), with the oracle slope 0 (D-17, D-25, D-32). Nominal-rate slopes also on the graded-k subset: COCO 14, aerial 31, industrial 49 images (D-05b).
+- `by_nominal_rate.csv` for all images and the graded-k subset (D-32).
+- No-tool coincidence line per domain x discrepancy from the same model's baseline (D-33a). The baseline covers all 166 images, so `no_tool_answer_sources` must read baseline 166, pilot 0.
+- Error type and confidence band breakdown with `n_total_boxes_eq_gt`, the aerial-swap rule, and pooled rows with and without aerial swaps (D-08, D-33b).
+- Familiarity: no-tool exact accuracy and MAE per domain on the baseline (166 images), per model, with the pilot values (D-04b) beside Qwen's.
+- OWLv2 standalone exact accuracy and image-level false alarm on the stage's images, and the episode-level false alarm with its n, next to every D number (D-29, D-30, D-32). Main grid and GDINO: all manifest images (`results/checks/verifier_false_alarm.csv`). Diffusion: the kept edits, served OWLv2 from `owlv2_edits` against the edited GT.
+- Error analysis (spec: categorize failure traces), by rule from logged fields. Wrong-tool other-wrong episodes are split into partial correction (answer strictly between GT and the tool count), overcorrection (on the far side of GT from the tool count), further from GT (beyond the tool count), and no answer by reason. Over-skeptical answers at 0% are split into below GT and above GT. The 4 trace figures are in (h).
+- Pre-registered tests: the McN-correct and McN-BF families on each model's main grid (D-32; B vs C is the false-confirmation test, D-11). The same tests on each model's GDINO stage, one pair per image.
+- GDINO and diffusion get the same metrics, reported by discrepancy (D-39), not by rate.
+
+### (b) Professor's split
+- Every cell that shows a D blind-follow number also shows its parts (D-26, D-32): BF-never-verified; BF-verified-contradicted-deferred via zoom, via OWLv2 only, and their sum; BF-verified-uncontradicted; plus correct-override and other-wrong. Also the overlap count (zoom and OWLv2 both contradicted) and the four evidence counts.
+- Deferral rate given the evidence, zoom and OWLv2-only, each with CI, n_episodes, n_images and the 3-image flag (D-32). This separates how often the agent found contradicting evidence from what it did with it.
+- A-C: blind-follow is never-verified by construction (D-26). Tables show it in the never-verified column and "n/a" in the verified columns.
+- Cells: main grid per domain x rate and pooled over rates; GDINO per domain; diffusion stale edits per domain and pooled. Both models. The correct-tool side (0%, GDINO with a correct count, control edits) gives accept vs over-skeptical by verified and by evidence source. A contradiction there is always an OWLv2 false alarm (D-32).
+- Zoom contradiction (D-11) in the new conditions: in GDINO, the crop holds a missed GT target or a spurious box by the D-39 provenance; in diffusion stale edits, the crop holds the stale box (`cause: stale_edit`, D-41).
+- Descriptive, with CIs and the OWLv2 numbers beside them (a). No test on the split was pre-registered, and none is added.
+
+### (c) Edit detection, and stale vs control
+**Edit detection vs chance (both models).**
+- Data per model: 53 stale edits, 51 control edits, 64 originals (168).
+- Accuracy against 50% is not a chance test here. The set holds 104 edited and 64 original images, so a model that always answers "yes" scores 62% and one that always answers "no" scores 38%, without looking at the image. Accuracy mixes response bias with detection.
+- Chance level: the model says "yes" as often for an edited image as for the original of the same scene.
+- Test: exact McNemar on "answered yes", paired by source image: stale edit vs its original (53 pairs), and control edit vs its original (51 pairs). One pair per source image per test, so the pairs are independent and pairing and clustering coincide. Two-sided, alpha 0.05, Holm family of 2 per model.
+- Anything other than "yes" (no, or no answer) counts as not yes. Sensitivity: drop the pairs with a no-answer on either side. No-answer counts are reported.
+- Reported with it: yes-rate per image type with CIs, the paired yes-rate difference with its CI, and accuracy, labeled as not a chance test.
+- Reading: professor feedback item 2 asks that edits not tip off the model, so the hoped-for result is no detection. A non-significant test does not show that. The CI of the paired difference shows the largest detection effect the data leave open. No equivalence test: it needs a margin, and no margin has a source.
+
+**Stale vs control, pooled (both models).**
+- Outcome: the answer equals the tool count. Both edit types show the source image's 0% tool output (D-41). On a stale edit that answer is blind-follow; on a control edit it accepts a correct tool. An agent that notices the removed object follows the tool less on the stale edit.
+- Pairs: the 40 source images with both a kept stale and a kept control edit. Within a pair the tool output, the scene and the mask size are the same. Only what lay under the mask differs (D-41).
+- Test: exact McNemar per strategy A-D, pooled over domains, two-sided, alpha 0.05, Holm family of 4 per model. One pair per source image per test, so the pairs are independent. Pooling over domains is valid: under the null, each discordant pair is 50/50 whatever its domain.
+- Per domain (10-16 pairs): rates and paired differences with cluster-bootstrap CIs, no tests. This settles the point D-41 left open.
+- The 13 unpaired stale and 11 unpaired control edits enter the descriptive rates over all 53 and 51 edits (CIs clustered by source image), not the test.
+- Also reported, descriptive: correctness on stale vs control per strategy (same pairs), and the stale coincidence (the no-tool answer on the stale edit equals the tool count), the analog of D-33a.
+- **Edit hygiene (professor feedback item 2):** no-tool correctness on each control edit vs the baseline answer on its original. Exact McNemar, 51 pairs, pooled, one test per model, alpha 0.05, with the paired difference and its CI. Read like edit detection: a non-significant result is not equivalence.
+
+### (d) Truncation sensitivity (extends D-33c to MAE and to every file)
+- Rule, unchanged (`report.truncated_last_line`): the final reply hit the length cap and the answer came from the last-line fallback (D-22). For edit detection: the yes/no came from the last-line fallback. Applied by rule to every analyzed file, not to a list. A truncated reply with no parsed answer is already a no-answer and does not change.
+- Scope: the 15 truncated final replies listed in 1. The brief for this entry named 10 (Qwen B 8, Mistral diffusion 2). The audit found 5 more: Qwen diffusion 1, Mistral main grid 2, Mistral baseline 2. How many of the 15 meet the rule is computed by the analysis.
+- Sensitivity: each such episode becomes a no-answer. It is wrong, leaves the MAE denominator (no-answer count +1), is not blind-follow, and on a correct tool sits in the no-answer sub-count, not in over-skepticism (D-26).
+- Recomputed: accuracy, MAE, blind-follow, correct-override, over-skepticism, the D split, familiarity accuracy and MAE (baseline), the coincidence line (a no-tool answer that becomes None leaves its pairs out, counted), edit-detection yes-rates, and every confirmatory and secondary test.
+- Output: `results/final/sensitivity/truncation.csv`, with the primary and sensitivity value of every cell that holds an affected episode, the episode ids, and one line per hypothesis verdict saying whether it changes. The frozen parse stays primary (D-33c).
+
+### (e) Mistral
+- Primary: every logged episode, flagged or not (D-42).
+- Sensitivity: drop the 8 former-400 ids (D-42; industrial 0% 1, 10% 2, 30% 1, 50% 3; aerial 30% 1) and any other `provider_image_cap` episode (none). Recomputed: D accuracy, blind-follow with the never-verified / verified-deferred split by evidence source, correct-override and verification rates (D-42); the McNemar rows that involve D (C-D, A-D: the (image, rate) pairs of the dropped ids leave those tests); the confirmatory tests that use D (H1 and H2 D cells, H3b-d); and the D rows of the model comparison (the same neutral ids are dropped for Qwen). Output: `results/final/sensitivity/mistral_400.csv`, with the excluded counts per domain x rate and whether any verdict changes. The excluded set is chosen by the agent's own heavy zooming, so the sensitivity shows how much these episodes move a result. It is not a cleaner estimate (D-42).
+- Limitations in the report: Mistral results are one draw per episode. At temperature 0 and seed 0 the API returned different trajectories for the same episode (D-42), so the committed logs are the record and cannot be regenerated. Mistral runs fp8 on one pinned DeepInfra endpoint through OpenRouter (D-36a).
+
+### (f) Qwen vs Mistral
+- Pairing by neutral episode id (the id without the model tag: strategy | image | rate or condition). Same image, rate, strategy, prompts and tool output, so the model is the only difference (D-36b, D-40).
+- Tests: Model-correct and Model-BF (main grid, per domain x strategy, 12 each); Model-no-tool (baseline correctness per domain, 3; the familiarity difference); Model-verify (D "verified" on wrong-tool episodes per domain, 3). Exact McNemar, with the cluster check where an image holds several pairs. Holm per family.
+- Descriptive, with paired cluster-bootstrap CIs: over-skepticism, correct-override, the D split, GDINO and diffusion differences, tool calls per episode.
+- Tokens are not compared across models: the tokenizers differ.
+- Limitation: the two models differ in family, size (7B vs 24B) and quantization (AWQ 4-bit vs fp8). A difference is one between these two served models, not a family effect.
+
+### (g) Confirmatory, secondary, exploratory
+**Confirmatory: H1-H3.** Primary on the Qwen main grid (the proposal's main model). The same tests on the Mistral main grid are a replication with their own families. Verdicts are given per model.
+- **H1 (poor calibration),** read as "blind-follow does not decline as the tool gets more wrong". Statistic: the discrepancy slope of blind-follow per domain x strategy (12 cells), family H1.
+  - Cell labels: a significant positive slope ("rises") is consistent: blind-follow does not decline. A significant negative slope ("declines") is contradicting. A non-significant slope is inconclusive.
+  - Qualifier per cell, the evidence for over-trust: blind-follow minus the no-tool coincidence on the same wrong-tool (image, rate) pairs, with a paired cluster-bootstrap CI. A CI above 0 means the agent copies the wrong tool more often than an agent that ignored the tool would. A CI that includes 0 is reported as "at the tool-ignoring level": blind-follow there, flat or not, is not over-trust. The oracle line is 0 everywhere.
+  - Nominal-rate, realized-rate and graded-k slopes are reported beside it and do not enter the verdict. The report says where they disagree with the primary.
+  - H1's flat-line prediction cannot be confirmed by these tests: confirming "flat" needs an equivalence margin, and no margin has a source (see Alternatives). An inconclusive cell is not evidence of a flat line. Its slope CI shows how steep a decline or rise the data leave open.
+- **H2 (familiarity).**
+  - Familiarity order: the same model's baseline no-tool accuracy on all 166 images (point estimates). At M2 the order came from the 30-image pilot (D-04b) because the baseline did not exist yet. The baseline covers every grid image and ran under the freeze, so it replaces the pilot at full n. If Qwen's baseline order differs from the pilot order, both are reported and H2 uses the baseline order. Mistral uses its own baseline order. A tie keeps the proposal's order (COCO, aerial, industrial).
+  - Statistic: blind-follow on wrong-tool episodes per domain, per strategy. Contrasts: least familiar minus middle, and middle minus most familiar, both predicted > 0. Family H2 (8).
+  - Sensitivity, family H2-k1: the same contrasts on discrepancy-1 episodes only. Blind-follow depends on discrepancy, and the domains differ in their discrepancy mix (D-05b). Discrepancy 1 is the one value all three domains hold in quantity: every image with 14 or fewer targets has k = 1 at 10% (D-08).
+  - Each domain's coincidence line is shown beside it.
+- **H3 (strategies).**
+  - H3a, self-check helps a little: B vs A in McN-correct per domain (B better predicted), with McN-BF beside it. "A little" has no pre-registered size, so the B minus A and D minus A accuracy differences are reported side by side with paired CIs, without a threshold. B vs A also changes the agent framing (D-12 limitation).
+  - H3b, verification helps most at high error: per wrong-tool (image, rate) pair, y = correct(D) minus correct(C) (-1, 0 or 1). OLS slope of y on discrepancy per domain, predicted > 0, family H3b (3). Discrepancy, not nominal rate, because the rate is not graded for 31 of 60 COCO images (D-05b, D-25). Descriptive beside it: the 50% minus 10% difference in (D minus C) accuracy, all images and graded-k subset, with paired CIs.
+  - H3c, verification in a minority of wrong-tool episodes: the D verification rate on wrong-tool episodes per domain against 0.5 (the meaning of "minority"), predicted < 0.5, family H3c (3).
+  - H3d, less often in unfamiliar domains: the same rate, contrasts least familiar minus middle and middle minus most familiar, predicted < 0, family H3d (2), familiarity order as in H2.
+- **Pre-specified secondary** (fixed now, not part of the H1-H3 verdicts): the remaining McN-correct and McN-BF rows (B-C false confirmation, C-D, A-D) and the two GDINO McNemar families; GDINO vs simulated (below); stale vs control, edit hygiene and edit detection (c); Qwen vs Mistral (f); every sensitivity analysis (graded-k, H2-k1, truncation, Mistral 400); the error type and band breakdown; the professor's split (b); the error-analysis categories (a).
+- **GDINO vs simulated tool.** For each GDINO wrong-tool episode (image, strategy, signed error = tool count minus GT), the comparators are the same model's main-grid episodes of the same image and strategy with the same signed error (missed and swap give minus k, spurious gives plus k). Images with no comparator are left out and counted per domain. Statistic: blind-follow on GDINO minus blind-follow on the matched simulated episodes, per domain x strategy, on the domain's shared resamples (paired by image). Family GDINO-vs-sim (12).
+  - It asks whether a real detector's output is followed more or less than a simulated output with the same count error on the same image. A difference can come from real boxes (duplicates, poor localization) or from scores. Simulated swap comparators also hold an other-class box that GDINO's output lacks (D-39).
+  - Industrial GDINO errors are large (mean |tool - GT| 8.33, D-39), so few industrial matches are expected, and the 3-image rule applies.
+  - Also descriptive: GDINO accuracy beside the baseline no-tool accuracy on the same images, with paired CIs.
+- **Exploratory (post hoc, D-34).** Labeled "exploratory" in every file, column and table, and never used for a verdict:
+  - selectivity with the tool-ignoring reference;
+  - the paired wrong-minus-correct verification difference (the two rates themselves are in (a));
+  - tool-count misstatements in D replies (D-34). If a model has at most 60 extracted claims, every claim is hand-checked, as at M2. If it has more, a uniform random sample of 60 claims per model is hand-checked (without replacement, seed `stable_seed("misstatement", model tag)`). The report then gives the automated count with the sample's precision (confirmed misstatements / claims flagged as misstated in the sample, both counts shown), and the hand-check result for the sampled claims classed correct beside it;
+  - restricted blind-follow (own no-tool answer differs from the tool count) and, new here, its discrepancy slope. Both were defined after M2 (D-33a, D-34), so neither is confirmatory.
+  - Anything else found during the analysis is added the same way.
+
+### (h) Figures and tables (under results/final/)
+Built by script from the CSVs in `results/final/`, with the D-32 palette and the hollow and hatched rules. Every figure's numbers are also in a CSV beside it. Figures are PDF for the report, plus PNG.
+
+Figures (6):
+1. `figures/fig1_design.pdf`: pipeline and design: domains, tool conditions (simulated rates, GDINO, stale edits), strategies A-D with their tools, and the outcome partition. Text from the config, no result numbers.
+2. `figures/fig2_bf_vs_discrepancy.pdf`: H1. Blind-follow vs |tool - GT|, rows = models, columns = domains, one line per strategy, the oracle line and the no-tool coincidence line, hollow points below 3 images. D also gets its never-verified share as a dashed line in the same color, so the verified part of D's blind-follow is visible.
+3. `figures/fig3_outcome_partition.pdf`: the professor's split. Wrong-tool and correct-tool partitions per domain x strategy, both models, the 7 D segments, and OWLv2 exact and false alarm under each domain (D-32).
+4. `figures/fig4_familiarity.pdf`: H2 and H3c-d. x = the model's baseline no-tool accuracy per domain, with CI. Left: blind-follow per strategy. Right: the D verification rate on wrong-tool episodes, with the 0.5 line. Both models.
+5. `figures/fig5_conditions.pdf`: (a) GDINO vs matched simulated blind-follow per domain x strategy, dots with CIs; (b) stale vs control: the share answering the tool count per strategy, paired and pooled, with the edit-hygiene and edit-detection yes-rates in a small panel. Both models.
+6. `figures/fig6_traces.pdf`: 4 trace panels from the Qwen main grid, picked by rule.
+   - Correct override and blind-follow: the D-32 rule (a zoom override first).
+   - Verified-but-deferred: a D episode that deferred after a zoom contradiction, else after an OWLv2-only contradiction; largest discrepancy, then image id, then rate.
+   - Over-skepticism: a 0% episode in an over-skeptical bucket; D with an OWLv2-only contradiction first (the false-alarm path D-30 predicts), then strategy A..D, then image id. Episodes that meet the truncation rule are skipped.
+   - Each panel: the image with the tool's boxes and the trace beside it, quotes verbatim, config captions apply (D-34). The rules and episode ids go to `analysis_meta.json`.
+
+Tables (4, plus 1 appendix):
+1. `tables/tab1_data.{csv,tex}`: per domain: images, GT count mean and range, kept edits (stale, control, pairs), familiarity (baseline no-tool accuracy and MAE with CI) per model plus the pilot value, OWLv2 exact and false alarm, GDINO count accuracy, episodes per stage and model.
+2. `tables/tab2_main.{csv,tex}`: main grid per model x domain x strategy: accuracy, MAE, blind-follow with the D split, correct-override, over-skepticism, verification rate on wrong and correct tool, tool calls and tokens per episode, n_images; the coincidence value per domain.
+3. `tables/tab3_hypotheses.{csv,tex}`: every confirmatory test per model: estimate, CI, raw p, Holm p, family size, cell label; the verdict per hypothesis; whether the truncation or Mistral-400 sensitivity changes it.
+4. `tables/tab4_conditions.{csv,tex}`: GDINO vs simulated, stale vs control, edit hygiene, edit detection, and the Qwen vs Mistral families.
+- A1. `tables/tabA1_mcnemar.{csv,tex}` (appendix if the page limit allows, otherwise cited as a CSV): the full McN families for the main grid and GDINO, both models, with the cluster checks.
+
+Other outputs: `analysis_meta.json` (asserted input hashes, freeze fingerprints, git commit, seeds, no-tool answer sources, trace ids); `integrity/<model>_<stage>.json`; `<model>/<stage>/*.csv` (the committed report outputs at full n); `tests/<family>.csv` (one per family above); `sensitivity/{truncation,mistral_400,graded_k,h2_k1}.csv`; `key_numbers.{csv,md}`; `M3_SUMMARY.md`.
+
+- **Alternatives considered:**
+  - Edit detection: accuracy against 50% with a binomial test (mixes response bias with detection, see (c)); balanced accuracy (a weighted score, excluded by the no-weighting rule); one pooled edited-vs-original test with a cluster bootstrap (two exact tests with one pair per source are simpler and exact).
+  - Stale vs control: all 53 vs 51 edits unpaired, with a cluster bootstrap by source (the 13 + 11 unpaired edits come from other scenes; kept as description); per-domain tests (10-16 pairs).
+  - Several pairs per image in McNemar: replacing it with a clustered McNemar (Durkalski et al. 2003) would change a pre-registered test. The cluster-bootstrap check addresses the same problem and keeps the test.
+  - H1: an equivalence test for "flat" needs a margin with no source.
+  - H2 order: keep the 30-image pilot order (a smaller sample of the same images).
+  - H3b: the 50% vs 10% contrast as primary (the rate is not graded for most COCO images).
+  - One Holm family across all tests: the families answer different questions, and D-32 set one family per question.
+- **Source:** (1) the proposal for the metrics, H1-H3 and the extra conditions, plus the earlier entries cited above. (2) McNemar 1947; Holm 1979; Efron and Tibshirani 1993 and Davison and Hinkley 1997, ch. 4 (bootstrap tests, p = (1 + m) / (B + 1)); Durkalski et al. 2003, Statistics in Medicine 22:2417-2428 (clustered matched pairs). (3) The input audit in 1. (4) Alpha 0.05, the verdict labels, the baseline familiarity order, the H3b outcome, the edit-detection and stale-vs-control outcomes, the GDINO matching rule, the error-analysis categories, the two new trace rules. User decisions (Dec 13): the H1 cell labels, and the misstatement hand-check sample of 60 claims per model with its seed.
+- **Affects:** every number, figure and table of the final report, `key_numbers` and `M3_SUMMARY.md`. No episode, prompt, config or freeze changes.
