@@ -127,6 +127,92 @@
     }
    },
    "spent_usd": 0.8040628624999999
+  },
+  {
+   "cmd": "run",
+   "at": "2026-12-12T23:28:49-0500",
+   "through_tier": 3,
+   "spent_before_usd": 0.8040628625,
+   "key_status_before": {
+    "label": "sk-or-v1-c16...04e",
+    "limit": 4.5,
+    "limit_remaining": 3.6959371389999998,
+    "limit_reset": null,
+    "usage": 0.804062861,
+    "usage_daily": 0.804062861
+   }
+  },
+  {
+   "cmd": "tier 1",
+   "at": "2026-12-12T23:29:01-0500",
+   "result": {
+    "ok": 0,
+    "err": 0,
+    "not_started": 0,
+    "stop_reason": null,
+    "wall_s": 0.0,
+    "n_todo": 0
+   },
+   "spent_usd": 0.8040628625
+  },
+  {
+   "cmd": "tier 2",
+   "at": "2026-12-12T23:38:54-0500",
+   "result": {
+    "ok": 664,
+    "err": 0,
+    "not_started": 0,
+    "stop_reason": null,
+    "wall_s": 580.7,
+    "n_todo": 664
+   },
+   "spent_usd": 0.9600583375000006
+  },
+  {
+   "cmd": "tier 3",
+   "at": "2026-12-12T23:50:31-0500",
+   "result": {
+    "ok": 688,
+    "err": 0,
+    "not_started": 0,
+    "stop_reason": null,
+    "wall_s": 683.8,
+    "n_todo": 688
+   },
+   "spent_usd": 1.0804908374999982
+  },
+  {
+   "cmd": "accounting",
+   "at": "2026-12-12T23:50:40-0500",
+   "accounting": {
+    "baseline": {
+     "planned": 166,
+     "logged": 166,
+     "missing": 0,
+     "no_answer": {
+      "no_parseable_answer": 1
+     }
+    },
+    "full": {
+     "planned": 2656,
+     "logged": 2656,
+     "missing": 0,
+     "no_answer": {}
+    },
+    "gdino": {
+     "planned": 664,
+     "logged": 664,
+     "missing": 0,
+     "no_answer": {}
+    },
+    "diffusion": {
+     "planned": 688,
+     "logged": 688,
+     "missing": 0,
+     "no_answer": {}
+    }
+   },
+   "spent_usd": 1.0804908374999982
   }
  ]
 }
