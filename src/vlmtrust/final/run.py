@@ -2,6 +2,7 @@
 
     python -m vlmtrust.final.run                  # hash assertion, integrity, all computations, tables, figures, summary
     python -m vlmtrust.final.run --figures-only   # rebuild the figures from the CSVs already in results/final/
+    python -m vlmtrust.final.run --report-figures # write report/figures/: figures 2-5 without the note under the plot
 
 Order of work (D-43 section 2): 1. hash assertion; 2. integrity checks (stop on any failure); 3. the unit tests in
 tests/test_final.py run before this script reads a real file; 4. this run. The tool-count misstatement hand-check sheets
@@ -68,9 +69,14 @@ def no_tool_sources(prim, ctx) -> dict:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--figures-only", action="store_true")
+    ap.add_argument("--report-figures", action="store_true")
     a = ap.parse_args(argv)
     from vlmtrust.final import figures, summary
 
+    if a.report_figures:
+        dest = ROOT / "report" / "figures"
+        print("report figures written to", dest, ":", ", ".join(figures.report_versions(OUT, dest)))
+        return
     if a.figures_only:
         hashes = assert_hashes()
         ctx = load_context()

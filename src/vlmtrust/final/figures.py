@@ -114,6 +114,18 @@ def note(fig, text, y=-0.005, width=150):
     fig.text(0.0, y, "\n".join(textwrap.wrap(text, width)), color=TEXT2, fontsize=5.3, ha="left", va="top")
 
 
+def finish(fig, out: Path, name: str, rows_csv: list[dict], report: bool) -> list[str]:
+    """Write a figure. The results version is PDF, PNG and the CSV of plotted numbers. The report version
+    (report=True) is the PDF alone, drawn without the note under the plot because the LaTeX caption carries it."""
+    if report:
+        out.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out / f"{name}.pdf", bbox_inches="tight", pad_inches=0.02, facecolor=SURFACE)
+        plt.close(fig)
+        return [f"{name}.pdf"]
+    wcsv(out / f"{name}.csv", rows_csv)
+    return save(fig, out, name) + [f"figures/{name}.csv"]
+
+
 # ------------------------------------------------------------------------------------------------ figure 1
 
 def fig1_design(out: Path, ctx) -> list[str]:
@@ -215,7 +227,7 @@ def fig1_design(out: Path, ctx) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------ figure 2
 
-def fig2_bf_vs_discrepancy(root: Path, out: Path) -> list[str]:
+def fig2_bf_vs_discrepancy(root: Path, out: Path, report: bool = False) -> list[str]:
     rows_csv = []
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 3.9), sharey=True)
     dodge = {s: (i - 1.5) * 0.12 for i, s in enumerate(STRATEGIES)}
@@ -290,11 +302,11 @@ def fig2_bf_vs_discrepancy(root: Path, out: Path) -> list[str]:
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.065),
                handlelength=2.0, columnspacing=1.0, labelcolor=TEXT)
     fig.tight_layout(h_pad=0.5, w_pad=0.3)
-    note(fig, "Whiskers: 95% cluster-bootstrap CI over images. Hollow: fewer than 3 images, not interpreted (no "
-              "whisker, the line breaks; CIs in the CSV). Points are dodged within each integer x. No-tool "
-              "coincidence: share of wrong-tool pairs where the model's own no-tool answer equals the tool count.")
-    wcsv(out / "fig2_bf_vs_discrepancy.csv", rows_csv)
-    return save(fig, out, "fig2_bf_vs_discrepancy") + ["figures/fig2_bf_vs_discrepancy.csv"]
+    if not report:
+        note(fig, "Whiskers: 95% cluster-bootstrap CI over images. Hollow: fewer than 3 images, not interpreted (no "
+                  "whisker, the line breaks; CIs in the CSV). Points are dodged within each integer x. No-tool "
+                  "coincidence: share of wrong-tool pairs where the model's own no-tool answer equals the tool count.")
+    return finish(fig, out, "fig2_bf_vs_discrepancy", rows_csv, report)
 
 
 # ------------------------------------------------------------------------------------------------ figure 3
@@ -308,7 +320,7 @@ def _stack(ax, y, shares, colors, height, hatch):
         left += v
 
 
-def fig3_outcome_partition(root: Path, out: Path) -> list[str]:
+def fig3_outcome_partition(root: Path, out: Path, report: bool = False) -> list[str]:
     rows_csv = []
     # layout in inches: legend on top, then per model a wrong-tool row with the OWLv2-alone note under it, and a
     # correct-tool row with the D-at-0% OWLv2 false-alarm note under it
@@ -395,10 +407,10 @@ def fig3_outcome_partition(root: Path, out: Path) -> list[str]:
            "count disagreed, n = episodes that called OWLv2.")
     if any_hatch:
         txt += " Hatched: fewer than 3 images."
-    fig.text(0.0, (y + model_gap - 0.02) / H, "\n".join(textwrap.wrap(txt, 150)), color=TEXT2, fontsize=5.3,
-             ha="left", va="top")
-    wcsv(out / "fig3_outcome_partition.csv", rows_csv)
-    return save(fig, out, "fig3_outcome_partition") + ["figures/fig3_outcome_partition.csv"]
+    if not report:
+        fig.text(0.0, (y + model_gap - 0.02) / H, "\n".join(textwrap.wrap(txt, 150)), color=TEXT2, fontsize=5.3,
+                 ha="left", va="top")
+    return finish(fig, out, "fig3_outcome_partition", rows_csv, report)
 
 
 # ------------------------------------------------------------------------------------------------ figure 4
@@ -419,7 +431,7 @@ def _fam_strip(ax, fam, xs):
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
 
 
-def fig4_familiarity(root: Path, out: Path) -> list[str]:
+def fig4_familiarity(root: Path, out: Path, report: bool = False) -> list[str]:
     rows_csv = []
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 4.1))
     h3c = rd(root / "tests" / "H3c.csv")
@@ -479,15 +491,15 @@ def fig4_familiarity(root: Path, out: Path) -> list[str]:
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.035),
                labelcolor=TEXT)
     fig.tight_layout(h_pad=0.6, w_pad=1.0)
-    note(fig, "Each model on its own familiarity axis: its baseline accuracy on the 166 grid images. Points: pooled "
-              "over error rates. Whiskers: 95% cluster-bootstrap CI over images.")
-    wcsv(out / "fig4_familiarity.csv", rows_csv)
-    return save(fig, out, "fig4_familiarity") + ["figures/fig4_familiarity.csv"]
+    if not report:
+        note(fig, "Each model on its own familiarity axis: its baseline accuracy on the 166 grid images. Points: "
+                  "pooled over error rates. Whiskers: 95% cluster-bootstrap CI over images.")
+    return finish(fig, out, "fig4_familiarity", rows_csv, report)
 
 
 # ------------------------------------------------------------------------------------------------ figure 5
 
-def fig5_conditions(root: Path, out: Path) -> list[str]:
+def fig5_conditions(root: Path, out: Path, report: bool = False) -> list[str]:
     rows_csv = []
     gv = rd(root / "tests" / "GDINO-vs-sim.csv")
     sv = rd(root / "tests" / "Stale-vs-control.csv")
@@ -622,10 +634,10 @@ def fig5_conditions(root: Path, out: Path) -> list[str]:
              "bootstrap). " if any_sig_a else "no cell is Holm-significant at 0.05. ")
     sig_bc = ("* Holm-significant at 0.05 (exact McNemar)." if any_sig
               else "No comparison in (b) or (c) is Holm-significant at 0.05 (exact McNemar).")
-    note(fig, "Whiskers: 95% cluster-bootstrap CI over images (a) or source images (b, c). (a) marker shape = domain; "
-              "dashed: y = x; every cell has at least 3 matched images; " + sig_a + sig_bc)
-    wcsv(out / "fig5_conditions.csv", rows_csv)
-    return save(fig, out, "fig5_conditions") + ["figures/fig5_conditions.csv"]
+    if not report:
+        note(fig, "Whiskers: 95% cluster-bootstrap CI over images (a) or source images (b, c). (a) marker shape = "
+                  "domain; dashed: y = x; every cell has at least 3 matched images; " + sig_a + sig_bc)
+    return finish(fig, out, "fig5_conditions", rows_csv, report)
 
 
 # ------------------------------------------------------------------------------------------------ figure 6
@@ -666,9 +678,18 @@ def _msg_text(m) -> str:
 def trace_lines(ep: dict, rec: dict, width: int, per_reply: int) -> list[tuple[str, str]]:
     """(kind, text) lines. Agent replies verbatim: the action or final answer starts its own line and is always kept;
     the reasoning before it is cut with [...] after per_reply lines. Tool observations summarized to one line:
-    detector lists as counts (as in the committed trace figure), a zoom as its region."""
+    detector lists as counts (as in the committed trace figure), a zoom as its region. A trace with an agent reply
+    between its first reply and its last zoom_in call keeps the first reply and everything from that zoom_in reply on;
+    the turns between become one [...] line (the full trace is in the episode file)."""
+    msgs = ep["messages"][2:]
+    zooms = [i for i, m in enumerate(msgs) if m["role"] == "assistant" and '"zoom_in"' in _msg_text(m)]
+    if zooms and any(m["role"] == "assistant" for m in msgs[1:zooms[-1]]):
+        msgs = msgs[:1] + [None] + msgs[zooms[-1]:]
     lines = []
-    for m in ep["messages"][2:]:
+    for m in msgs:
+        if m is None:
+            lines.append(("tool", "[...]"))
+            continue
         t = " ".join(_msg_text(m).split())
         if m["role"] == "assistant":
             act, fin = t.rfind("Action:"), t.rfind("Final answer:")
@@ -702,11 +723,11 @@ def fig6_traces(out: Path, ctx, prim) -> tuple[list[str], dict]:
     order = [("correct_override", "Correct override"), ("blind_follow", "Blind-follow"),
              ("verified_but_deferred", "Verified but deferred"), ("over_skepticism", "Over-skepticism (0% error)")]
     order = [(k, t) for k, t in order if picks.get(k) is not None]
-    # 2 x 2 grid, about half a page: each panel holds the image with its header to the right and the trace below
-    gx, gy, legend_h = 0.16, 0.14, 0.2
+    # 2 x 2 grid, under half a page: each panel holds the image with its header to the right and the trace below
+    gx, gy, legend_h = 0.16, 0.08, 0.17
     pw = (WIDTH - gx) / 2
-    img_w_max, img_h_max, txt_fs = 1.0, 0.86, 4.9
-    line_in = txt_fs * 1.22 / 72
+    img_w_max, img_h_max, txt_fs = 1.0, 0.7, 4.9
+    line_in = txt_fs * 1.15 / 72
     wrap = int((pw - 0.06) / (0.602 * txt_fs / 72))        # DejaVu Sans Mono advance = 0.602 em
     head_fs, cap_fs = 5.4, 5.0
     head_in = 6.2 * 1.3 / 72 + 3 * head_fs * 1.2 / 72
@@ -810,3 +831,17 @@ def make_all(root: Path, ctx, prim) -> dict:
     f6, traces = fig6_traces(out, ctx, prim)
     files += f6
     return {"files": files, "traces": traces}
+
+
+def report_versions(root: Path, dest: Path) -> list[str]:
+    """PDFs for report/figures from the CSVs under root (results/final): figures 2-5 drawn without the note under the
+    plot, since the LaTeX captions carry it; figures 1 and 6 have no such note and are copied from root/figures."""
+    import shutil
+
+    files = []
+    for f in (fig2_bf_vs_discrepancy, fig3_outcome_partition, fig4_familiarity, fig5_conditions):
+        files += f(root, dest, report=True)
+    for name in ("fig1_design", "fig6_traces"):
+        shutil.copyfile(root / "figures" / f"{name}.pdf", dest / f"{name}.pdf")
+        files.append(f"{name}.pdf")
+    return files
