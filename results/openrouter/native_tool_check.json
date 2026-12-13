@@ -1,0 +1,35 @@
+{
+ "checked_at": "2026-12-12T21:13:27-0500",
+ "image_id": "industrial-test-37",
+ "tools": {
+  "detect_objects": {
+   "ok": true,
+   "n_tool_calls": 1,
+   "args": {},
+   "cost_usd": 0.000200075,
+   "finish_reason": "tool_calls"
+  },
+  "zoom_in": {
+   "ok": true,
+   "n_tool_calls": 1,
+   "args": {
+    "box": [
+     298,
+     8,
+     456,
+     173
+    ]
+   },
+   "cost_usd": 0.0002056,
+   "finish_reason": "tool_calls"
+  },
+  "second_detector": {
+   "ok": true,
+   "n_tool_calls": 1,
+   "args": {},
+   "cost_usd": 0.00020045,
+   "finish_reason": "tool_calls"
+  }
+ },
+ "native_tool_calling_works": true
+}

@@ -5,3 +5,4 @@ results/full/** -text
 results/baseline/** -text
 results/gdino/** -text
 results/diffusion/** -text
+results/openrouter/** -text

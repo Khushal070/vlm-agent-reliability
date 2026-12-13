@@ -1,0 +1,36 @@
+{
+ "model": {
+  "tag": "mistral-small-3.2",
+  "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+  "hf_weights": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+  "provider": {
+   "order": [
+    "deepinfra/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true
+  },
+  "quantization": "fp8",
+  "price_usd_per_m": {
+   "prompt": 0.075,
+   "completion": 0.2
+  },
+  "spend_cap_usd": 4.5
+ },
+ "main_freeze": "e5ae48ef107b70b1",
+ "commands": [
+  {
+   "cmd": "dry-run",
+   "at": "2026-12-12T21:15:19-0500",
+   "result": {
+    "ok": 10,
+    "err": 0,
+    "not_started": 0,
+    "stop_reason": null,
+    "wall_s": 13.2,
+    "n_todo": 10
+   },
+   "spent_usd": 0.005124125
+  }
+ ]
+}

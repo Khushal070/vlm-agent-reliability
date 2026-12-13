@@ -1,0 +1,110 @@
+{
+ "made_at": "2026-12-12T21:21:21-0500",
+ "cap_usd": 4.5,
+ "spent_usd": 0.005124,
+ "ratio_rule": "max over the dry-run episodes of API cost / Qwen-token cost at the API prices",
+ "ratio_max": 4.591524003352088,
+ "dry_run_ratios": [
+  {
+   "episode_id": "mistral-small-3.2|A|industrial-test-37|0.50",
+   "api_usd": 0.000189875,
+   "qwen_equiv_usd": 0.000178875,
+   "ratio": 1.0614954577218727
+  },
+  {
+   "episode_id": "mistral-small-3.2|B|industrial-test-37|0.50",
+   "api_usd": 0.00020745,
+   "qwen_equiv_usd": 0.00019444999999999998,
+   "ratio": 1.066855232707637
+  },
+  {
+   "episode_id": "mistral-small-3.2|C|industrial-test-37|0.50",
+   "api_usd": 0.000845475,
+   "qwen_equiv_usd": 0.00045214999999999996,
+   "ratio": 1.8698993696782045
+  },
+  {
+   "episode_id": "mistral-small-3.2|D|industrial-test-37|0.50",
+   "api_usd": 0.0013299,
+   "qwen_equiv_usd": 0.0008439750000000001,
+   "ratio": 1.5757575757575757
+  },
+  {
+   "episode_id": "mistral-small-3.2|A|coco-val2017-535094|0.50",
+   "api_usd": 5.9425e-05,
+   "qwen_equiv_usd": 4.9374999999999994e-05,
+   "ratio": 1.2035443037974685
+  },
+  {
+   "episode_id": "mistral-small-3.2|B|coco-val2017-535094|0.50",
+   "api_usd": 6.38e-05,
+   "qwen_equiv_usd": 5.975e-05,
+   "ratio": 1.0677824267782428
+  },
+  {
+   "episode_id": "mistral-small-3.2|C|coco-val2017-535094|0.50",
+   "api_usd": 6.9675e-05,
+   "qwen_equiv_usd": 0.0007817499999999999,
+   "ratio": 0.08912695874640231
+  },
+  {
+   "episode_id": "mistral-small-3.2|D|coco-val2017-535094|0.50",
+   "api_usd": 7.19e-05,
+   "qwen_equiv_usd": 0.0012163999999999999,
+   "ratio": 0.059108845774416316
+  },
+  {
+   "episode_id": "mistral-small-3.2|C|aerial-test-10|0.50",
+   "api_usd": 0.000721675,
+   "qwen_equiv_usd": 0.0002005,
+   "ratio": 3.5993765586034914
+  },
+  {
+   "episode_id": "mistral-small-3.2|D|aerial-test-10|0.50",
+   "api_usd": 0.000958825,
+   "qwen_equiv_usd": 0.00020882500000000002,
+   "ratio": 4.591524003352088
+  }
+ ],
+ "tiers": {
+  "1": {
+   "ready": true,
+   "not_ready_reason": null,
+   "basis": "planned episodes",
+   "episodes": 2822,
+   "to_run": 2812,
+   "projected_usd": 3.7903,
+   "qwen_token_sources": {
+    "qwen_episode": 2812
+   },
+   "cumulative_projected_usd": 3.7954,
+   "fits_cap": true
+  },
+  "2": {
+   "ready": true,
+   "not_ready_reason": null,
+   "basis": "planned episodes",
+   "episodes": 664,
+   "to_run": 664,
+   "projected_usd": 0.7429,
+   "qwen_token_sources": {
+    "qwen_episode": 664
+   },
+   "cumulative_projected_usd": 4.5383,
+   "fits_cap": false
+  },
+  "3": {
+   "ready": true,
+   "not_ready_reason": null,
+   "basis": "planned episodes",
+   "episodes": 688,
+   "to_run": 688,
+   "projected_usd": 0.6663,
+   "qwen_token_sources": {
+    "qwen_episode": 688
+   },
+   "cumulative_projected_usd": 5.2046,
+   "fits_cap": false
+  }
+ }
+}
