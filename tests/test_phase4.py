@@ -509,6 +509,169 @@ def test_backend_charges_worst_case_when_cost_missing(tmp_path):
     assert c.cost == c.reserved_usd > 0 and g.spent == pytest.approx(c.reserved_usd)
 
 
+# ---------------------------------------------------------------- second model: provider image limit (D-42)
+
+PLACEHOLDER = "[crop {n} omitted: provider limit of {limit} images]"
+
+
+def _episode_msgs(n_crops):
+    """Messages as the agent loop builds them: the original image in the first user message, then one zoom crop per
+    observation, with refs as ToolBox names them."""
+    from vlmtrust.agent.backend import ImageStore
+
+    st = ImageStore()
+    st.add("image:x", Image.new("RGB", (56, 56)))
+    msgs = [{"role": "system", "content": "sys"},
+            {"role": "user", "content": [{"type": "image", "ref": "image:x"}, {"type": "text", "text": "How many?"}]}]
+    for n in range(1, n_crops + 1):
+        ref = f"crop{n}:[0, 0, {n}, {n}]"
+        st.add(ref, Image.new("RGB", (56, 56)))
+        msgs += [{"role": "assistant", "content": f'Action: {{"tool": "zoom_in", "args": {{"box": [0, 0, {n}, {n}]}}}}'},
+                 {"role": "user", "content": [{"type": "text", "text": f"Observation: Zoomed view {n}, shown below."},
+                                              {"type": "image", "ref": ref}]}]
+    return msgs, st
+
+
+def _image_refs(msgs):
+    return [p["ref"] for m in msgs if isinstance(m["content"], list) for p in m["content"] if p["type"] == "image"]
+
+
+def _sent_parts(kw, kind):
+    return [p for m in kw["messages"] if isinstance(m["content"], list) for p in m["content"] if p["type"] == kind]
+
+
+@pytest.mark.parametrize("n_crops", [5, 6])  # 6 and 7 images
+def test_cap_images_keeps_original_and_drops_oldest_crops(n_crops):
+    import copy
+
+    from vlmtrust.phase4.openrouter import cap_images
+
+    msgs, _ = _episode_msgs(n_crops)
+    before = copy.deepcopy(msgs)
+    sent, omitted = cap_images(msgs, 5, PLACEHOLDER)
+    n_drop = n_crops + 1 - 5
+    assert msgs == before  # the episode's own messages (its trace) are not changed
+    assert [m["role"] for m in sent] == [m["role"] for m in msgs]
+    refs = _image_refs(sent)
+    assert len(refs) == 5 and refs[0] == "image:x" and sent[1] == msgs[1]  # original always kept, first message as is
+    assert refs[1:] == [f"crop{n}:[0, 0, {n}, {n}]" for n in range(n_drop + 1, n_crops + 1)]  # newest crops kept
+    assert omitted == [f"crop{n}:[0, 0, {n}, {n}]" for n in range(1, n_drop + 1)]  # oldest dropped first
+    for n in range(1, n_crops + 1):
+        obs, orig = sent[2 * n + 1]["content"], msgs[2 * n + 1]["content"]
+        assert obs[0] == orig[0]  # the observation text stays
+        want = {"type": "text", "text": f"[crop {n} omitted: provider limit of 5 images]"} if n <= n_drop else orig[1]
+        assert obs[1] == want  # placeholder in the crop's place
+
+
+@pytest.mark.parametrize("n_crops", [0, 4])  # 1 and 5 images
+def test_cap_images_is_a_no_op_at_or_below_the_limit(n_crops):
+    from vlmtrust.phase4.openrouter import cap_images
+
+    msgs, _ = _episode_msgs(n_crops)
+    sent, omitted = cap_images(msgs, 5, PLACEHOLDER)
+    assert sent is msgs and omitted == []
+
+
+def test_cap_images_never_drops_the_original():
+    from vlmtrust.phase4.openrouter import cap_images
+
+    msgs, _ = _episode_msgs(3)
+    sent, omitted = cap_images(msgs, 1, PLACEHOLDER)
+    assert _image_refs(sent) == ["image:x"] and len(omitted) == 3
+    two_originals = [{"role": "user", "content": [{"type": "image", "ref": "a"}, {"type": "image", "ref": "b"}]}]
+    with pytest.raises(ValueError):
+        cap_images(two_originals, 1, PLACEHOLDER)
+
+
+def test_image_limit_and_placeholder_come_from_config():
+    from vlmtrust.config import load_models
+
+    m = load_models()["openrouter"]
+    assert m["max_images_per_request"] == 5  # DeepInfra: "Too many images in request: 6 > 5" (D-42)
+    assert m["image_omitted_placeholder"].format(n=2, limit=5) == "[crop 2 omitted: provider limit of 5 images]"
+
+
+def test_backend_caps_images_and_post_flags_the_episode(tmp_path):
+    from dataclasses import asdict
+
+    from vlmtrust.phase4.openrouter import IMAGE_CAP_FLAG, _post
+
+    comp = _FakeCompletions(0.0001)
+    be, g = _backend(tmp_path, 1.0, comp)
+    msgs, st = _episode_msgs(5)  # 6 images
+    c = asyncio.run(be.complete(msgs, st, stop=["Observation:"]))
+    assert len(_sent_parts(comp.calls[0], "image_url")) == be.max_images == 5
+    assert "[crop 1 omitted: provider limit of 5 images]" in [p["text"] for p in _sent_parts(comp.calls[0], "text")]
+    assert c.images_omitted == ["crop1:[0, 0, 1, 1]"]
+    assert read_jsonl(tmp_path / "ledger.jsonl")[0]["images_omitted"] == ["crop1:[0, 0, 1, 1]"]
+    rec = {"flags": [], "turns": [{"cost": 0.0001, "images_omitted": None}, asdict(c)]}
+    _post(rec)
+    assert rec["flags"] == [IMAGE_CAP_FLAG] and "images_omitted" not in rec["turns"][0]
+    assert rec["turns"][1]["images_omitted"] == ["crop1:[0, 0, 1, 1]"]
+
+
+def test_backend_request_unchanged_at_the_limit(tmp_path):
+    """5 images: the request equals the one sent before the image limit was handled, and the record keeps its shape."""
+    from dataclasses import asdict
+
+    from vlmtrust.agent.backend import to_openai
+    from vlmtrust.phase4.openrouter import _post
+
+    comp = _FakeCompletions(0.0001)
+    be, g = _backend(tmp_path, 1.0, comp)
+    msgs, st = _episode_msgs(4)
+    c = asyncio.run(be.complete(msgs, st))
+    assert comp.calls[0]["messages"] == to_openai(msgs, st) and c.images_omitted is None
+    assert "images_omitted" not in read_jsonl(tmp_path / "ledger.jsonl")[0]
+    rec = {"flags": [], "turns": [asdict(c)]}
+    _post(rec)
+    assert rec["flags"] == [] and "images_omitted" not in rec["turns"][0]
+
+
+class _ZoomingCompletions(_FakeCompletions):
+    """Calls zoom_in until the tool budget is spent, then answers (the industrial-train-140 pattern, D-42)."""
+
+    def __init__(self, budget):
+        super().__init__(0.0001)
+        self.budget = budget
+
+    async def create(self, **kw):
+        self.calls.append(kw)
+        text = ('Action: {"tool": "zoom_in", "args": {"box": [0, 0, 100, 100]}}' if len(self.calls) <= self.budget
+                else "Final answer: 3")
+        msg = types.SimpleNamespace(content=text, tool_calls=None)
+        u = types.SimpleNamespace(prompt_tokens=100, completion_tokens=5, model_extra={"cost": self.cost})
+        return types.SimpleNamespace(id=f"gen-{len(self.calls)}", model="mistralai/m",
+                                     model_extra={"provider": "DeepInfra"},
+                                     choices=[types.SimpleNamespace(message=msg, finish_reason="stop")], usage=u)
+
+
+def test_strategy_d_episode_with_five_zooms_is_capped_and_flagged(tmp_path):
+    """End to end through the frozen run_episode: 5 zoom calls give a 6-image final request, sent with 5."""
+    from vlmtrust.agent.episode import run_episode
+    from vlmtrust.data.build_manifest import image_path
+    from vlmtrust.phase4.openrouter import IMAGE_CAP_FLAG, _post
+    from vlmtrust.phase4.run4 import load_image
+    from vlmtrust.tools.build_tool_outputs import load_tool_outputs
+
+    cfg = load_experiment()
+    budget = cfg["agent"]["max_agent_tool_calls"]
+    comp = _ZoomingCompletions(budget)
+    be, g = _backend(tmp_path, 1.0, comp)
+    r = load_manifest("industrial")[0]
+    primary = load_tool_outputs("industrial")[(r["image_id"], 0.0)]
+    img = load_image(image_path(r), r.get("pixel_sha256"))
+    rec = asyncio.run(run_episode(be, r, "D", 0.0, primary, [], img, cfg, "t", "test"))
+    _post(rec)
+    n_imgs = [len(_sent_parts(kw, "image_url")) for kw in comp.calls]
+    assert n_imgs == [1, 2, 3, 4, 5, 5]  # the 6th request held 6 images and was sent with 5
+    assert rec["calls_by_tool"] == {"zoom_in": budget} and rec["answer"] == 3
+    assert IMAGE_CAP_FLAG in rec["flags"]
+    assert [bool(t.get("images_omitted")) for t in rec["turns"]] == [False] * budget + [True]
+    assert rec["turns"][-1]["images_omitted"] == ["crop1:[0, 0, 100, 100]"]
+    assert len(_image_refs(rec["messages"])) == budget + 1  # the trace still holds every image
+
+
 def test_run_episodes_refuses_openrouter(monkeypatch):
     import sys
 

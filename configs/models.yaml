@@ -49,3 +49,8 @@ openrouter:                        # second model family (D-36a, D-40). Run only
   base_url: https://openrouter.ai/api/v1
   api_key_env: OPENROUTER_API_KEY  # read from .env / environment only, never hardcoded
   request_timeout_s: 600           # [A] only bounds a hung request
+  max_images_per_request: 5        # [M] deepinfra/fp8 rejects a 6th image with HTTP 400 "Too many images in request: 6 > 5"
+                                   #     (results/openrouter/diagnostics/http400_D_industrial-train-140_0.00.json). Above it
+                                   #     the oldest crops are omitted, never the original image (D-42)
+  image_omitted_placeholder: "[crop {n} omitted: provider limit of {limit} images]"  # [U] D-42: text sent in place of an
+                                   #     omitted crop; n = the crop's number in the episode, limit = the value above

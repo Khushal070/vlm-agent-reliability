@@ -12,6 +12,11 @@ Same prompts, messages, parser and agent loop as Qwen (JSON actions, D-13, D-36b
 frozen run_episode with this module's backend. Request fields as for Qwen: temperature 0, seed 0, max_tokens 1024, stop
 ["Observation:"] in tool strategies, repetition_penalty 1.0; plus the provider pin from configs/models.yaml.
 
+Image limit (D-42): the pinned endpoint accepts at most max_images_per_request images per request. A request above it is
+sent with the oldest zoom crops replaced, in place, by a text placeholder; the original image is always sent. The
+episode's internal messages and trace are unchanged; each affected turn lists the omitted crops (images_omitted) and the
+episode gets the flag "provider_image_cap", so the analysis can exclude it as a sensitivity check.
+
 Spend cap (D-40): every request first reserves its worst-case cost (prompt tokens bounded by UTF-8 bytes of the text +
 a per-image bound + 16 per message, plus max_tokens of completion, at the configured prices). A request is not sent if
 spent + reserved + its worst case would pass spend_cap_usd. "Spent" is the sum of OpenRouter's own usage.cost over
@@ -32,6 +37,7 @@ import asyncio
 import json
 import math
 import os
+import re
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -49,6 +55,7 @@ DRY_RUN = [("industrial", s) for s in "ABCD"] + [("coco", s) for s in "ABCD"] + 
 DRY_RUN_RATE = 0.5
 REQUIRED_ENDPOINT_PARAMS = ("tools", "temperature", "stop", "seed", "max_tokens", "repetition_penalty")
 MIN_CONTEXT = 32768  # D-21 max_model_len; the strict worst case of any episode is 22,952 Qwen tokens
+IMAGE_CAP_FLAG = "provider_image_cap"  # episode flag: at least one request had crops omitted (D-42)
 
 
 class BudgetExhausted(Exception):
@@ -61,6 +68,7 @@ class ORCompletion(Completion):
     provider: Optional[str] = None
     generation_id: Optional[str] = None
     reserved_usd: Optional[float] = None
+    images_omitted: Optional[list] = None  # refs of crops replaced by the placeholder in this request (D-42)
 
 
 def or_dir() -> Path:
@@ -116,6 +124,44 @@ def worst_case_usd(messages: list[dict], store: ImageStore, max_tokens: int, pri
     return (toks * prices["prompt"] + max_tokens * prices["completion"]) / 1e6
 
 
+def cap_images(messages: list[dict], limit: int, placeholder: str) -> tuple[list[dict], list[str]]:
+    """The messages as sent to an endpoint that accepts at most `limit` images per request (D-42).
+
+    The original image (every image in the first message that holds one) is always kept. Images in later messages (the
+    zoom crops) are dropped oldest first until `limit` remain; each is replaced in place by a text part, `placeholder`
+    formatted with n = the crop's number (from its ref "crop<n>:...", else its position among the crops) and the limit.
+    Returns (messages to send, omitted refs oldest first). The input is never changed; at or below the limit it is
+    returned as is."""
+    pos = [(mi, pi) for mi, m in enumerate(messages) if isinstance(m["content"], list)
+           for pi, p in enumerate(m["content"]) if p["type"] == "image"]
+    excess = len(pos) - limit
+    if excess <= 0:
+        return messages, []
+    crops = [x for x in pos if x[0] != pos[0][0]]
+    if excess > len(crops):
+        raise ValueError(f"{len(pos) - len(crops)} original images are more than the provider limit of {limit}")
+    drop = {}
+    for k, (mi, pi) in enumerate(crops[:excess]):
+        ref = messages[mi]["content"][pi]["ref"]
+        num = re.match(r"crop(\d+):", ref)
+        drop[(mi, pi)] = (ref, int(num.group(1)) if num else k + 1)
+    out, omitted = [], []
+    for mi, m in enumerate(messages):
+        if not any(key[0] == mi for key in drop):
+            out.append(m)
+            continue
+        parts = []
+        for pi, p in enumerate(m["content"]):
+            if (mi, pi) in drop:
+                ref, n = drop[(mi, pi)]
+                parts.append({"type": "text", "text": placeholder.format(n=n, limit=limit)})
+                omitted.append(ref)
+            else:
+                parts.append(p)
+        out.append({**m, "content": parts})
+    return out, omitted
+
+
 class SpendGuard:
     def __init__(self, cap_usd: float, path: Optional[Path] = None):
         self.cap = float(cap_usd)
@@ -164,12 +210,16 @@ class OpenRouterBackend:
         self.max_tokens = cfg["agent"]["max_tokens_per_turn"]
         self.client = client or AsyncOpenAI(base_url=m["base_url"], api_key=api_key(), timeout=m["request_timeout_s"])
         self.extra_body = {"repetition_penalty": cfg["agent"]["repetition_penalty"], "provider": dict(m["provider"])}
+        self.max_images = int(m["max_images_per_request"])
+        self.image_placeholder = m["image_omitted_placeholder"]
         self.episode_hint: Optional[str] = None
 
     async def complete(self, messages: list[dict], store: ImageStore, stop: Optional[list[str]] = None,
                        tools: Optional[list] = None, tool_choice=None) -> ORCompletion:
         import openai
 
+        messages, omitted = cap_images(messages, self.max_images, self.image_placeholder)
+        cap_note = {"images_omitted": omitted} if omitted else {}
         wc = worst_case_usd(messages, store, self.max_tokens, self.m["price_usd_per_m"])
         res = self.guard.reserve(wc)
         t0 = time.perf_counter()
@@ -181,14 +231,16 @@ class OpenRouterBackend:
                 model=self.model, messages=to_openai(messages, store), temperature=self.cfg["agent"]["temperature"],
                 seed=self.cfg["agent"]["seed"], max_tokens=self.max_tokens, stop=stop, extra_body=self.extra_body, **kw)
         except openai.APIStatusError as e:
-            self.guard.settle(res, 0.0, {"kind": self.kind, "status": e.status_code, "error": str(e)[:300]})
+            self.guard.settle(res, 0.0, {"kind": self.kind, "status": e.status_code, "error": str(e)[:300],
+                                         **cap_note})
             if e.status_code in (402, 403):
                 raise BudgetExhausted(f"OpenRouter refused with {e.status_code} (credit or key limit): {str(e)[:200]}")
             if e.status_code == 400 and _CONTEXT_MSG.search(str(e)):
                 raise ContextOverflow(str(e)) from e
             raise
         except Exception as e:
-            self.guard.settle(res, 0.0, {"kind": self.kind, "status": None, "error": f"{type(e).__name__}: {e}"[:300]})
+            self.guard.settle(res, 0.0, {"kind": self.kind, "status": None, "error": f"{type(e).__name__}: {e}"[:300],
+                                         **cap_note})
             raise
         u = resp.usage
         cost = _extra(u, "cost") if u is not None else None
@@ -199,7 +251,8 @@ class OpenRouterBackend:
         provider = _extra(resp, "provider")
         self.guard.settle(res, cost, {"kind": self.kind, "status": 200, "generation_id": resp.id, "provider": provider,
                                       "model": resp.model, "prompt_tokens": getattr(u, "prompt_tokens", None),
-                                      "completion_tokens": getattr(u, "completion_tokens", None), "flags": flags})
+                                      "completion_tokens": getattr(u, "completion_tokens", None), "flags": flags,
+                                      **cap_note})
         if cost > res + 1e-9:
             print(f"WARNING: request cost ${cost:.6f} above its reserved worst case ${res:.6f}", flush=True)
         if not resp.choices:
@@ -208,7 +261,7 @@ class OpenRouterBackend:
         return ORCompletion(text=ch.message.content or "", prompt_tokens=getattr(u, "prompt_tokens", None),
                             completion_tokens=getattr(u, "completion_tokens", None), finish_reason=ch.finish_reason,
                             latency_s=time.perf_counter() - t0, model=resp.model, cost=cost, provider=provider,
-                            generation_id=resp.id, reserved_usd=res)
+                            generation_id=resp.id, reserved_usd=res, images_omitted=omitted or None)
 
 
 # ---------------------------------------------------------------- model check (no key)
@@ -494,6 +547,16 @@ def stage_logs(tag: str) -> dict:
 def _post(rec: dict) -> None:
     rec["cost_usd"] = round(sum(t.get("cost") or 0.0 for t in rec.get("turns", [])), 8)
     rec["provider"] = sorted({t.get("provider") for t in rec.get("turns", []) if t.get("provider")})
+    # D-42: a turn keeps images_omitted only when crops were omitted, so records of unaffected episodes keep the shape
+    # of the episodes logged before the image limit was handled; any omission flags the episode
+    capped = False
+    for t in rec.get("turns", []):
+        if t.get("images_omitted"):
+            capped = True
+        else:
+            t.pop("images_omitted", None)
+    if capped and IMAGE_CAP_FLAG not in rec.setdefault("flags", []):
+        rec["flags"].append(IMAGE_CAP_FLAG)
 
 
 async def run_jobs(jobs: list, logs: dict, guard: SpendGuard, label: str) -> dict:
