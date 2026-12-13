@@ -245,7 +245,7 @@ def main() -> None:
     if not a.no_render:
         for d in a.domains:
             print("  render:", render_tool_outputs(d, cfg, cfg["checks"]["render_images_per_domain"]))
-    print("CHECKS PASSED" if ok else "CHECKS FAILED: do not start the pilot; send me results/checks/")
+    print("CHECKS PASSED" if ok else "CHECKS FAILED: do not start the pilot; check the reports in results/checks/")
 
 
 if __name__ == "__main__":

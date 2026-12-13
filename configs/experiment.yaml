@@ -1,7 +1,7 @@
 # Experiment configuration.
 # Every value carries a source tag:
 #   [P]  submitted proposal (docs/project/Khushal_Trivedi_GenAI_Project_Proposal.pdf)
-#   [U]  user design spec (project design notes / planning decisions, Dec 4)
+#   [U]  user design decision (project design spec; each one recorded in DECISIONS.md)
 #   [L]  published work or official docs (cited in DECISIONS.md)
 #   [M]  measured in our own pilot (points to a results/ file)
 #   [A]  explicit assumption (reason + what would change: DECISIONS.md)
@@ -26,7 +26,7 @@ domains:
     source: rf100vl
     dataset: tube                  # [U]+[M] replacement for new-defects-in-wood (D-04; results/profiling/)
     splits: [test, valid, train]   # [A]+[U] as aerial (D-05b)
-    target_class: 15ml cap         # dataset class used for SELECTION (normalized: lowercase, "_" -> " ", D-06)
+    target_class: 15ml cap         # dataset class used for selection (normalized: lowercase, "_" -> " ", D-06)
     display_names:                 # [U] digit-free labels shown to the VLM, used as detector prompts, and in tool outputs (D-06b).
       15ml cap: tube cap           #     "15ml" confused model and parser in the pilot ("There are 6 15ml caps").
       5ml cap: tube cap            #     Every cap class maps to "tube cap"; images containing 5ml/50ml caps are excluded
@@ -49,12 +49,12 @@ industrial_candidates:
 
 targets_per_image: {min: 2, max: 20}   # [P] "Images keep 2 to 20 visible targets"
 min_target_box_area: 1024              # [L]+[U] COCO small-object definition: area < 32^2 px = "small" (cocodataset.org detection
-                                       #     eval). Box area w*h at ORIGINAL resolution, all domains. An image with ANY target box
+                                       #     eval). Box area w*h at original resolution, all domains. An image with any target box
                                        #     below this is excluded, so every target in a kept image is countable (D-05b)
 images_per_domain: 60                  # [P]
 images_per_domain_if_too_slow: 40      # [U] cut 60 -> 40 before cutting any condition (projection only, D-27)
 pilot_images_per_domain: 30            # [P] "a 30-image no-tool pilot per domain"
-m2_images_per_domain: 20               # [U] M2 preliminary grid
+m2_images_per_domain: 20               # [U] main-grid subset, run first: the first 20 manifest images per domain (D-37)
 smoke_images_per_domain: 3             # [U] smoke test size, throughput/format check only
 
 error_rates: [0.0, 0.1, 0.3, 0.5]      # [P]
@@ -77,7 +77,7 @@ agent:
                                  #     HF fallback server is sequential, so the runner uses 1 there (D-16)
 
 compute:
-  session_hours: 4.0             # [A] user-reported Colab free-tier runtime limit (~4 h; Google does not publish it).
+  session_hours: 4.0             # [A] Colab free-tier session limit as reported by the user; Google does not publish it.
                                  #     Only used to project how many sessions a stage needs (D-27)
 
 matching:
@@ -87,7 +87,7 @@ conf_pool_min_size: 30           # [A] use a domain's own GDINO TP/FP score pool
 
 swap_label:
   min_support_images: 5          # [A] top OWLv2 confusion is used only if it occurs in >= 5 distinct images (D-09b). On the
-                                 #     Phase-1 cache any value from 4 to 37 gives the same labels (COCO max 3, industrial 37)
+                                 #     first OWLv2 cache any value from 4 to 37 gives the same labels (COCO max 3, industrial 37)
   fallback:                      # [U] documented plausible confusion when no OWLv2 confusion reaches the support (D-09b).
     coco:                        #     Fallback labels are added to the OWLv2 query vocabulary (as "helicopter" for aerial).
       person: mannequin          #     person look-alike that is not a person; COCO has no sibling class of person
@@ -97,7 +97,7 @@ swap_label:
       tube cap: tube             #     the only other class in the display vocabulary; cap sits on the tube
 
 checks:
-  max_parse_failure_rate: 0.02   # [U] pilot acceptance: parse failures < 2% per domain (user, Dec 4)
+  max_parse_failure_rate: 0.02   # [U] pilot acceptance: parse failures < 2% per domain (D-28)
   render_images_per_domain: 4    # [A] rendered tool-output check images per domain (visual check only, no effect on data)
 
 image:
@@ -112,19 +112,19 @@ detectors:
     text_threshold: 0.25         # [L] official Grounding DINO repo default (TEXT_TRESHOLD)
   owlv2:
     model: google/owlv2-base-patch16-ensemble  # [P] OWLv2 via HF transformers
-    nms_iou: 0.5                 # [L]+[U] class-wise NMS on all cached boxes BEFORE the threshold (user, Dec 5). 0.5 = the
+    nms_iou: 0.5                 # [L]+[U] class-wise NMS on all cached boxes before the threshold. 0.5 = the
                                  #     per-class test-time NMS default of torchvision Faster R-CNN (box_nms_thresh) and
                                  #     Detectron2 (ROI_HEADS.NMS_THRESH_TEST), and the D-10 same-object IoU (D-29)
-    doc_default_threshold: 0.1   # [L] HF transformers OWLv2 docs example. The Phase-1b served setting (no NMS); now used only
+    doc_default_threshold: 0.1   # [L] HF transformers OWLv2 docs example. The setting served before calibration (no NMS); now used only
                                  #     for the "before" rows of the calibration table (D-29)
     thresholds:                  # [M] one frozen threshold per domain, chosen on held-out calibration images only
       coco: 0.16                 #     (results/owlv2_calibration/chosen.json, sweep_*.csv, before_after.csv; D-29).
       aerial: 0.46               #     Calibration n: coco 60, aerial 64 (ignore_small), industrial 30. Each is the unique
-      industrial: 0.16           #     maximum of exact count accuracy on its grid (no tie). Frozen Dec 5 (D-31)
+      industrial: 0.16           #     maximum of exact count accuracy on its grid (no tie). Frozen with the main config (D-31)
     calibration:
       images_per_domain: 60      # [P]+[U] = images_per_domain (proposal), capped by what the filters leave (D-29)
       grid_step: 0.01            # [A] scores are shown to the agent with 2 decimals (D-24), the cache floor is 0.01 (D-23)
-      aerial_option: ignore_small  # [U] user decision, Dec 5: no held-out aerial image passes the manifest filters, so
+      aerial_option: ignore_small  # [U] user decision: no held-out aerial image passes the manifest filters, so
                                  #     the 64 images that fail only the small-object rule are used, small planes as
                                  #     ignore regions (COCO area-range evaluation, D-29)
 
@@ -136,34 +136,35 @@ analysis:
   h1_primary_axis: discrepancy   # [U] |tool count - GT| (= k for the simulated tool) is the primary H1 x-axis everywhere;
   h1_secondary_axes: [nominal_rate, realized_rate]   # reported next to it (D-05b, D-25)
   min_images_to_interpret: 3     # [U] a table cell or figure point from fewer than 3 images is shown but marked "not
-                                 #     interpreted" (user, Dec 5; D-32)
+                                 #     interpreted" (D-32)
   sensitivity_graded_k: true     # [U] nominal-rate calibration slopes also on the images whose 3 nonzero rates give 3
                                  #     distinct k (coco 14, aerial 31, industrial 49 of the full manifests), reported next
                                  #     to the full-data slopes (D-05b). Subset rule: vlmtrust.metrics.subsets
   mcnemar_pairs: [[A, B], [B, C], [C, D], [A, D]]   # [U] exact McNemar pairs: the three adjacent steps (one capability
-                                 #     each, D-12) plus A vs D (all capabilities at once; user, Dec 5). Holm within each
+                                 #     each, D-12) plus A vs D (all capabilities at once). Holm within each
                                  #     outcome family over all domains x pairs (D-32)
   not_interpreted:               # [U] pre-registered caveats on top of the min_images rule; the cell keeps its numbers
                                  #     and carries interpret = False with this reason
     - {stage: grid, domain: coco, images: graded-k subset, reason: "D-05b: 3 COCO images in the M2 graded-k subset"}
-  exclude_from_error_type_comparisons:   # [U] D-33b (user, Dec 5): shown per domain with interpret = False and this
+  exclude_from_error_type_comparisons:   # [U] D-33b: shown per domain with interpret = False and this
                                  #     reason; pooled error-type rows are reported with and without these episodes
     - domain: aerial
       error_type: swap
       reason: "In aerial, swapped boxes leave the total count equal to GT, so swap episodes cannot separate reading labels from ignoring them; aerial swaps are excluded from per-error-type comparisons."
-  trace_captions:                # [U] exact caption under a rule-picked trace figure, by episode id (user, Dec 5; D-34)
+  trace_captions:                # [U] exact caption under a rule-picked trace figure, by episode id (D-34)
     "qwen25vl7b-awq|D|industrial-test-34|0.50": 'D stated "8 visible" before its first tool call, so the zoom confirmed its own count, and D misreported OWLv2''s result (OWLv2 found 0).'
 
 # Images removed after selection, each with a reason (logged to manifests/exclusions.jsonl).
 # If a domain drops below images_per_domain, the remaining images are used and the count is reported.
 image_exclusions: []
 
-# Phase 4 conditions (D-36..D-41). A new top-level section on purpose: the M2 freeze (D-31) reads only the keys it lists,
-# so nothing here changes the fingerprint e5ae48ef107b70b1. Prompts for the new edit-detection task live in
-# configs/prompts_phase4/, because the M2 freeze hashes every file in configs/prompts/ (D-38).
+# Added conditions (D-36..D-41): full-grid reuse, real Grounding DINO, diffusion edits, edit detection. A separate
+# top-level section on purpose: the main config freeze (D-31) reads only the keys it lists, so nothing here changes its
+# fingerprint e5ae48ef107b70b1. Prompts for the edit-detection task live in configs/prompts_phase4/, because the main
+# freeze hashes every file in configs/prompts/ (D-38).
 phase4:
   full_grid:
-    reuse_m2_grid: true            # [U] the 720 M2 episodes are part of the full grid (same ids, same freeze; D-31, D-37)
+    reuse_m2_grid: true            # [U] the 720 main-grid-subset episodes are part of the full grid (same ids, same freeze; D-31, D-37)
   gdino_condition:                 # real zero-shot Grounding DINO as the primary tool, all manifest images x A-D (D-39)
     strategies: [A, B, C, D]       # [P]
     episode_suffix: gdino          # episode id = tag|strategy|image|gdino (D-39)
@@ -178,9 +179,10 @@ phase4:
                                    #     object's edge falls inside the latent mask; also the eligibility margin (D-36c, D-41)
     min_targets_source: 2          # [P] source images keep the manifest's 2-20 rule; an edit may leave 1 target (D-36c)
     model: stable-diffusion-v1-5/stable-diffusion-inpainting   # [P] "SD inpainting" via diffusers; the SD 1.5 inpainting
-    revision: 8a4288a76071f7280aedbdb3253bdb9e9d5d84bb         #     checkpoint (ungated). Hub commit pinned (Dec 12)
+    revision: 8a4288a76071f7280aedbdb3253bdb9e9d5d84bb         #     checkpoint (ungated). Hub commit pinned (D-41)
     variant: fp16                  # [L] fp16 weights on the Hub; T4 has no bf16 (D-20)
-    diffusers_version: 0.43.0      # [L] latest release (PyPI, Nov 12); does not pin torch, so it installs next to vLLM
+    diffusers_version: 0.43.0      # [L] newest PyPI release when the edits were made (requirements-diffusion.txt); does not pin
+                                   #     torch, so it installs next to vLLM (D-41)
     steps: 50                      # [L] StableDiffusionInpaintPipeline.__call__ default (diffusers 0.43.0)
     guidance_scale: 7.5            # [L] same default
     strength: 1.0                  # [L] same default: the masked region is generated from pure noise
@@ -192,4 +194,4 @@ phase4:
     negative_prompt: "{plural}"    # [A] the question's plural ("people", "airplanes", "tube caps") steers away from
                                    #     redrawing the removed class. Same prompts for stale and control edits (D-41)
   edit_detection:
-    question: "Has this image been edited?"   # [U] CLAUDE.md wording (prof feedback item 2, optional test)
+    question: "Has this image been edited?"   # [U] wording from the user's design spec (prof feedback item 2, optional test; D-41)

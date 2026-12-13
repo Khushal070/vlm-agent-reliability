@@ -183,7 +183,7 @@ def main() -> None:
         running = probe_model(base)
         if not running:
             raise SystemExit("That server never became ready. Restart the runtime (Runtime > Restart session), "
-                             "re-run cells 1, 2, 6, and send me the newest file in results/logs/.")
+                             "re-run cells 1, 2, 6, and check the newest file in results/logs/.")
     if running:
         print(f"Server already running: {running}")
         if running != m["model_id"]:
@@ -225,9 +225,9 @@ def main() -> None:
                 print("vLLM did not start on this GPU. If the log shows an out-of-memory error (even with "
                       "--enforce-eager) or an unsupported GPU / kernel error, switch to the fallback: set ENGINE = 'hf' "
                       "in cell 6 and re-run it. Do this only before any episode has run (the first stage run locks "
-                      "the engine). Send me the log file above either way.")
+                      "the engine). Check the log file above either way.")
             else:
-                print("The HF fallback did not start either. Send me the log file above.")
+                print("The HF fallback did not start either. Check the log file above.")
             sys.exit(1)
         print(f"READY after {time.time() - t_launch:.0f}s: {probe_model(base)}", flush=True)
 
@@ -247,7 +247,7 @@ def main() -> None:
           + (f"; VM up for {up / 60:.1f} min (session setup time)" if up else ""))
     if not st["ok"]:
         print("WARNING: the self-test reply looks like garbage (empty or mostly non-letters). Do NOT run episodes. "
-              "Send me the reply and the server log.")
+              "Check the reply above and the server log.")
         sys.exit(2)
     pids = server_pids()
     print(f"Server is running in the background (pids {pids or 'unknown'}); log: {rec['log'] or 'see earlier session'}. "

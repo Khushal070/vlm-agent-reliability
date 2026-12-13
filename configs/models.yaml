@@ -2,11 +2,11 @@
 
 qwen:
   tag: qwen25vl7b-awq                            # short name used in episode ids and file names
-  model_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ      # [P] proposal's 4-bit plan; official Qwen AWQ release; the ONLY Qwen checkpoint in the study (D-20)
+  model_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ      # [P] proposal's 4-bit plan; official Qwen AWQ release; the only Qwen checkpoint in the study (D-20)
   revision: 536a35794df8831aa814970ee8f89eff577e7718  # [M] Hub commit the pilot and smoke ran on (results/pilot/run_meta_qwen25vl7b-awq.json,
                                                  #     model_revision_sha). Pinned for vLLM (--revision, --tokenizer-revision) and the
-                                                 #     HF fallback, so a later Hub push cannot change the weights between M2 and the full grid (D-31)
-  engine: vllm                                   # [M] serving lock (results/serving_lock_qwen25vl7b-awq.json), part of the M2 freeze (D-31)
+                                                 #     HF fallback, so a later Hub push cannot change the weights within the full grid (D-31)
+  engine: vllm                                   # [M] serving lock (results/serving_lock_qwen25vl7b-awq.json), part of the main config freeze (D-31)
   engine_version: 0.34.0                         # [M] same lock; requirements-gpu.txt pins it
   base_url: http://localhost:8000/v1             # local OpenAI-compatible server on the Colab VM
   api_key_env: null                              # local server needs no key
@@ -14,10 +14,10 @@ qwen:
   startup_timeout_s: 1800        # [A] model download + load + profiling on a T4; the start script gives up after this
   port: 8000
   max_model_len: 32768           # [L]+[M] Qwen2.5-VL native context (model card: config set for up to 32,768 tokens). Raised
-                                 #     from 16,384 on Dec 5: the exact worst case (results/checks/context_budget.csv) reaches
-                                 #     17,454 for industrial C and 29,947 for D with the Phase-1b OWLv2 output. The measured
-                                 #     KV pool (93,184 tokens, Phase-1b server log) holds 2.84 such requests. Prompts and
-                                 #     replies are unchanged; only admission changes (D-21)
+                                 #     from 16,384: the exact worst case (results/checks/context_budget.csv) reaches 17,454
+                                 #     for industrial C and 29,947 for D with the uncalibrated OWLv2 output (threshold 0.1,
+                                 #     no NMS). The measured KV pool (93,184 tokens, smoke-test server log) holds 2.84 such
+                                 #     requests. Prompts and replies are unchanged; only admission changes (D-21)
   vllm:
     dtype: float16                 # [L] T4 (compute capability 7.5) has no bf16, and vLLM's AWQ kernels run in fp16 only (D-20)
     gpu_memory_utilization: 0.90   # [L] vLLM default
@@ -40,8 +40,8 @@ openrouter:                        # second model family (D-36a, D-40). Run only
     order: [deepinfra/fp8]         #     allow_fallbacks false keeps every request on it. require_parameters routes only
     allow_fallbacks: false         #     to an endpoint that accepts every request field (temperature, seed, stop,
     require_parameters: true       #     max_tokens, repetition_penalty). D-36a
-  quantization: fp8                # [L] endpoint list, Dec 12 (checked again by `openrouter check-model`)
-  price_usd_per_m:                 # [L] deepinfra/fp8 standard tier, Dec 12. Used only to reserve worst-case cost before a
+  quantization: fp8                # [L] OpenRouter endpoint list (checked again by `openrouter check-model`, D-40)
+  price_usd_per_m:                 # [L] deepinfra/fp8 standard-tier price. Used only to reserve worst-case cost before a
     prompt: 0.075                  #     request; the spend counted against the cap is OpenRouter's own usage.cost per
     completion: 0.20               #     response. check-model refuses to run if the live price differs (D-40)
   spend_cap_usd: 4.50              # [U] hard cap in code over every OpenRouter request of the study (D-40)

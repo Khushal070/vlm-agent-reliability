@@ -353,7 +353,7 @@ def report_parse_check(rows: list[dict], max_rate: float) -> bool:
         print(f"  parse check {r['domain']}: {r['parse_failures']}/{r['n_images']} failures "
               f"({r['parse_failure_rate']:.1%}) -> {'FAIL' if r in bad else 'PASS'} (limit < {max_rate:.0%})")
     if bad:
-        print("PARSE CHECK FAILED. Do not run the grid. Send me results/pilot/ so I can read the replies.")
+        print("PARSE CHECK FAILED. Do not run the grid. Read the unparsed replies in results/pilot/ first.")
     return not bad
 
 
