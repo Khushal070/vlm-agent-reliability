@@ -1,0 +1,42 @@
+{
+ "what": "images per request in every logged Mistral episode, rebuilt from the logged messages (D-42)",
+ "summary": {
+  "baseline": {
+   "file": "results/openrouter/baseline/episodes_mistral-small-3.2.jsonl",
+   "sha256": "4cbbba072aafad2134f91e04fa06add97219ee0e199fd03d374566fd6eba56c5",
+   "episodes": 166,
+   "requests": 166,
+   "max_images_in_any_request": 1,
+   "requests_by_image_count": {
+    "1": 166
+   },
+   "episodes_by_max_images": {
+    "1": 166
+   },
+   "requests_over_5": 0
+  },
+  "full": {
+   "file": "results/openrouter/full/episodes_mistral-small-3.2.jsonl",
+   "sha256": "bd17ec39cf148b947e025913b6a48d4c0ba42598548ae6aac5b6c3e2fd2b14d9",
+   "episodes": 2636,
+   "requests": 4275,
+   "max_images_in_any_request": 5,
+   "requests_by_image_count": {
+    "1": 3634,
+    "2": 384,
+    "3": 129,
+    "4": 102,
+    "5": 26
+   },
+   "episodes_by_max_images": {
+    "1": 2333,
+    "2": 176,
+    "3": 50,
+    "4": 60,
+    "5": 17
+   },
+   "requests_over_5": 0
+  }
+ },
+ "problems": []
+}

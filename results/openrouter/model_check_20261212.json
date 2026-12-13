@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-12T21:15:03-0500",
+ "checked_at": "2026-12-12T21:37:55-0500",
  "model_id": "mistralai/mistral-small-3.2-24b-instruct",
  "canonical_slug": "mistralai/mistral-small-3.2-24b-instruct-2506",
  "endpoint": "deepinfra/fp8",
