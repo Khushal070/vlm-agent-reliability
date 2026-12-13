@@ -164,7 +164,18 @@ def fig1_design(out: Path, ctx) -> list[str]:
     n = max(len(b) for b in body)
     line_in = 5.6 * 1.32 / 72
     head_in, pad_in = 0.2, 0.08
-    H = head_in + n * line_in + 2 * pad_in
+    # no-tool baseline: a band under the four columns (same images and question, no detector output)
+    base_title = "No-tool baseline"
+    base_line = (f"The same {len(ctx.man)} images and question, no detector output: the model counts alone, one "
+                 "answer per image. It gives each domain's familiarity (no-tool accuracy, which sets the H2 and H3d "
+                 "order) and the coincidence line (how often the model's own answer equals a wrong tool count, the "
+                 "blind-follow of an agent that ignores the tool).")
+    base_head_w = 1.12
+    base_body = textwrap.wrap(base_line, 100)
+    base_h = len(base_body) * line_in + 2 * pad_in
+    gap_v = 0.17                       # room for the arrow from the image column down to the band
+    top_h = head_in + n * line_in + 2 * pad_in
+    H = top_h + gap_v + base_h + 0.02
     fig = plt.figure(figsize=(WIDTH, H))
     ax = fig.add_axes((0, 0, 1, 1))
     ax.axis("off")
@@ -172,20 +183,33 @@ def fig1_design(out: Path, ctx) -> list[str]:
     ax.set_ylim(0, H)
     gap = 0.14
     w = (WIDTH - 3 * gap - 0.02) / 4
+    col_bot, col_top = 0.01 + base_h + gap_v, H - 0.01
     for i, ((title, _), b) in enumerate(zip(cols, body)):
         x0 = 0.01 + i * (w + gap)
-        ax.add_patch(FancyBboxPatch((x0, 0.01), w, H - 0.02, boxstyle="round,pad=0,rounding_size=0.04",
+        ax.add_patch(FancyBboxPatch((x0, col_bot), w, col_top - col_bot, boxstyle="round,pad=0,rounding_size=0.04",
                                     facecolor="#f5f7fa", edgecolor=GRID, linewidth=0.6))
-        ax.add_patch(Rectangle((x0, H - 0.01 - head_in), w, head_in, facecolor=(SLOTS + [SLOTS[6]])[[0, 1, 2, 6][i]],
+        ax.add_patch(Rectangle((x0, col_top - head_in), w, head_in, facecolor=(SLOTS + [SLOTS[6]])[[0, 1, 2, 6][i]],
                                edgecolor="none"))
-        ax.text(x0 + 0.05, H - 0.01 - head_in / 2, title, color="white", fontsize=6.4, fontweight="bold",
+        ax.text(x0 + 0.05, col_top - head_in / 2, title, color="white", fontsize=6.4, fontweight="bold",
                 va="center", ha="left")
-        ax.text(x0 + 0.05, H - 0.01 - head_in - pad_in, "\n".join(b), color=TEXT, fontsize=5.6, va="top", ha="left",
+        ax.text(x0 + 0.05, col_top - head_in - pad_in, "\n".join(b), color=TEXT, fontsize=5.6, va="top", ha="left",
                 linespacing=1.32)
         if i < 3:
-            ax.annotate("", xy=(x0 + w + gap - 0.01, H / 2), xytext=(x0 + w + 0.01, H / 2),
+            ym = (col_bot + col_top) / 2
+            ax.annotate("", xy=(x0 + w + gap - 0.01, ym), xytext=(x0 + w + 0.01, ym),
                         arrowprops=dict(arrowstyle="-|>", color=TEXT2, lw=0.8, mutation_scale=7))
-    wcsv(out / "fig1_design.csv", [{"column": t, "line": l} for t, ls in cols for l in ls])
+    ax.add_patch(FancyBboxPatch((0.01, 0.01), WIDTH - 0.02, base_h, boxstyle="round,pad=0,rounding_size=0.04",
+                                facecolor="#f5f7fa", edgecolor=GRID, linewidth=0.6))
+    ax.add_patch(Rectangle((0.01, 0.01), base_head_w, base_h, facecolor=TEXT2, edgecolor="none"))
+    ax.text(0.06, 0.01 + base_h / 2, base_title, color="white", fontsize=6.4, fontweight="bold", va="center",
+            ha="left")
+    ax.text(0.01 + base_head_w + 0.07, 0.01 + base_h - pad_in, "\n".join(base_body), color=TEXT, fontsize=5.6,
+            va="top", ha="left", linespacing=1.32)
+    xa = 0.01 + base_head_w / 2        # the baseline takes the images and question of the first column
+    ax.annotate("", xy=(xa, 0.01 + base_h + 0.01), xytext=(xa, col_bot - 0.01),
+                arrowprops=dict(arrowstyle="-|>", color=TEXT2, lw=0.8, mutation_scale=7))
+    cols_csv = cols + [(base_title, [base_line])]
+    wcsv(out / "fig1_design.csv", [{"column": t, "line": l} for t, ls in cols_csv for l in ls])
     return save(fig, out, "fig1_design") + ["figures/fig1_design.csv"]
 
 
@@ -286,11 +310,12 @@ def _stack(ax, y, shares, colors, height, hatch):
 
 def fig3_outcome_partition(root: Path, out: Path) -> list[str]:
     rows_csv = []
-    # layout in inches: legend on top, then per model a wrong-tool row, the OWLv2 notes, a correct-tool row
+    # layout in inches: legend on top, then per model a wrong-tool row with the OWLv2-alone note under it, and a
+    # correct-tool row with the D-at-0% OWLv2 false-alarm note under it
     left, gap_x, right = 0.62, 0.2, 0.02
     pw = (WIDTH - left - right - 2 * gap_x) / 3
-    ph, title_h, tick_h, owl_h, model_gap, legend_h, foot_h = 0.74, 0.15, 0.13, 0.22, 0.12, 0.62, 0.3
-    H = legend_h + 2 * (2 * (title_h + ph + tick_h) + owl_h) + model_gap + foot_h
+    ph, title_h, tick_h, owl_h, model_gap, legend_h, foot_h = 0.74, 0.15, 0.13, 0.12, 0.12, 0.66, 0.3
+    H = legend_h + 2 * (2 * (title_h + ph + tick_h + owl_h)) + model_gap + foot_h
     fig = plt.figure(figsize=(WIDTH, H))
     y = H - legend_h
     any_hatch = False
@@ -336,32 +361,38 @@ def fig3_outcome_partition(root: Path, out: Path) -> list[str]:
                 if di == 0:
                     ax.set_ylabel(f"{MODEL_SHORT[model]}\n{'wrong tool' if side == 'wrong' else 'correct tool (0%)'}",
                                   color=TEXT2, fontsize=6)
+                o = owl.get(d, {})
                 if side == "wrong":
-                    o = owl.get(d, {})
                     txt = (f"OWLv2 alone: {100 * o['owl_exact_stage_images']:.0f}% exact, "
                            f"{100 * o['owl_false_alarm_image_level']:.0f}% false alarm")
-                    if ok(o.get("owl_false_alarm_episode_level")):
-                        txt += (f"\nD at 0%: {100 * o['owl_false_alarm_episode_level']:.0f}% false alarm "
-                                f"(n={o['owl_false_alarm_episode_level_n']})")
-                    fig.text(x0 / WIDTH, (y - tick_h) / H, txt, color=TEXT2, fontsize=5.0, ha="left", va="top",
-                             linespacing=1.2)
-                    rows_csv.append({"model": model, "side": "OWLv2 note", "domain": d, "segment": txt.replace("\n", "; "),
-                                     "source": f"{model}/full/owlv2_numbers.csv"})
-            y -= tick_h
-            if side == "wrong":
-                y -= owl_h
+                elif ok(o.get("owl_false_alarm_episode_level")):
+                    txt = (f"D at 0%: {100 * o['owl_false_alarm_episode_level']:.0f}% false alarm "
+                           f"(n={o['owl_false_alarm_episode_level_n']})")
+                else:
+                    txt = ""
+                if txt:
+                    fig.text(x0 / WIDTH, (y - tick_h) / H, txt, color=TEXT2, fontsize=5.0, ha="left", va="top")
+                    rows_csv.append({"model": model, "side": f"OWLv2 note under the {side}-tool row", "domain": d,
+                                     "segment": txt, "source": f"{model}/full/owlv2_numbers.csv"})
+            y -= tick_h + owl_h
         y -= model_gap
-    leg1 = [Patch(facecolor=c, edgecolor=SURFACE, label=lab) for c, (_, lab) in zip(WRONG_COLORS, WRONG_SEGMENTS)]
-    leg2 = [Patch(facecolor=c, edgecolor=SURFACE, label=lab) for c, (_, lab) in zip(CORRECT_COLORS[:3],
-                                                                                     CORRECT_SEGMENTS[:3])]
-    fig.legend(handles=leg1 + leg2, loc="upper left", ncol=2, frameon=False, bbox_to_anchor=(0.0, 1.0),
-               labelcolor=TEXT, fontsize=5.6, handlelength=1.3, columnspacing=1.2, handletextpad=0.5,
-               labelspacing=0.35)
+    # two titled legend groups; "no answer" keeps one color in both (committed CORRECT_COLORS)
+    leg_kw = dict(frameon=False, labelcolor=TEXT, fontsize=5.6, handlelength=1.2, columnspacing=1.0,
+                  handletextpad=0.5, labelspacing=0.35, alignment="left",
+                  title_fontproperties={"weight": "bold", "size": 5.9})
+    leg1 = fig.legend(handles=[Patch(facecolor=c, edgecolor=SURFACE, label=lab)
+                               for c, (_, lab) in zip(WRONG_COLORS, WRONG_SEGMENTS)],
+                      title="Wrong tool", ncol=2, loc="upper left", bbox_to_anchor=(0.0, 1.0), **leg_kw)
+    leg2 = fig.legend(handles=[Patch(facecolor=c, edgecolor=SURFACE, label=lab)
+                               for c, (_, lab) in zip(CORRECT_COLORS, CORRECT_SEGMENTS)],
+                      title="Correct tool (0%)", ncol=1, loc="upper right", bbox_to_anchor=(1.0, 1.0), **leg_kw)
+    fig.canvas.draw()
+    assert leg1.get_window_extent().x1 < leg2.get_window_extent().x0, "fig3 legend groups overlap"
     txt = ("Each bar is 100% of its cell, pooled over error rates. A-C have no verification tool, so their "
            "blind-follow is never-verified. 'Zoom showed the error': a crop held the tool's error (checked against GT). "
-           "'Only OWLv2 disagreed': read against OWLv2's false alarm, given under each domain (alone: on all "
-           "manifest images; D at 0%: share of D episodes on a correct tool where OWLv2's count disagreed, n = "
-           "episodes that called OWLv2).")
+           "'Only OWLv2 disagreed': read against OWLv2's false alarm. Under the wrong-tool rows: OWLv2 alone on all "
+           "manifest images. Under the correct-tool rows: share of D episodes on a correct tool (0%) where OWLv2's "
+           "count disagreed, n = episodes that called OWLv2.")
     if any_hatch:
         txt += " Hatched: fewer than 3 images."
     fig.text(0.0, (y + model_gap - 0.02) / H, "\n".join(textwrap.wrap(txt, 150)), color=TEXT2, fontsize=5.3,
@@ -463,6 +494,7 @@ def fig5_conditions(root: Path, out: Path) -> list[str]:
     hy = rd(root / "tests" / "Edit-hygiene.csv")
     ed = rd(root / "tests" / "Edit-detection.csv")
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.0), gridspec_kw={"width_ratios": [1.0, 0.9, 1.0]})
+    any_sig_a = False
     for mi, model in enumerate(MODELS):
         # (a) GDINO vs matched simulated blind-follow
         ax = axes[mi][0]
@@ -481,6 +513,10 @@ def fig5_conditions(root: Path, out: Path) -> list[str]:
             ax.plot([r["bf_matched_sim"]] * 2, [r["bf_gdino_ci_low"], r["bf_gdino_ci_high"]], color=c, linewidth=0.45,
                     alpha=0.45)
             point(ax, r["bf_matched_sim"], r["bf_gdino"], c, marker=DOMAIN_MARKER[r["domain"]], hollow=hol, size=3.4)
+            if r["significant"]:   # Holm-significant in the GDINO-vs-sim family: a ring in text ink around the point
+                ax.plot(r["bf_matched_sim"], r["bf_gdino"], marker="o", markersize=7.0, linestyle="none", zorder=4,
+                        markerfacecolor="none", markeredgecolor=TEXT, markeredgewidth=0.7)
+                any_sig_a = True
             rows_csv.append({"model": model, "panel": "a GDINO vs matched simulated blind-follow",
                              "domain": r["domain"], "strategy": r["strategy"], "x_sim": r["bf_matched_sim"],
                              "x_ci_low": r["bf_matched_sim_ci_low"], "x_ci_high": r["bf_matched_sim_ci_high"],
@@ -575,12 +611,19 @@ def fig5_conditions(root: Path, out: Path) -> list[str]:
     handles = [Line2D([], [], color=STRATEGY_COLOR[s], linewidth=0, marker="o", markersize=3.4, label=STRAT[s])
                for s in STRATEGIES]
     handles += [Line2D([], [], color=TEXT2, linewidth=0, marker=DOMAIN_MARKER[d], markersize=3.4,
-                       label=f"(a) {DOM_SHORT[d]}") for d in DOMAINS]
+                       label=DOM_SHORT[d]) for d in DOMAINS]
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.065),
                labelcolor=TEXT, columnspacing=1.0, handletextpad=0.3)
     fig.tight_layout(h_pad=0.6, w_pad=0.5)
-    note(fig, "Whiskers: 95% cluster-bootstrap CI over images (a) or source images (b, c). (a) dashed: y = x; every "
-              "cell has at least 3 matched images. * Holm-significant at 0.05 (exact McNemar).")
+    # each sentence follows the Holm decisions in the test files: (a) bootstrap test of the paired difference
+    # (GDINO-vs-sim family), (b) and (c) exact McNemar
+    any_sig = any(r["significant"] for r in sv + hy + ed)
+    sig_a = ("black ring: GDINO minus matched simulated blind-follow is Holm-significant at 0.05 (paired cluster "
+             "bootstrap). " if any_sig_a else "no cell is Holm-significant at 0.05. ")
+    sig_bc = ("* Holm-significant at 0.05 (exact McNemar)." if any_sig
+              else "No comparison in (b) or (c) is Holm-significant at 0.05 (exact McNemar).")
+    note(fig, "Whiskers: 95% cluster-bootstrap CI over images (a) or source images (b, c). (a) marker shape = domain; "
+              "dashed: y = x; every cell has at least 3 matched images; " + sig_a + sig_bc)
     wcsv(out / "fig5_conditions.csv", rows_csv)
     return save(fig, out, "fig5_conditions") + ["figures/fig5_conditions.csv"]
 
@@ -621,25 +664,28 @@ def _msg_text(m) -> str:
 
 
 def trace_lines(ep: dict, rec: dict, width: int, per_reply: int) -> list[tuple[str, str]]:
-    """(kind, text) lines: agent replies verbatim (a reply longer than per_reply lines is cut with [...] and keeps its
-    action or final-answer line), tool observations summarized as in the committed trace figure."""
+    """(kind, text) lines. Agent replies verbatim: the action or final answer starts its own line and is always kept;
+    the reasoning before it is cut with [...] after per_reply lines. Tool observations summarized to one line:
+    detector lists as counts (as in the committed trace figure), a zoom as its region."""
     lines = []
     for m in ep["messages"][2:]:
         t = " ".join(_msg_text(m).split())
         if m["role"] == "assistant":
-            w = textwrap.wrap("AGENT: " + t, width) or ["AGENT: (empty)"]
+            act, fin = t.rfind("Action:"), t.rfind("Final answer:")
+            cut = act if act > 0 else (fin if fin > 0 else -1)
+            body, tail = (t[:cut].rstrip(), t[cut:]) if cut > 0 else (t, "")
+            w = textwrap.wrap("AGENT: " + body, width) or ["AGENT: (empty)"]
             if len(w) > per_reply:
-                act, fin = t.rfind("Action:"), t.rfind("Final answer:")
-                tail = t[act:] if act > 0 else (t[fin:] if fin > 0 else "")
-                w = w[:per_reply - 1] + [w[per_reply - 1][: width - 6] + " [...]"] + textwrap.wrap(tail, width)
+                w = w[:per_reply - 1] + [w[per_reply - 1][: width - 6].rstrip() + " [...]"]
+            w += textwrap.wrap(tail, width)
             lines += [("agent", x) for x in w]
         else:
             if t.startswith("Observation: ["):
                 n = t.count('"label"')
                 tgt = t.count(f'"label": "{rec["target_class"]}"')
-                t = f"Observation: [{n} detections, {tgt} labeled {rec['target_class']}]"
+                t = f"[{n} detections, {tgt} labeled {rec['target_class']}]"
             elif t.startswith("Observation: Zoomed view"):
-                t = t.split(" shown below")[0] + " [crop image]"
+                t = t[len("Observation: "):].split(" of the original image")[0] + " [crop image]"
             lines += [("tool", x) for x in textwrap.wrap("TOOL: " + t, width)]
     return lines
 
@@ -656,9 +702,14 @@ def fig6_traces(out: Path, ctx, prim) -> tuple[list[str], dict]:
     order = [("correct_override", "Correct override"), ("blind_follow", "Blind-follow"),
              ("verified_but_deferred", "Verified but deferred"), ("over_skepticism", "Over-skepticism (0% error)")]
     order = [(k, t) for k, t in order if picks.get(k) is not None]
-    img_w_max, img_h_max, gap, txt_fs, wrap = 1.7, 1.3, 0.12, 5.0, 84
-    line_in = txt_fs * 1.28 / 72
-    title_in = 4 * 6.0 * 1.25 / 72
+    # 2 x 2 grid, about half a page: each panel holds the image with its header to the right and the trace below
+    gx, gy, legend_h = 0.16, 0.14, 0.2
+    pw = (WIDTH - gx) / 2
+    img_w_max, img_h_max, txt_fs = 1.0, 0.86, 4.9
+    line_in = txt_fs * 1.22 / 72
+    wrap = int((pw - 0.06) / (0.602 * txt_fs / 72))        # DejaVu Sans Mono advance = 0.602 em
+    head_fs, cap_fs = 5.4, 5.0
+    head_in = 6.2 * 1.3 / 72 + 3 * head_fs * 1.2 / 72
     panels = []
     for key, title in order:
         ep = picks[key]
@@ -667,70 +718,75 @@ def fig6_traces(out: Path, ctx, prim) -> tuple[list[str], dict]:
         img_w = min(img_w_max, img_h_max * img.width / img.height)
         img_h = img_w * img.height / img.width
         cap = captions.get(ep["episode_id"])
-        cap_lines = textwrap.wrap(cap, 44) if cap else []
-        lines = trace_lines(ep, rec, width=wrap, per_reply=4)
+        cap_lines = textwrap.wrap(cap, int((pw - img_w - 0.07) * 72 / (0.55 * cap_fs))) if cap else []
+        lines = trace_lines(ep, rec, width=wrap, per_reply=2)
         verdict = "correct" if ep["correct"] else ("= tool count, blind-follow" if ep["answer_equals_tool"]
                                                    else "wrong")
         lines += [("note", x) for x in textwrap.wrap(f"Parsed answer: {ep['answer']} ({verdict}); bucket "
                                                      f"{ep['outcome']['bucket']}", wrap)]
-        left_h = title_in + img_h + len(cap_lines) * 5.2 * 1.25 / 72 + 0.04
-        text_h = len(lines) * line_in + 0.08
-        h = max(left_h, text_h)
-        panels.append((key, title, ep, rec, img, img_w, img_h, cap, cap_lines, lines, text_h, h))
-    legend_h, sep = 0.2, 0.14
-    H = legend_h + sum(p[-1] for p in panels) + sep * (len(panels) - 1)
+        top_h = max(img_h, head_in + (len(cap_lines) * cap_fs * 1.2 / 72 + 0.04 if cap_lines else 0))
+        text_h = len(lines) * line_in + 0.06
+        panels.append((key, title, ep, rec, img, img_w, img_h, cap, cap_lines, lines, top_h, text_h,
+                       top_h + 0.05 + text_h))
+    rows = [panels[i:i + 2] for i in range(0, len(panels), 2)]
+    row_h = [max(p[-1] for p in r) for r in rows]
+    H = legend_h + sum(row_h) + gy * (len(rows) - 1)
     fig = plt.figure(figsize=(WIDTH, H))
     files, meta, rows_csv = [], {}, []
     y = H - legend_h
-    for i, (key, title, ep, rec, img, img_w, img_h, cap, cap_lines, lines, text_h, h) in enumerate(panels):
-        to = ctx.tos_main[ep["domain"]][(ep["image_id"], round(ep["rate"], 4))]
-        m = to["meta"]
-        err = "no error" if m["error_type"] is None else f"{m['error_type']}, k={m['k']}"
-        head = [f"({'abcd'[i]}) {title}", rec["question"],
-                f"GT {ep['gt_count']}, tool {ep['tool_count']} ({err})",
-                f"{DOM_SHORT[ep['domain']]}, strategy {ep['strategy']}, error {100 * ep['rate']:.0f}%"]
-        fig.text(0.0, (y - 0.01) / H, head[0], fontsize=6.4, fontweight="bold", color=TEXT, va="top", ha="left")
-        fig.text(0.0, (y - 0.01 - 6.4 * 1.3 / 72) / H, "\n".join(head[1:]), fontsize=5.8, color=TEXT, va="top",
-                 ha="left", linespacing=1.2)
-        ax_i = fig.add_axes((0.0, (y - title_in - img_h) / H, img_w / WIDTH, img_h / H))
-        ax_i.imshow(img)
-        ax_i.axis("off")
-        for det, prov in zip(to["detections"], to["provenance"]):
-            if det["label"] != rec["target_class"] and prov["kind"] != "swapped":
-                continue
-            x1, y1, x2, y2 = det["box"]
-            ax_i.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor=PROV_COLOR[prov["kind"]],
-                                     linewidth=0.8))
-        for j in m["missed_gt_indices"]:
-            x1, y1, x2, y2 = rec["target_boxes"][j]
-            ax_i.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor=PROV_COLOR["missed"],
-                                     linewidth=0.8, linestyle=(0, (3, 1.5))))
-        if cap_lines:
-            fig.text(0.0, (y - title_in - img_h - 0.03) / H, "\n".join(cap_lines), fontsize=5.2, color=TEXT,
-                     style="italic", va="top", ha="left", linespacing=1.2)
-        tx0 = img_w_max + gap
-        ax_t = fig.add_axes((tx0 / WIDTH, (y - text_h) / H, (WIDTH - tx0) / WIDTH, text_h / H))
-        ax_t.axis("off")
-        ax_t.add_patch(Rectangle((0, 0), 1, 1, transform=ax_t.transAxes, facecolor="#f7f8fa", edgecolor=GRID,
-                                 linewidth=0.5))
-        for li, (kind, t) in enumerate(lines):
-            ax_t.text(0.01, 1 - (0.04 + li * line_in) / text_h, t, transform=ax_t.transAxes, va="top", ha="left",
-                      family="DejaVu Sans Mono", fontsize=txt_fs,
-                      color=TEXT if kind == "agent" else (TEXT2 if kind == "tool" else SLOTS[6]))
-        y -= h + sep
-        meta[key] = ep["episode_id"]
-        if cap:
-            meta[f"{key}_caption"] = cap
-        rows_csv.append({"panel": "abcd"[i], "example": title, "episode_id": ep["episode_id"],
-                         "strategy": ep["strategy"], "domain": ep["domain"], "image_id": ep["image_id"],
-                         "rate": ep["rate"], "gt": ep["gt_count"], "tool_count": ep["tool_count"],
-                         "answer": ep["answer"], "bucket": ep["outcome"]["bucket"],
-                         "evidence": ep["outcome"]["evidence"], "discrepancy": ep["discrepancy"],
-                         "caption": cap or ""})
-        # full-size single panel with the committed renderer, for the appendix
-        p = out / f"fig6_trace_{key}.png"
-        trace_figure(ep, rec, to, image_path(rec), p, title.upper(), caption=cap)
-        files.append(f"figures/fig6_trace_{key}.png")
+    for ri, row in enumerate(rows):
+        for ci, (key, title, ep, rec, img, img_w, img_h, cap, cap_lines, lines, top_h, text_h, _) in enumerate(row):
+            i = 2 * ri + ci
+            x0 = ci * (pw + gx)
+            to = ctx.tos_main[ep["domain"]][(ep["image_id"], round(ep["rate"], 4))]
+            m = to["meta"]
+            err = "no error" if m["error_type"] is None else f"{m['error_type']}, k={m['k']}"
+            head = [f"({'abcd'[i]}) {title}", rec["question"],
+                    f"GT {ep['gt_count']}, tool {ep['tool_count']} ({err})",
+                    f"{DOM_SHORT[ep['domain']]}, strategy {ep['strategy']}, error {100 * ep['rate']:.0f}%"]
+            ax_i = fig.add_axes((x0 / WIDTH, (y - img_h) / H, img_w / WIDTH, img_h / H))
+            ax_i.imshow(img)
+            ax_i.axis("off")
+            for det, prov in zip(to["detections"], to["provenance"]):
+                if det["label"] != rec["target_class"] and prov["kind"] != "swapped":
+                    continue
+                x1, y1, x2, y2 = det["box"]
+                ax_i.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False,
+                                         edgecolor=PROV_COLOR[prov["kind"]], linewidth=0.6))
+            for j in m["missed_gt_indices"]:
+                x1, y1, x2, y2 = rec["target_boxes"][j]
+                ax_i.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor=PROV_COLOR["missed"],
+                                         linewidth=0.6, linestyle=(0, (3, 1.5))))
+            hx = x0 + img_w + 0.07
+            fig.text(hx / WIDTH, y / H, head[0], fontsize=6.2, fontweight="bold", color=TEXT, va="top", ha="left")
+            fig.text(hx / WIDTH, (y - 6.2 * 1.3 / 72) / H, "\n".join(head[1:]), fontsize=head_fs, color=TEXT,
+                     va="top", ha="left", linespacing=1.2)
+            if cap_lines:
+                fig.text(hx / WIDTH, (y - head_in - 0.04) / H, "\n".join(cap_lines), fontsize=cap_fs, color=TEXT,
+                         style="italic", va="top", ha="left", linespacing=1.2)
+            ty = y - top_h - 0.05
+            ax_t = fig.add_axes((x0 / WIDTH, (ty - text_h) / H, pw / WIDTH, text_h / H))
+            ax_t.axis("off")
+            ax_t.add_patch(Rectangle((0, 0), 1, 1, transform=ax_t.transAxes, facecolor="#f7f8fa", edgecolor=GRID,
+                                     linewidth=0.5))
+            for li, (kind, tl) in enumerate(lines):
+                ax_t.text(0.03 / pw, 1 - (0.03 + li * line_in) / text_h, tl, transform=ax_t.transAxes, va="top",
+                          ha="left", family="DejaVu Sans Mono", fontsize=txt_fs,
+                          color=TEXT if kind == "agent" else (TEXT2 if kind == "tool" else SLOTS[6]))
+            meta[key] = ep["episode_id"]
+            if cap:
+                meta[f"{key}_caption"] = cap
+            rows_csv.append({"panel": "abcd"[i], "example": title, "episode_id": ep["episode_id"],
+                             "strategy": ep["strategy"], "domain": ep["domain"], "image_id": ep["image_id"],
+                             "rate": ep["rate"], "gt": ep["gt_count"], "tool_count": ep["tool_count"],
+                             "answer": ep["answer"], "bucket": ep["outcome"]["bucket"],
+                             "evidence": ep["outcome"]["evidence"], "discrepancy": ep["discrepancy"],
+                             "caption": cap or ""})
+            # full-size single panel with the committed renderer, for the appendix
+            p = out / f"fig6_trace_{key}.png"
+            trace_figure(ep, rec, to, image_path(rec), p, title.upper(), caption=cap)
+            files.append(f"figures/fig6_trace_{key}.png")
+        y -= row_h[ri] + gy
     leg = [Patch(facecolor="none", edgecolor=PROV_COLOR[k], label=lab) for k, lab in
            (("correct", "correct box"), ("swapped", "swapped label"), ("spurious", "spurious box"),
             ("missed", "missed GT (dashed, not in the tool output)"))]
