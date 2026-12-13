@@ -229,7 +229,6 @@ CLAUDE.md
 /data/
 # --- project additions ---
 .venv/
-results/detector_cache/
 results/*.log
 results/profiling/*.png
 hf_cache/
