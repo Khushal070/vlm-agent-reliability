@@ -141,7 +141,7 @@ def test_planned_episode_counts():
 
 
 def test_server_launch_is_detached_from_the_notebook_terminal(tmp_path, monkeypatch):
-    """Phase-1 bug: the server inherited the cell's stdin (a pty), so the Colab cell never returned (D-27)."""
+    """Regression: the server inherited the cell's stdin (a pty), so the Colab cell never returned (D-27)."""
     import subprocess
 
     from vlmtrust.serve import start
@@ -168,7 +168,7 @@ def test_resume_guard_refuses_mixed_inputs():
     with pytest.raises(SystemExit, match="prompts_sha"):
         check_resume({"inputs": {**fp, "prompts_sha": "old"}}, fp, 10, "pilot")
     with pytest.raises(SystemExit, match="no fingerprint stored"):
-        check_resume({}, fp, 90, "pilot")                             # Phase-1 episodes predate the fingerprint
+        check_resume({}, fp, 90, "pilot")                             # episodes logged before the input fingerprint existed
 
 
 def test_archive_stale_resumes_matching_and_archives_changed(tmp_path, monkeypatch):

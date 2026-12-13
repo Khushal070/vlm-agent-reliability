@@ -1,4 +1,4 @@
-"""Small layout helpers for the M2 poster and slides (python-pptx).
+"""Small layout helpers for the poster and slides (python-pptx).
 
 Text is measured with the real Calibri font files (PIL), wrapped greedily the way PowerPoint wraps, so blocks can be
 stacked by measured height instead of guessed sizes. Everything is drawn as native, editable PowerPoint shapes.

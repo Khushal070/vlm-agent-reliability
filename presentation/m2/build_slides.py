@@ -1,6 +1,6 @@
-"""M2 video slides: 6 slides, 16:9 (13.333 x 7.5 in), editable .pptx (python-pptx).
+"""Video slides: 6 slides, 16:9 (13.333 x 7.5 in), editable .pptx (python-pptx).
 
-Style (task_m2_poster.md): white background, the poster's purple only in the header bar and accents, Calibri only,
+Style (course video guidelines): white background, the poster's purple only in the header bar and accents, Calibri only,
 titles 32-40 pt, body 20-24 pt, at most 3-4 short lines per slide, slide numbers bottom right, no gradients, shadows,
 animations, emojis or clip art. Figures are the poster's figures (figures_m2.py) at slide size. Numbers come from
 m2_numbers.load(); each slide's speaker notes hold that slide's part of video_script.md.

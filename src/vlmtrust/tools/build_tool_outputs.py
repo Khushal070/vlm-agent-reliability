@@ -93,7 +93,7 @@ def choose_swap_label(confusions: dict[str, dict], min_support: int, fallback: s
 
 
 def measured_swap_labels(domain: str, cfg: dict, limit=None) -> dict[str, dict]:
-    """Confusion = a box of the SERVED OWLv2 output (class-wise NMS + the domain's frozen threshold, D-29; the same list
+    """Confusion = a box of the served OWLv2 output (class-wise NMS + the domain's frozen threshold, D-29; the same list
     the agent gets) with IoU >= 0.5 to a GT target box and another class's label. Support is counted in distinct
     images, the sampling unit of the whole study (D-17). Config override wins (single-class aerial). D-09b."""
     from vlmtrust.detectors.owl import owl_serve_params, serve_owlv2

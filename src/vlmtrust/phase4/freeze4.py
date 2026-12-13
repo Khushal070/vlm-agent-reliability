@@ -1,12 +1,12 @@
-"""Stage freezes for the Phase 4 conditions (D-38). The M2 freeze (configs/frozen_m2.json) stays untouched.
+"""Stage freezes for the added conditions (D-38). The main freeze (configs/frozen_m2.json) stays untouched.
 
     python -m vlmtrust.phase4.freeze4 --stage gdino --write       # laptop, after building GDINO tool outputs
     python -m vlmtrust.phase4.freeze4 --stage gdino --check       # Colab, before the stage runs
     python -m vlmtrust.phase4.freeze4 --stage diffusion --write   # laptop, after the hand-check (apply + build-tools)
     python -m vlmtrust.phase4.freeze4 --stage diffusion --check
-    python -m vlmtrust.phase4.freeze4 --check-other-model         # second model: every non-model M2 setting unchanged
+    python -m vlmtrust.phase4.freeze4 --check-other-model         # second model: every non-model main-freeze setting unchanged
 
-Each stage fingerprint covers the current M2 fingerprint (so check_freeze must pass first) plus everything the stage
+Each stage fingerprint covers the current main fingerprint (so check_freeze must pass first) plus everything the stage
 adds: GDINO serve rule and tool outputs; diffusion generation settings, plan, hand-check decisions, kept-edit manifests
 (with pixel hashes), their tool outputs, the served OWLv2 on the kept edits, and the edit-detection prompts and code.
 """
@@ -67,7 +67,7 @@ SETTINGS = {"gdino": gdino_settings, "diffusion": diffusion_settings}
 
 
 def check_other_model() -> list[str]:
-    """For the second model: every M2 setting except the model and its serving must equal the frozen one, so the API
+    """For the second model: every main-freeze setting except the model and its serving must equal the frozen one, so the API
     model sees the same prompts, manifests, tool outputs, OWLv2 outputs, decoding and agent rules as Qwen (D-40)."""
     frozen = json.loads(FREEZE_PATH.read_text(encoding="utf-8"))["settings"]
     now = episode_settings()

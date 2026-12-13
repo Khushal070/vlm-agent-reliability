@@ -1,4 +1,4 @@
-"""Start the Qwen server for this session in the background and wait until it answers (Colab or any Linux GPU VM).
+"""Start the Qwen server in the background and wait until it answers (Colab or any Linux GPU VM).
 
     python -m vlmtrust.serve.start                # vLLM (default)
     python -m vlmtrust.serve.start --engine hf    # fallback: same AWQ checkpoint in HF transformers (D-20)
@@ -65,7 +65,7 @@ def launch(cmd: list[str], log_path: Path) -> subprocess.Popen:
 
     stdin must not be inherited: Colab's `!` runs a command on a pseudo-terminal and the cell only finishes when every
     process holding that terminal has closed it. A server that inherits stdin keeps it open forever, so the cell hangs
-    after the self-test (Phase-1 bug). stdout/stderr go to the log file; start_new_session=True puts the server in its
+    after the self-test. stdout/stderr go to the log file; start_new_session=True puts the server in its
     own session, so interrupting the cell does not kill it. Nothing here changes what the server computes.
     """
     with open(log_path, "w", encoding="utf-8") as logf:

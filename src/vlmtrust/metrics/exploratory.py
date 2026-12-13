@@ -1,11 +1,11 @@
-"""Exploratory (post hoc) analyses, added Dec 5 after seeing the M2 data (D-33a, D-34). None is pre-registered: every
+"""Exploratory (post hoc) analyses, defined after seeing the main-grid subset results (D-33a, D-34). None is pre-registered: every
 output file and column carries "exploratory" in its name, and none is used to accept or reject H1-H3. Counts and rates
 only, no weights.
 
 - bf_own_answer_differs   blind-follow restricted to wrong-tool (image, rate) pairs where the model's own no-tool answer
                           differs from the tool count, so answering the tool's number cannot be the model's own count
                           coinciding with it (D-33a, secondary metric).
-- selectivity             P(accept | correct tool) - P(blind-follow | wrong tool) per domain x strategy (user, Dec 5):
+- selectivity             P(accept | correct tool) - P(blind-follow | wrong tool) per domain x strategy (D-34):
                           a hit rate minus a false-alarm rate, as in Youden's J (Youden 1950). 1 = accepts every
                           correct output and copies no wrong one; 0 = no discrimination (always copies, or never does).
                           Reference for an agent that ignores the tool: it "accepts" when its own count is right and

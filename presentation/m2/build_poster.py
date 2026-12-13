@@ -1,9 +1,9 @@
-"""M2 poster, 40 x 27 in landscape, as an editable .pptx (python-pptx).
+"""Poster, 40 x 27 in landscape, as an editable .pptx (python-pptx).
 
 Look: Capstone_Template_3-1.pptx (lavender page #ECE6EE, purple section bars #755882, text #423149, Northeastern
 logos taken from the template). Font sizes follow the course poster guide: title 80 pt, section headings 48 pt,
 body 26 pt, captions 20 pt. Every number comes from m2_numbers.load() (files in results/), and the trace quotes are
-read from the M2 episode log.
+read from the main-grid subset episode log.
 
 Run from the repo root: python presentation/m2/build_poster.py   (then export.py for the PNG)
 """

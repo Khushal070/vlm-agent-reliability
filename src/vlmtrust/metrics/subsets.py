@@ -3,7 +3,7 @@
 Primary H1 x-axis: |tool count - GT| (the episode's discrepancy, = k for the simulated tool). Nominal and realized rate are
 secondary axes. Because k = max(1, round_half_up(rate * n)) (D-08), an image with few targets can get the same k at
 several nominal rates (n = 2 gives k = 1 at 10%, 30% and 50%). For such images the nominal rate is not a graded error
-level, so nominal-rate calibration slopes are ALSO computed on the "graded-k" subset: images whose nonzero rates give
+level, so nominal-rate calibration slopes are also computed on the "graded-k" subset: images whose nonzero rates give
 pairwise distinct k. Both are reported side by side, each with its n_images.
 """
 from __future__ import annotations

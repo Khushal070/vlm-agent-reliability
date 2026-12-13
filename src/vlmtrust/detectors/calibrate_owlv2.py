@@ -5,17 +5,17 @@
 Inputs : manifests/calibration/{domain}.jsonl, results/detector_cache/owlv2_calib_{domain}.jsonl (notebook cell 4c),
          results/detector_cache/owlv2_{domain}.jsonl (manifest images, evaluation only), results/pilot/familiarity.csv
 Outputs: results/owlv2_calibration/
-    sweep_{domain}.csv     every grid threshold on the CALIBRATION images: exact match, MAE, signed error
+    sweep_{domain}.csv     every grid threshold on the calibration images: exact match, MAE, signed error
     chosen.json            frozen threshold per domain, its tie set and the tied interval it came from, grid, n
     before_after.csv       before (doc default 0.1, no NMS) vs after (NMS + chosen threshold), on the calibration images
                            and on the manifest images (evaluation only, never used for choosing), each with n_images
                            and the pilot no-tool VLM accuracy; flag_below_vlm marks an "after" row whose OWLv2 exact
-                           accuracy is below the VLM alone, on either set (the user decides what happens then).
+                           accuracy is below the VLM alone, on either set (the flag is reported, not acted on).
                            "after" rows are also given on the pilot prefix (the same images the VLM's no-tool accuracy
-                           comes from, so the flag compares like with like) and on the M2 prefix (evaluation only)
-Choosing (user rule, Dec 5): grid = 0.01 .. highest target-label score after NMS in the domain's calibration images, step
+                           comes from, so the flag compares like with like) and on the main-grid subset (evaluation only)
+Choosing (D-29): grid = 0.01 .. highest target-label score after NMS in the domain's calibration images, step
 0.01; maximize exact count accuracy; ties -> lower MAE; remaining ties -> the middle of the largest contiguous run of
-tied grid thresholds (user, Dec 5; D-29).
+tied grid thresholds (D-29).
 Manifest images are evaluated only at the chosen and the before setting: there is no manifest sweep to peek at.
 """
 from __future__ import annotations
@@ -76,7 +76,7 @@ def sweep(items: list[dict], thresholds: list[float]) -> list[dict]:
 
 def choose(rows: list[dict]) -> tuple[float, list[float], list[float]]:
     """Max exact accuracy; ties -> lower MAE; remaining ties -> the middle of the largest contiguous tied interval
-    (user rule, Dec 5, D-29). rows = one per grid threshold (sweep output), so "contiguous" = adjacent grid points with
+    (D-29). rows = one per grid threshold (sweep output), so "contiguous" = adjacent grid points with
     no untied grid point between them. Even-length interval -> the upper of the two middle points; two intervals of the
     same length -> the higher one (both: fewer boxes, the user's stated reason; D-29).
     Returns (threshold, tie set, the interval it was taken from)."""
@@ -103,7 +103,7 @@ def small_gt_boxes(rec: dict, min_area: float) -> list:
 
 def ignore_small_recs(recs: list[dict], cfg: dict) -> list[dict]:
     """Aerial option 1 set (D-29): every manifest filter except the small-object rule. The image has 2-20 airplanes
-    (status small_target, i.e. it failed only the small-object rule) AND 2-20 of them at >= min_target_box_area, the
+    (status small_target, i.e. it failed only the small-object rule) and 2-20 of them at >= min_target_box_area, the
     ones that are counted; the smaller ones become ignore regions. 64 of the 287 non-manifest aerial images."""
     lo, hi, min_area = cfg["targets_per_image"]["min"], cfg["targets_per_image"]["max"], cfg["min_target_box_area"]
     return [r for r in recs if r["calib_status"] == "small_target"
@@ -245,7 +245,7 @@ def main() -> None:
                                          and ev["exact"] < pilot[d])
                 table.append(row)
         # like-for-like with the flag's reference: the pilot measured the VLM on the first pilot_images_per_domain
-        # manifest images, so OWLv2 (after) is also reported on exactly those, and on the M2 prefix. Evaluation only.
+        # manifest images, so OWLv2 (after) is also reported on exactly those, and on the main-grid subset. Evaluation only.
         cache = load_cache("owlv2", d)
         for set_name, n_pref in ((f"pilot prefix (first {cfg['pilot_images_per_domain']}, evaluation only)",
                                   cfg["pilot_images_per_domain"]),

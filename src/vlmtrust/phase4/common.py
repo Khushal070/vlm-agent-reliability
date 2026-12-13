@@ -1,4 +1,4 @@
-"""Shared pieces of the Phase 4 stages: episode ids, prompt folder, stage freezes (D-38)."""
+"""Shared pieces of the added conditions: episode ids, prompt folder, stage freezes (D-38)."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ from typing import Callable, Optional
 from vlmtrust.config import CONFIG_DIR, results_dir
 from vlmtrust.run.freeze import canon_sha, diff, text_sha
 
-# New prompts live here, not in configs/prompts/: the M2 freeze hashes every file in configs/prompts/ (D-31), so a new
+# New prompts live here, not in configs/prompts/: the main freeze hashes every file in configs/prompts/ (D-31), so a new
 # file there would change the fingerprint and block the full grid (D-38).
 PROMPT4_DIR = CONFIG_DIR / "prompts_phase4"
 
@@ -19,7 +19,7 @@ def load_prompt4(name: str) -> str:
 
 
 def condition_episode_id(tag: str, strategy: str, image_id: str, condition: str) -> str:
-    """Episode id for a Phase 4 condition: tag|strategy|image|condition. The last field is never a rate, so these ids
+    """Episode id for an added condition: tag|strategy|image|condition. The last field is never a rate, so these ids
     cannot collide with main-grid ids (tag|strategy|image|0.30) or no-tool ids (tag|no_tool|image|none)."""
     return f"{tag}|{strategy}|{image_id}|{condition}"
 

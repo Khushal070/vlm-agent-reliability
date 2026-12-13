@@ -2,9 +2,9 @@
 
     python -m vlmtrust.run.run_episodes --stage pilot            # no-tool, first 30 images/domain
     python -m vlmtrust.run.run_episodes --stage smoke            # A-D, first 3 images/domain, 30% error
-    python -m vlmtrust.run.run_episodes --stage grid             # M2 grid: A-D, first 20 images, rates 0/30/50
+    python -m vlmtrust.run.run_episodes --stage grid             # main-grid subset: A-D, first 20 images, rates 0/30/50
                                                                  # (grid/full/baseline refuse to run unless the config
-                                                                 #  matches the M2 freeze, configs/frozen_m2.json, D-31)
+                                                                 #  matches the main freeze, configs/frozen_m2.json, D-31)
 
 Output: results/{stage}/episodes_{model_tag}.jsonl (+ _errors.jsonl), results/{stage}/run_meta_{model_tag}.json
 Saving: each episode is appended + fsynced as soon as it finishes; run_meta is rewritten (atomically) every 10
@@ -74,7 +74,7 @@ def input_fingerprint(domains: list[str], needs_tool: bool) -> dict:
 
 def resume_conflict(meta: dict, fingerprint: dict, n_logged: int) -> list[str]:
     """Inputs that differ between the logged episodes and now ([] = safe to resume). Logged episodes without a stored
-    fingerprint (Phase-1 runs) always conflict."""
+    fingerprint (made before it existed) always conflict."""
     if n_logged == 0:
         return []
     old = meta.get("inputs")
@@ -191,7 +191,7 @@ async def main_async(args) -> None:
         backend = OpenAIBackend(base_url, served, api_key, cfg["agent"]["temperature"], cfg["agent"]["seed"],
                                 cfg["agent"]["max_tokens_per_turn"], timeout=mcfg["request_timeout_s"],
                                 extra_body={"repetition_penalty": cfg["agent"]["repetition_penalty"]})
-    # frozen stages (D-31): M2 episodes are reused in the full grid, so the grid, full and baseline stages only run on
+    # frozen stages (D-31): main-grid subset episodes are reused in the full grid, so the grid, full and baseline stages only run on
     # the frozen episode config (configs/frozen_m2.json) and the frozen engine version
     freeze_fp = None
     if args.stage in FROZEN_STAGES and args.model == "qwen" and not args.dry_run:
@@ -241,7 +241,7 @@ async def main_async(args) -> None:
     total_planned = len(planned_ids)
     reuse = None
     if args.stage == "full" and args.model == "qwen" and not args.dry_run and cfg["phase4"]["full_grid"]["reuse_m2_grid"]:
-        # the 720 M2 episodes are part of the full grid: copied verbatim after four checks, then skipped (D-37)
+        # the 720 main-grid subset episodes are part of the full grid: copied verbatim after four checks, then skipped (D-37)
         from vlmtrust.run.m2_reuse import seed_full_from_grid
 
         reuse = seed_full_from_grid(log, planned_ids, tag, freeze_fp, fingerprint, results_dir() / "grid")
@@ -347,7 +347,7 @@ def report_accounting(stage: str, acct: dict, tag: str) -> None:
 
 
 def report_parse_check(rows: list[dict], max_rate: float) -> bool:
-    """Pilot acceptance (user, Dec 4): parse failures below max_rate in every domain."""
+    """Pilot acceptance (D-28): parse failures below max_rate in every domain."""
     bad = [r for r in rows if r["parse_failure_rate"] >= max_rate]
     for r in rows:
         print(f"  parse check {r['domain']}: {r['parse_failures']}/{r['n_images']} failures "

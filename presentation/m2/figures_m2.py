@@ -1,4 +1,4 @@
-"""Poster- and slide-sized versions of the M2 figures, drawn from the same CSVs as results/m2/figures/.
+"""Poster- and slide-sized versions of the preliminary-analysis figures, drawn from the same CSVs as results/m2/figures/.
 
 Why a second rendering: results/m2/figures/*.png are report figures (fonts 7-11 pt at 11-18 in wide). Placed in a
 poster column they would print at about 7-14 pt, below the poster guide's 18 pt caption minimum. These functions draw

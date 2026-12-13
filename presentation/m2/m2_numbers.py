@@ -1,6 +1,6 @@
-"""Every number shown on the M2 poster, the video slides and the video script, read from files in results/.
+"""Every number shown on the poster, the video slides and the video script, read from files in results/.
 
-CLAUDE.md rule: no number on a presentation item may come from anywhere else. Each value is stored with the file
+Rule: no number on a presentation item may come from anywhere else. Each value is stored with the file
 (and row / column) it came from, and `write_provenance()` writes that list to out/numbers_used.md. check_numbers.py
 then reads the finished poster, slides and script back and fails on any number that is not in this list (or in its
 short whitelist of structural numbers such as section labels and dates).
@@ -216,7 +216,7 @@ def load() -> Numbers:
                     "bf_verified_contradicted_deferred_owl_only", "bf_verified_uncontradicted"):
             N.put(f"{col}_{d}", pnum(r[col]), f"m2/key_numbers.csv: {col} (D)")
 
-    # ---- final-week plan: full grid size from the manifests, projected at the measured M2 speed ----------------------
+    # ---- plan numbers: full-grid size from the manifests, projected at the measured main-grid subset speed ---------
     man = {d: sum(1 for _ in open(ROOT / "manifests" / f"{d}.jsonl", encoding="utf-8")) for d in DOMAINS}
     N.put("man_coco", man["coco"], "manifests/coco.jsonl (lines)")
     N.put("man_aerial", man["aerial"], "manifests/aerial.jsonl (lines)")

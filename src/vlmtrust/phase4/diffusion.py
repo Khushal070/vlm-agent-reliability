@@ -10,7 +10,7 @@ Colab (GPU, no vLLM server running):
 Both (deterministic, CPU):
     python -m vlmtrust.phase4.diffusion build-tools # tool output of each kept edit = the source image's 0% output
 Colab, after the hand-check:
-    python -m vlmtrust.phase4.diffusion bundle-kept # kept edit PNGs -> results/send_back_p4_kept_edits.zip (laptop runs)
+    python -m vlmtrust.phase4.diffusion bundle-kept # kept edit PNGs -> results/send_back_p4_kept_edits.zip (second-model runs)
 
 Edit types:
   stale   = one target removed by SD inpainting. The tool still reports the source image's 0%-error output, so its box
@@ -18,12 +18,12 @@ Edit types:
   control = a region of the same size that touches no annotated object is inpainted. The tool output is unchanged and
             still correct (GT = n).
 Plan (fixed before any generation, seeded, D-03): image eligible if some target's mask (box grown by mask_margin_px)
-overlaps no other target box AND a same-size control box exists that overlaps no annotated box grown by the margin.
+overlaps no other target box and a same-size control box exists that overlaps no annotated box grown by the margin.
 The removed target is drawn uniformly among the eligible targets; the control box uniformly among all valid positions.
 The first images_per_domain eligible images per domain in manifest order are used.
 Generation: an SD window around the mask (side >= max(sd_side, context_factor x the mask's longer side), clipped to
 the image), resized so its longer side is sd_side (sides multiple of 8), inpainted, resized back, and pasted into the
-original ONLY inside the mask, so every pixel outside the mask is the original pixel.
+original only inside the mask, so every pixel outside the mask is the original pixel.
 """
 from __future__ import annotations
 

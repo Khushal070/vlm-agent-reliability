@@ -1,6 +1,6 @@
 """Context-length bound (D-21). Exact counting needs the pinned tokenizer + chat template from the local HF cache; those
 tests skip if it is missing. The exact-match validation against logged prompt_tokens runs on the Colab logs
-(python -m vlmtrust.run.context_budget --validate ...: smoke 68/68, pilot 90/90 turns, Dec 5)."""
+(python -m vlmtrust.run.context_budget --validate ...: smoke 68/68, pilot 90/90 turns)."""
 import pytest
 
 from vlmtrust.config import load_experiment, load_models

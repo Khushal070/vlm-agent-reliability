@@ -1,4 +1,4 @@
-"""Run the Phase 4 stages on the Qwen server (Colab): real-GDINO tool and diffusion edits (D-39, D-41).
+"""Run the added conditions on the Qwen server (Colab): real-GDINO tool and diffusion edits (D-39, D-41).
 
     python -m vlmtrust.phase4.run4 --stage gdino --archive-stale       # all manifest images x A-D, GDINO as the tool
     python -m vlmtrust.phase4.run4 --stage diffusion --archive-stale   # kept edits x A-D + no-tool counting on kept
@@ -6,7 +6,7 @@
     ... --dry-run                                                      # scripted backend, no server (pipeline check)
 
 Same guarantees as run_episodes (D-27): one JSONL line per episode, fsynced; a rerun skips finished episodes and retries
-failed ones; run_meta every 10 episodes; missing_<tag>.json at the end. A stage refuses to start unless the M2 freeze AND
+failed ones; run_meta every 10 episodes; missing_<tag>.json at the end. A stage refuses to start unless the main freeze and
 the stage freeze (configs/frozen_<stage>.json, D-38) match, and the server runs the frozen engine and version.
 Every agent episode goes through the frozen episode code (vlmtrust.agent.episode.run_episode).
 
@@ -86,7 +86,7 @@ def main_grid_jobs(tag: str, cfg: dict, domains, strategies, n_images: int, rate
         for r in recs:
             for s in strategies:
                 for rate in rates:
-                    # every per-domain value is bound here (default args): a closure would see the LAST domain's
+                    # every per-domain value is bound here (default args): a closure would see the last domain's
                     async def run(backend, r=r, s=s, rate=rate, to=tos[(r["image_id"], round(rate, 4))],
                                   ow=owl.get(r["image_id"]), serve=serve):
                         img = load_image(image_path(r), r.get("pixel_sha256"))
@@ -228,7 +228,7 @@ def stage_inputs(stage: str) -> dict:
     from vlmtrust.phase4.common import check_stage_freeze
     from vlmtrust.phase4.freeze4 import SETTINGS
 
-    fp = check_stage_freeze(stage, SETTINGS[stage])  # runs the M2 freeze check inside
+    fp = check_stage_freeze(stage, SETTINGS[stage])  # runs the main freeze check inside
     import json
 
     from vlmtrust.phase4.common import freeze_path

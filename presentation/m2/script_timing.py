@@ -1,7 +1,7 @@
 """Recompute the per-slide timings and the word-count table in video_script.md.
 
-Timings are cumulative words at 148 words per minute (a normal reading pace; the target is 3:40 and the hard limit
-4:00, task_m2_poster.md). Re-run after any wording change: python presentation/m2/script_timing.py
+Timings are cumulative words at 148 words per minute (a normal reading pace), checked against the video's 4:00
+limit. Usage: python presentation/m2/script_timing.py
 """
 from __future__ import annotations
 

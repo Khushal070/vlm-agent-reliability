@@ -245,10 +245,10 @@ results/**/*.tmp
 results/*.tmp
 results/send_back*.zip
 results_incoming/
-# M2 presentation build output (headshot, template art, 250 PPI PNG); rebuilt by presentation/m2/*.py
+# poster and slide build output (headshot, template art, 250 PPI PNG); rebuilt by presentation/m2/*.py
 presentation/m2/out/
-# Phase 4 (D-41): generated edit images and the hand-check sheet stay out of git (re-creatable from the committed plan,
-# seeds and pinned model revision; the kept images travel in the send-back zip)
+# Diffusion edits (D-41): generated edit images and the hand-check sheet stay out of git (re-creatable from the
+# committed plan, seeds and pinned model revision; the kept images are packaged by `vlmtrust.phase4.diffusion bundle-kept`)
 results/diffusion_edits/images/
 results/diffusion_edits/handcheck_sheet.html
 # scripted-backend pipeline checks (throwaway)

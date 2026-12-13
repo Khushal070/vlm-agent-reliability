@@ -49,7 +49,7 @@ def gdino_prompt(rec: dict) -> str:
 
 
 def _done_ids(path: Path, current: dict[str, object], field: str) -> set[str]:
-    """Image ids whose LAST cached entry was made with the current prompt/vocabulary (current: image_id -> value).
+    """Image ids whose last cached entry was made with the current prompt/vocabulary (current: image_id -> value).
     Entries made with an older prompt or vocabulary (e.g. before the display-name change, D-06b) are redone."""
     if not path.exists():
         return set()
@@ -106,7 +106,7 @@ def run_gdino(domain: str, recs: list[dict], model_id: str, out: Path, device: s
 
 def run_owlv2(domain: str, recs: list[dict], vocab: list[str], model_id: str, out: Path, device: str,
               path_fn=None) -> None:
-    """path_fn(rec) -> image path; default: the manifest image (image_path). Phase 4 passes edited candidates' paths."""
+    """path_fn(rec) -> image path; default: the manifest image (image_path). The diffusion stage passes the paths of edited candidates."""
     import torch
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
@@ -157,7 +157,7 @@ def cache_path(detector: str, domain: str) -> Path:
 
 
 def load_cache(detector: str, domain: str) -> dict[str, dict]:
-    """image_id -> the LAST cached entry for that image (a re-run with a new prompt/vocabulary appends)."""
+    """image_id -> the last cached entry for that image (a re-run with a new prompt/vocabulary appends)."""
     p = cache_path(detector, domain)
     out = {}
     for line in p.read_text(encoding="utf-8").splitlines():

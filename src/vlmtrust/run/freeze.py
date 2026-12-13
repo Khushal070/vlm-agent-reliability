@@ -1,4 +1,4 @@
-"""Config freeze for the M2 grid and every stage that reuses or extends it (D-31).
+"""Config freeze for the main-grid subset and every stage that reuses or extends it (D-31).
 
     python -m vlmtrust.run.freeze --show      # print the settings and the fingerprint they give now
     python -m vlmtrust.run.freeze --write     # freeze: write configs/frozen_m2.json (laptop, once, after calibration)
@@ -6,7 +6,7 @@
 
 The fingerprint is sha256 over a canonical JSON of every setting that can change an episode: model + pinned revision,
 engine + version, serving parameters (incl. max_model_len), decoding, image bounds, budget, stop sequence, strategy
-definitions, every prompt file, manifests, the M2 image ids, the corrupted tool outputs, swap labels, OWLv2 (model,
+definitions, every prompt file, manifests, the main-grid subset image ids, the corrupted tool outputs, swap labels, OWLv2 (model,
 vocabulary, query template, NMS, frozen thresholds and a hash of the exact served output for every manifest image),
 GDINO settings, and the source of the files that run an episode. Text files are hashed with LF line endings, so the
 laptop (Windows checkout, CRLF) and Colab (LF) give the same fingerprint.
@@ -27,7 +27,7 @@ FREEZE_PATH = CONFIG_DIR / "frozen_m2.json"
 FROZEN_STAGES = ("grid", "full", "baseline")
 DOMAINS = ("coco", "aerial", "industrial")
 # files whose code decides what an episode is (prompt assembly, agent loop, actions, tools, served OWLv2, request
-# fields, answer parsing). Phase-4 conditions must be added without editing them, or M2 episodes are re-run.
+# fields, answer parsing). Added conditions must not edit them, or the main-grid subset episodes would have to be re-run.
 EPISODE_CODE = ("src/vlmtrust/agent/answer.py", "src/vlmtrust/agent/backend.py", "src/vlmtrust/agent/episode.py",
                 "src/vlmtrust/agent/graph.py", "src/vlmtrust/agent/json_action.py", "src/vlmtrust/agent/strategies.py",
                 "src/vlmtrust/tools/toolbox.py", "src/vlmtrust/detectors/owl.py", "src/vlmtrust/geometry.py")

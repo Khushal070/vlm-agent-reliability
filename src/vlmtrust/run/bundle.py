@@ -1,6 +1,6 @@
-"""Zip the results to send back (written to the results folder on Drive).
+"""Package result files as one zip in the results folder (on Colab, the Google Drive folder) for download.
 
-    python -m vlmtrust.run.bundle --name send_back_phase1
+    python -m vlmtrust.run.bundle --name <zip name> --items <paths or globs under results/>
 """
 from __future__ import annotations
 

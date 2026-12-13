@@ -1,10 +1,10 @@
-"""Static figures for the M2 poster and the report (matplotlib, PNG). Figure data always comes with a CSV table view.
+"""Static figures for the poster and the report (matplotlib, PNG). Figure data always comes with a CSV table view.
 
 Style (dataviz reference palette, validated with the skill's validate_palette.js, light mode: worst adjacent CVD dE
 11.8, normal-vision dE 20.5; four slots are below 3:1 contrast on white, so every figure has a legend and a CSV table):
 categorical slots in fixed order, 2 px lines, >= 8 px markers with a white ring, hairline solid grid, 2 px white gaps
 between stacked segments, text in text inks only. Cells with fewer than `min_images` images are drawn hollow / hatched
-and labeled "not interpreted" (user rule, Dec 5).
+and labeled "not interpreted" (D-32).
 """
 from __future__ import annotations
 

@@ -12,7 +12,7 @@ Selection, per domain, from every split of the domain's dataset, after removing 
     COCO        qualifying images per class (person, car, boat), val2017 first, then train2017 (val2017 has no unused
                 qualifying boat image), each split in a seeded order; round-robin over the classes, one class per image.
     industrial  qualifying tube images, splits test -> valid -> train, each in a seeded order.
-    aerial      no unused image passes the filters (all 46 are in the manifest), so EVERY non-manifest aerial-airport
+    aerial      no unused image passes the filters (all 46 are in the manifest), so every non-manifest aerial-airport
                 image is written with its calib_status; which of them calibrate the aerial threshold is the open
                 decision in D-29.
 Seeds: stable_seed("calibration", domain, class or split), independent of the manifest seeds.

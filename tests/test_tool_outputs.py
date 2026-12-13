@@ -16,7 +16,7 @@ def test_supported_confusion_is_used():
 
 
 def test_unsupported_confusion_uses_documented_fallback():
-    """Phase-1 COCO person: refrigerator in 3 images only -> fallback."""
+    """COCO person: refrigerator confused in 3 images only, below the support rule -> documented fallback (D-09b)."""
     conf = {"refrigerator": {"images": 3, "instances": 3}, "bench": {"images": 2, "instances": 2}}
     out = choose_swap_label(conf, 5, "mannequin", "person")
     assert out["label"] == "mannequin" and out["method"] == "documented_fallback" and out["support_images"] == 3

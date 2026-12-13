@@ -8,7 +8,7 @@ Writes results/checks/:
                                  to the agent (class-wise NMS + frozen per-domain threshold, D-29)
     detector_count_accuracy.csv  per detector x domain: standalone count accuracy (target-label boxes as served vs GT
                                  count): exact match with bootstrap CI over images, MAE, signed error
-    verifier_false_alarm.csv     per domain (all manifest images and the M2 prefix): share of images where the served
+    verifier_false_alarm.csv     per domain (all manifest images and the main-grid subset): share of images where the served
                                  OWLv2 target count differs from the correct tool count (= GT at 0% error), i.e. how
                                  often OWLv2 would "contradict" a correct tool if D called it (D-30)
     tool_output_checks.json      integrity of results/tool_outputs: |tool count - GT| = k, GT matches the manifest,
@@ -104,7 +104,7 @@ def detector_tables(domains: list[str], cfg: dict) -> tuple[list[dict], list[dic
 def verifier_false_alarm(domains: list[str], cfg: dict) -> list[dict]:
     """D-30. At 0% error the tool count is correct (= GT), so a served OWLv2 target count that differs from it is a
     false alarm: "contradicted" (D-11) although the tool was right. Computed on every manifest image (what D would get
-    if it called OWLv2 on every image) and on the M2 prefix. The episode-level version (only 0%-error D episodes that
+    if it called OWLv2 on every image) and on the main-grid subset. The episode-level version (only 0%-error D episodes that
     called OWLv2) is in vlmtrust.metrics.partition and is reported next to every verified-but-deferred number."""
     rows = []
     for d in domains:

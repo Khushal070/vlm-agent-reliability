@@ -7,9 +7,9 @@ Manifest = manifests/{domain}.jsonl (tracked in git). Images = data/images/{doma
 Boxes in manifests are [x1, y1, x2, y2] in pixels of the resized image (the image the VLM sees).
 
 Selection (D-05, D-05b, D-06b): images with 2-20 non-crowd target instances are put in a seeded order (per COCO class /
-per RF100-VL split, seeds unchanged since Phase 1), THEN filtered: an image is dropped if any target box is smaller than
+per RF100-VL split, D-03 seeds), then filtered: an image is dropped if any target box is smaller than
 min_target_box_area at original resolution (COCO small-object definition) or if it contains a class listed in
-exclude_images_with. Filtering after ordering keeps every surviving image in its Phase-1 position.
+exclude_images_with. Filtering after ordering keeps every surviving image in the position the seeded order gave it.
 manifests/selection_report.json records pool sizes per split/class and every image that left or joined the manifests.
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ def _question(plural: str) -> str:
 
 
 def _make_record(domain, source, split, orig_id, file_ref, ow, oh, target, plural, anns, cats, cfg, dcfg) -> dict:
-    """target = normalized DATASET class; labels in the record are display labels (D-06b)."""
+    """target = normalized dataset class; labels in the record are display labels (D-06b)."""
     icfg = cfg["image"]
     h, w = smart_resize(oh, ow, icfg["patch_factor"], icfg["min_pixels"], icfg["max_pixels"])
     sx, sy = w / ow, h / oh
@@ -158,7 +158,7 @@ def select_coco(cfg) -> tuple[list[dict], dict]:
             if lo <= len(mine) <= hi:
                 q.append(iid)
         q.sort()
-        random.Random(stable_seed("coco", cls, "order")).shuffle(q)   # Phase-1 order (D-05)
+        random.Random(stable_seed("coco", cls, "order")).shuffle(q)   # seeded order (D-05)
         kept = []
         for iid in q:
             mine = [a for a in anns_by_img[iid] if a["category_id"] == cid]
@@ -219,7 +219,7 @@ def select_rf100(cfg, domain: str) -> tuple[list[dict], dict]:
             if lo <= len(mine) <= hi:
                 q.append(im["id"])
         q.sort()
-        random.Random(stable_seed(domain, name, split, "order")).shuffle(q)   # Phase-1 order for test/valid (D-05)
+        random.Random(stable_seed(domain, name, split, "order")).shuffle(q)   # seeded order for test/valid (D-05)
         imgs = {im["id"]: im for im in coco["images"]}
         n_ok = Counter()
         for i in q:
@@ -245,7 +245,7 @@ def select_rf100(cfg, domain: str) -> tuple[list[dict], dict]:
             continue
         kept.append((split, im, extra))
     if len(kept) < total:
-        # Per user instruction (Dec 4): use what remains and report the count; do not swap datasets (D-04b).
+        # Use what remains and report the count; the dataset is not swapped (D-04b).
         print(f"WARNING {domain}: only {len(kept)} usable images (< {total}); using all of them")
     recs = []
     plural = d["plural"]
@@ -345,7 +345,7 @@ def load_manifest(domain: str) -> list[dict]:
 
 
 def diff_vs_previous(domain: str, previous: list[dict], recs: list[dict], status: dict) -> dict:
-    """Which Phase-1 manifest images left (with the rule that removed them) and which joined."""
+    """Which images of the previous manifest left (with the rule that removed them) and which joined."""
     new_ids = {r["image_id"] for r in recs}
     old_ids = {r["image_id"] for r in previous}
     removed = []

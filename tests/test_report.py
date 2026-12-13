@@ -144,7 +144,7 @@ def test_mcnemar_pairs_from_config_include_A_vs_D_with_holm_over_the_family(stag
 
 
 def test_preregistered_caveat_marks_coco_graded_k_not_interpreted(stage):
-    """D-05b: the COCO graded-k slope at M2 is shown but not interpreted, whatever its image count."""
+    """D-05b: the COCO graded-k slope in the main-grid subset is shown but not interpreted, whatever its image count."""
     report.run("grid")
     out = stage / "analysis" / "grid"
     rows = [r for r in _read(out / "calibration_slopes.csv") if r["images"] == "graded-k subset"]

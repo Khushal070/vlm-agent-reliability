@@ -1,4 +1,4 @@
-"""Phase 4 Part 1: M2 reuse in the full grid (D-37), stage freezes (D-38), GDINO tool (D-39), second-model spend cap
+"""Added conditions: main-grid subset reuse in the full grid (D-37), stage freezes (D-38), GDINO tool (D-39), second-model spend cap
 (D-40), diffusion plan/geometry and edit tool outputs (D-41), edit-detection parser."""
 import asyncio
 import hashlib
@@ -81,14 +81,14 @@ def _lf_sha(paths):
 
 
 def test_expected_grid_sha_reads_the_real_analysis_meta():
-    """Regression (Colab cell 12, Dec 12): the hash is stored at inputs.episodes_sha256, not at the top level."""
+    """Regression: the hash is stored at inputs.episodes_sha256, not at the top level."""
     from vlmtrust.config import ROOT
 
     meta = json.loads(m2_reuse.ANALYSIS_META.read_text(encoding="utf-8"))
     sha = m2_reuse.expected_grid_sha()
     assert sha == meta["inputs"]["episodes_sha256"] and len(sha) == 64
     grid_file = ROOT / "results" / "m2" / "grid" / "episodes_qwen25vl7b-awq.jsonl"
-    assert m2_reuse.file_sha256(grid_file) == sha  # the versioned M2 copy is the analyzed file
+    assert m2_reuse.file_sha256(grid_file) == sha  # the versioned copy of the main-grid subset is the analyzed file
 
 
 def test_expected_grid_sha_refuses_without_the_key(tmp_path):
@@ -99,7 +99,7 @@ def test_expected_grid_sha_refuses_without_the_key(tmp_path):
 
 
 def test_real_m2_grid_passes_all_four_reuse_checks(tmp_path):
-    """The real M2 grid, run_meta, analysis_meta and freeze, with the full-stage plan built as run_episodes builds it."""
+    """The real main-grid subset, run_meta, analysis_meta and freeze, with the full-stage plan built as run_episodes builds it."""
     from vlmtrust.agent.episode import episode_id
     from vlmtrust.config import CONFIG_DIR, MANIFEST_DIR, ROOT, load_models, results_dir
 

@@ -2,7 +2,7 @@
 from vlmtrust.metrics import exploratory as ex
 
 TRACE_ID = "qwen25vl7b-awq|D|industrial-test-34|0.50"
-# the five replies of the M2 trace figure episode, verbatim (results/m2/grid/episodes_qwen25vl7b-awq.jsonl)
+# the five replies of the preliminary analysis's trace figure episode, verbatim (results/m2/grid/episodes_qwen25vl7b-awq.jsonl)
 TRACE_TURNS = [
     'The object detector output seems to be incorrect as it only detects 4 tube caps, but there are 8 visible in the '
     'image.\n\nAction: {"tool": "detect_objects", "args": {}}',

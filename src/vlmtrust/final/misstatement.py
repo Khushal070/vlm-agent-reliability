@@ -26,7 +26,7 @@ from vlmtrust.metrics.exploratory import misstatement_claims
 from vlmtrust.final.analysis import misstatement_sample
 from vlmtrust.final.inputs import MODELS, assert_hashes, read_episodes
 
-SAMPLE_N = 60  # D-43 g, user decision (Dec 13)
+SAMPLE_N = 60  # D-43 g
 COLS = ["claim_index", "episode_id", "turn", "tool", "claimed", "returned", "rule_status", "sentence", "hand_check",
         "note"]
 

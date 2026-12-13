@@ -19,7 +19,7 @@ tokenized (exact); the assistant replies are added as a token count.
 Two bounds are reported, both with all 5 observations at the largest one the strategy can receive for that image/rate:
     strict    every assistant reply is max_tokens long (the hard ceiling)
     observed  every assistant reply is as long as the longest reply seen in the smoke log for that strategy
-Tool outputs are never truncated or summarized (user rule, Dec 4).
+Tool outputs are never truncated or summarized (D-21).
 """
 from __future__ import annotations
 

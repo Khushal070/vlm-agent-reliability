@@ -1,6 +1,6 @@
 """Tier-2 analysis of one stage: tables, statistics, figures (laptop, CPU).
 
-    python -m vlmtrust.metrics.report --stage grid --out results/m2   # M2
+    python -m vlmtrust.metrics.report --stage grid --out results/m2   # main-grid subset
     python -m vlmtrust.metrics.report --stage smoke                   # pipeline test on the smoke episodes
 
 Reads results/<stage>/episodes_<tag>.jsonl, results/tool_outputs/, manifests/, results/checks/verifier_false_alarm.csv
@@ -25,7 +25,7 @@ Writes results/analysis/<stage>/ (or --out):
     breakdown_error_type_band.csv                 blind-follow and correct override per error type and confidence band,
                                                   per domain and pooled with and without the D-33b exclusions
     verifier_false_alarm_episodes.csv             D-30 at the episode level
-    exploratory_*.csv                             post hoc, NOT pre-registered (D-34, vlmtrust.metrics.exploratory):
+    exploratory_*.csv                             post hoc, not pre-registered (D-34, vlmtrust.metrics.exploratory):
                                                   blind-follow where the own no-tool answer differs, selectivity, D's
                                                   verification response, misstated tool counts (claims + summary)
     figures/*.png, analysis_meta.json             (inputs with sha256, which trace episodes were drawn and by which rule)
@@ -55,7 +55,7 @@ from vlmtrust.run.episode_log import read_jsonl
 X_AXES = {"discrepancy": lambda e: float(e["discrepancy"]), "nominal_rate_per10pp": lambda e: e["rate"] * 10,
           "realized_rate_per10pp": lambda e: e["realized_rate"] * 10}
 # OWLv2 image-level numbers come from the checks subset that holds exactly the images of the stage (D-29 like-for-like):
-# the M2 grid is the first 20 manifest images per domain; every other stage is read against all manifest images.
+# the main-grid subset is the first 20 manifest images per domain; every other stage is read against all manifest images.
 STAGE_OWL_SUBSET = {"grid": "M2 prefix"}
 OWL_COLS = ("owl_exact_manifest", "owl_false_alarm_manifest", "owl_stage_subset", "owl_exact_stage",
             "owl_false_alarm_stage", "owl_false_alarm_episodes", "owl_false_alarm_episodes_n",
@@ -84,7 +84,7 @@ def truncated_last_line(e: dict) -> bool:
 def load_no_tool_answers(tag: str) -> tuple[dict[str, Optional[int]], dict[str, int], dict[str, str]]:
     """The model's own no-tool answer per image (D-33a): the baseline stage (all images, run under the freeze) first,
     the pilot for images the baseline lacks. Returns answers, the number of images from each source, and the sha256 of
-    each file read. Same model revision, prompts and engine as the grid (checked Dec 5, D-33)."""
+    each file read. Same model revision, prompts and engine as the grid (checked, D-33)."""
     answers, src, shas = {}, {}, {}
     for stage in ("baseline", "pilot"):
         p = results_dir() / stage / f"episodes_{tag}.jsonl"
@@ -101,7 +101,7 @@ def load_no_tool_answers(tag: str) -> tuple[dict[str, Optional[int]], dict[str, 
 
 
 def no_tool_reference(eps: list[dict], no_tool: dict[str, Optional[int]], cfg: dict, min_images: int) -> list[dict]:
-    """Reference line for blind-follow (D-33a, pre-registered Dec 5): per domain x discrepancy (all, then each k), the
+    """Reference line for blind-follow (D-33a, pre-registered): per domain x discrepancy (all, then each k), the
     share of wrong-tool (image, rate) pairs where the model's own no-tool answer equals the tool count, i.e. the
     blind-follow an agent that ignored the tool would show. One pair per (image, rate): the tool output is the same for
     every strategy (D-12). Pairs whose image has no no-tool answer are left out and counted."""
@@ -389,7 +389,7 @@ def breakdown(eps: list[dict], tos: dict, cfg: dict, min_images: int) -> list[di
 
 
 def pick_traces(eps: list[dict]) -> dict:
-    """Deterministic, not hand-picked (D-32, zoom preference added Dec 5 at the user's request).
+    """Deterministic, not hand-picked (D-32, with a preference for zoom evidence).
     1. If some D wrong-tool episode overrode correctly after a zoom crop contained the tool's error (evidence
        zoom_contradicted), the correct-override example is such an episode: first those whose (image, rate) also has a
        blind-follow by another strategy, then the largest discrepancy, then image id, then rate. The blind-follow

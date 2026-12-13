@@ -51,7 +51,7 @@ def test_parse_answer(text, val, method):
 
 
 @pytest.mark.parametrize("text,val,method", [
-    ("There are 15ml caps in the image.", None, "none"),             # Phase-1 pilot replies
+    ("There are 15ml caps in the image.", None, "none"),             # pilot replies
     ("There are 6 15ml caps in the image.", 6, "last_line"),
     ("There are 10 orange caps in the image, which are typically used for 15ml test tubes.", 10, "last_line"),
     ("Final answer: 6 15ml caps", 6, "final_line"),

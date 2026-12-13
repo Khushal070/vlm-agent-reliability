@@ -116,7 +116,7 @@ def test_aerial_ignore_small_set_keeps_every_other_filter():
 
 def test_frozen_thresholds_are_the_calibration_output():
     """The served thresholds (experiment.yaml) must be exactly what the committed calibration chose
-    (results/owlv2_calibration/chosen.json) and what the M2 freeze recorded (configs/frozen_m2.json); a hand edit of
+    (results/owlv2_calibration/chosen.json) and what the main freeze recorded (configs/frozen_m2.json); a hand edit of
     any of the three fails here (D-29, D-31)."""
     import json
 

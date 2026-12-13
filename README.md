@@ -107,22 +107,28 @@ The raw Grounding DINO and OWLv2 outputs were cached once on Colab (cells 4 and 
 
 Open `notebooks/colab_runner.ipynb` in Colab with a GPU runtime. Cell 1 points the results folder at Google Drive, so every episode is saved as soon as it finishes. Every stage is resumable: after a disconnect, re-run cells 1, 2, 3, 5 and 6, then the stage cell, and finished episodes are skipped. Cell numbers below are the labels in each cell's first comment line.
 
-| Cell | What it does |
+| Cell | Purpose |
 |---|---|
-| 1-3 | Mount Drive, clone the repo and install `requirements-gpu.txt` + `requirements-colab.txt`, re-create the images |
-| 4 | Run Grounding DINO and OWLv2 once per image and cache the raw outputs (before the server starts) |
-| 4c | OWLv2 on the held-out calibration images (only needed to redo the threshold calibration) |
-| 5 | Build the corrupted tool outputs, run the pre-run checks and the context-length check, check the config freeze (must print FREEZE OK) |
-| 6 | Start the Qwen2.5-VL-7B-Instruct-AWQ server (vLLM, fp16) |
-| 7, 8 | No-tool pilot (familiarity) and smoke test with the GPU-hour projection |
-| 10 | First 720 main-grid episodes (20 images per domain, 0/30/50%), reused verbatim by the full grid |
-| 12 | Full main grid (all images, 0/10/30/50%, A-D) and the no-tool baseline |
+| 1 | Mount Google Drive and set the results, data and model-cache paths |
+| 2 | Clone or update the repository, install `requirements-gpu.txt` and `requirements-colab.txt`, record package versions |
+| 3 | Re-create the resized study images from the manifests and check their pixel hashes |
+| 4 | Run Grounding DINO and OWLv2 once per image and cache the raw outputs (needs the GPU free of the vLLM server) |
+| 4c | Run OWLv2 on the 377 held-out calibration images for the threshold calibration (D-29) |
+| 5 | Build the corrupted tool outputs, run the pre-run checks and the context-length check, check the config freeze (prints FREEZE OK) |
+| 6 | Start the Qwen2.5-VL-7B-Instruct-AWQ server (vLLM, fp16) and run a self-test |
+| 7 | No-tool pilot on 30 images per domain (familiarity) and the answer-parse check |
+| 8 | Smoke test: A-D on 3 images per domain at 30% error, to check the action format and measure throughput |
+| 9 | Package outputs for download |
+| 10 | Main-grid subset (720 episodes, 20 images per domain, error 0/30/50%), reused verbatim by the full grid |
+| 11 | Package the main-grid subset for download |
+| 12 | Full grid (all images, error 0/10/30/50%, A-D) and the no-tool baseline |
 | 13 | Real Grounding DINO condition |
-| 15 | Stops the vLLM server (inpainting needs the GPU), then generates the inpainting candidates, runs OWLv2 on them and builds the hand-check sheet |
-| 16 | Kept-edit tool outputs, diffusion freeze check, diffusion episodes (A-D, no-tool, edit detection) |
-| 9, 11, 14, 17 | Zip results from Drive; cell 17 also zips the kept edit images for the Mistral runs |
+| 14 | Package the full grid, baseline and Grounding DINO results for download |
+| 15 | Generate the inpainting candidates, run OWLv2 on them and build the hand-check sheet (stops the vLLM server, since inpainting needs the GPU) |
+| 16 | Build the kept-edit tool outputs, check the diffusion freeze, run the diffusion episodes (A-D, no-tool, edit detection) |
+| 17 | Package the diffusion episodes and the kept edit images used by the Mistral runs for download |
 
-The hand-check of the edits was done on the laptop between cells 15 and 16. Its decisions and the kept-edit manifests are committed in `manifests/diffusion/` (`python -m vlmtrust.phase4.diffusion apply` builds the manifests from the decisions). Copy the result folders from Drive into `results/`.
+Every inpainting candidate was hand-checked between cells 15 and 16. The decisions and the kept-edit manifests are committed in `manifests/diffusion/` (`python -m vlmtrust.phase4.diffusion apply` builds the manifests from the decisions). Copy the result folders from Drive into `results/`.
 
 ### Mistral Small 3.2 (laptop, OpenRouter)
 

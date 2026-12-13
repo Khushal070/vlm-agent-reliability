@@ -1,4 +1,4 @@
-"""M2 config freeze (D-31): fingerprint is order- and line-ending-insensitive, a change is named, the gate refuses."""
+"""Main config freeze (D-31): fingerprint is order- and line-ending-insensitive, a change is named, the gate refuses."""
 import json
 
 import pytest
