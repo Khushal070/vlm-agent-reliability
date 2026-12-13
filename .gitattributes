@@ -4,3 +4,4 @@ results/m2/grid/** -text
 results/full/** -text
 results/baseline/** -text
 results/gdino/** -text
+results/diffusion/** -text
